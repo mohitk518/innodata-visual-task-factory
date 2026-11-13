@@ -1,0 +1,95 @@
+{
+  "n_tasks": 740,
+  "n_images": 232,
+  "family_counts": {
+    "flow": 98,
+    "reach_set": 100,
+    "whatif": 100,
+    "isolated": 78,
+    "isolate_set": 100,
+    "pair_state": 178,
+    "pair_check": 86
+  },
+  "answer_balance": {
+    "flow:no": 49,
+    "flow:yes": 49,
+    "isolate_set:empty": 34,
+    "isolate_set:nonempty": 66,
+    "isolated:no": 40,
+    "isolated:yes": 38,
+    "pair_check:no": 43,
+    "pair_check:yes": 43,
+    "pair_state:no": 89,
+    "pair_state:yes": 89,
+    "reach_set:empty": 29,
+    "reach_set:nonempty": 71,
+    "whatif:no": 50,
+    "whatif:yes": 50
+  },
+  "verification": {
+    "agree": 740,
+    "total": 740,
+    "rate": 1.0,
+    "by_family": {
+      "flow": "98/98",
+      "reach_set": "100/100",
+      "whatif": "100/100",
+      "isolated": "78/78",
+      "isolate_set": "100/100",
+      "pair_state": "178/178",
+      "pair_check": "86/86"
+    },
+    "disagreements": []
+  },
+  "n_plants": 100,
+  "seed0": 1000,
+  "elapsed_s": 314.4,
+  "config": {
+    "grid_w": [
+      18,
+      26
+    ],
+    "grid_h": [
+      12,
+      17
+    ],
+    "n_equipment": [
+      4,
+      9
+    ],
+    "n_junctions": [
+      0,
+      4
+    ],
+    "extra_edges": [
+      0,
+      4
+    ],
+    "valves_per_pipe": [
+      0,
+      2
+    ],
+    "p_closed": 0.35,
+    "p_check": 0.18,
+    "p_ball": 0.3,
+    "n_instruments": [
+      0,
+      4
+    ],
+    "crossing_cost": [
+      0.2,
+      2.0
+    ],
+    "turn_cost": 1.0,
+    "cells": [
+      36,
+      40,
+      44
+    ],
+    "line_w": [
+      2,
+      3,
+      4
+    ]
+  }
+}

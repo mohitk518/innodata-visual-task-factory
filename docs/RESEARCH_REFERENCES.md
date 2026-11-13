@@ -17,3 +17,8 @@
 - MapTrace — https://arxiv.org/pdf/2512.19609v1
 
 Reused open-source components: Pillow, NumPy, SciPy, Tesseract OCR (via pytesseract), pytest. No code copied from the works above.
+- VisionGraph (ICML 2024) — https://proceedings.mlr.press/v235/li24ab.html
+- TraversalBench (2026) — https://arxiv.org/abs/2604.10999
+- NaturalBench (NeurIPS 2024) — https://arxiv.org/abs/2410.14669
+- MMVP "Eyes Wide Shut" — https://arxiv.org/abs/2401.06209
+- Digitize-PID / Dataset-P&ID — https://arxiv.org/abs/2109.03794

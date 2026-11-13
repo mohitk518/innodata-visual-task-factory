@@ -1,41 +1,59 @@
 # Originality research
 
-Status: first scan, 2026-11-13 (web search, ~6 queries). A deeper literature review was attempted but did
-not run (usage limit) — **re-run before finalising originality claims.** No global uniqueness is claimed.
+Last updated: 2026-11-14. Method: targeted web search + reading primary pages (~15 queries/fetches).
+The automated deep-research run was attempted twice and did not start (account usage limit) — **re-run it before
+final submission.** No global uniqueness is claimed anywhere in this project; claims below are "not found in the
+sources reviewed".
 
-## Existing work and what it already covers
-| Area | Examples | Ground truth | Gap relative to our concept |
+## 1. Closest prior work (P&ID question answering)
+
+| Work | What it does | Images to model? | Valve state / isolation / counterfactual / minimal pairs | Source |
+|---|---|---|---|---|
+| **PIDQA** (MAKE 7(2):39, 2025) | 64,000 QA pairs over the 500 synthetic sheets of Dataset-P&ID; 4 categories (simple counting, spatial counting, spatial connections, value-based rules). Answers via Cypher queries over a graph recovered by YOLOv11 + OCR + Hough. | **No** — only gpt-3.5-turbo translating text to Cypher; BLIP/GIT mentioned, not evaluated | Valve state not tested; isolation not explicitly tested; counterfactuals not tested; crossings treated as graph nodes (flagged as a risk), no QA category on them; no flow direction (edges bidirectional) | https://mdpi.com/2504-4990/7/2/39 |
+| **Grounded and Faithful P&ID Reasoning** (NeurIPS 2026 workshop poster; Gadekar, Sakhinana, Runkana) | TopoPID-VQA, 3,000 topology questions; graph-grounded harness with 7 read-only operators | Yes (image-only baseline 36.7–41.3% exact match; harness 74.3–76.0%) | Motivated by isolation/reachability; valve state not mentioned on the poster page; models evaluated: Qwen3-VL-4B/8B, Gemma-4-E4B (small open models) | https://neurips.cc/virtual/2026/165026 |
+| **ChatP&ID** (AIChE J. 2026) | GraphRAG over DEXPI smart P&IDs; graph input beats raw image input by 18% accuracy | Partly (compared raw images) | Path-exploration questions incl. isolation points; hand-written reference answers on a real P&ID | https://arxiv.org/pdf/2603.22528 |
+| **Digitize-PID / Dataset-P&ID** (Paliwal et al. 2021) | Digitisation pipeline; 500 synthetic annotated sheets | n/a (detection) | n/a | https://arxiv.org/abs/2109.03794 |
+
+**Takeaway:** P&ID QA exists; the 2026 NeurIPS poster already motivates isolation/reachability and reports image-only
+VLMs at ~37–41% on topology questions. Our work must not be framed as "first P&ID QA". The defensible differences are
+in *how tasks are constructed and validated* (below).
+
+## 2. Adjacent synthetic visual-reasoning benchmarks
+
+| Work | Relevant overlap | Source |
+|---|---|---|
+| BlindTest ("VLMs are blind") | Line intersections, path counting on primitives; 58.57% avg accuracy for 4 SOTA VLMs (2024) | https://arxiv.org/abs/2407.06581 |
+| VisionGraph (ICML 2024) | Connectivity, shortest path etc. on rendered abstract graphs; 5,902 problems | https://proceedings.mlr.press/v235/li24ab.html |
+| TraversalBench (2026) | Exact path traversal; self-intersections are the dominant failure source; crossings cause sharp local drops; balanced difficulty factors | https://arxiv.org/abs/2604.10999 |
+| VLMs have Tunnel Vision | Non-local reasoning incl. circuit wire tracing | https://arxiv.org/html/2507.13361v2 |
+| Sphinx, VBVR-Pro, EasyARC | Procedural visual puzzles with verifiable answers | see RESEARCH_REFERENCES.md |
+| MeasureBench, ClockBench | Instrument reading (crowded; avoided) | see RESEARCH_REFERENCES.md |
+
+## 3. Validity methodology we borrow (and credit)
+
+- **Paired images with opposite answers** — NaturalBench pairs two images and two questions with alternating answers
+  so blind answers fail; MMVP scores a pair only if both questions are right. (https://arxiv.org/abs/2410.14669,
+  https://arxiv.org/abs/2401.06209). IsoFactory applies the idea *procedurally*: the twin differs by exactly one
+  rendered symbol and the answer is recomputed, not human-annotated.
+- **Blind baselines** — NaturalBench shows several VQA benchmarks are largely solvable by a blind LLM; we ship a
+  `--blind` mode and constant/random baselines.
+- **Controlled difficulty factors** — TraversalBench balances crossings/tortuosity; we record route crossings,
+  route valves, plant size and check-valve presence per task.
+
+## 4. Differentiation (each item backed by evidence in this repo)
+
+| # | Feature | Evidence | Not found in sources reviewed? |
 |---|---|---|---|
-| Low-level geometric primitives | BlindTest "VLMs are blind" (arXiv 2407.06581): line intersections, overlapping circles, path counting | Procedural | Abstract shapes; no application semantics; no state (valves) or counterfactuals |
-| Synthetic reasoning environments | Sphinx (arXiv 2511.20814, 25 task types); VBVR-Pro (300 procedural tasks, verifiable scorers); EasyARC | Procedural | Broad puzzle suites; not an engineering-document domain |
-| Non-local tracing | "VLMs have Tunnel Vision" (arXiv 2507.13361) incl. Circuit Connections; TraversalBench; line-tracing study (arXiv 2605.15672) | Procedural | Tracing a single wire; no valve state, isolation or cut-set reasoning |
-| Instrument reading | MeasureBench (CVPR 2026), ClockBench, gauge papers | Real + synthetic | Crowded area — **avoided** |
-| Schematics / circuits | V2G-Audit (arXiv 2602.11678), DiagramNet (arXiv 2605.01338), AMSBench, Netlistify | Mixed | Electrical; mostly parse-to-graph methods, not a generated eval factory with state |
-| P&ID question answering | PIDQA (MAKE 7(2):39, 64k QA on 500 real sheets); ChatP&ID GraphRAG (AIChE J., arXiv 2603.22528); "Grounded and Faithful P&ID Reasoning" (NeurIPS 2026) | Real sheets / DEXPI | Closest prior work. Uses real diagrams and recovered graphs; aims to make models answer; not a procedural factory with minimal-pair counterfactuals and independent pixel verification |
-| Floor plans / maps | FloorplanQA/PlanQA, MapTrace, floor-plan parsing | Synthetic/structured | Considered as concept C |
+| D1 | **State-dependent topology**: the same drawing answers differently depending on small symbol states (valve fill, check-valve direction) | `solver.py`; `pair_state` / `pair_check` twins | Valve state not tested in PIDQA; not mentioned in TopoPID-VQA poster |
+| D2 | **Two kinds of single-symbol minimal pairs**, generated and re-verified automatically (valve state; check-valve direction) | `tests/test_core.py::test_minimal_pairs_differ_in_exactly_one_symbol`; 264 paired tasks in samples/v1 | Paired-image idea exists (NaturalBench/MMVP); procedural single-symbol P&ID twins not found |
+| D3 | **Operational LOTO semantics**: check valves are *not* accepted as isolation, so "no flow" ≠ "isolated" | `isolated`, `isolate_set` families; `test_isolation_semantics_ignore_check_valves` | Not found |
+| D4 | **Independent pixel verifier** reading only pixels + legend + question text; **mutation-tested** (erase pipe, paint valve closed, join crossing) | 740/740 agreement on samples/v1; `tests/test_mutations.py` | PIDQA verified recovered graphs with rules + human review; not a pixel-level re-derivation of every answer |
+| D5 | **Misreading attribution**: wrong answers explained by recomputing ground truth under specific misreadings (ignore valve state, ignore/reverse check direction, crossings as junctions, check-valve-as-isolation) | `analysis.py` | Not found in this form |
+| D6 | **Dataset-level answer balancing** with documented class shares | `questions.Balancer`; always-yes baseline = 0.50 on every yes/no family | Standard practice; included for validity, not novelty |
 
-## Three concepts considered
-**A. IsoFactory — P&ID isolation tasks (SELECTED).** Procedural piping diagrams with equipment, junctions, crossings
-(broken line = no connection), valves with visible open/closed state. Questions: reachability, component
-enumeration, hypothetical valve closure, single-valve isolation cut sets, and minimal-pair twins (one valve flipped
-→ answer flips). Answers from the generator graph and independently re-derived from pixels.
-*Why it matters:* lockout/tagout isolation decisions depend on exactly these readings; a wrong "isolated" call
-can expose workers to live process fluid. *Overlap risk:* medium (P&ID QA papers above, tracing benchmarks).
-
-**B. Control-room instrument panels.** Gauges, dials, indicator lamps. *Rejected:* MeasureBench/ClockBench already
-cover this well; lower originality.
-
-**C. Floor-plan egress under hazards.** Rooms, doors (open/locked), fire zones; "safe route from X to exit?".
-*Kept as fallback / possible second image family* to prove the pipeline generalises. Overlap with FloorplanQA/MapTrace.
-
-## Differentiators we can defend (each must be backed by evidence before claiming)
-1. **State-dependent topology:** the same drawing yields different answers depending on small visual states (valve fill).
-2. **Minimal-pair twins:** images that differ by a single valve symbol with opposite answers — a direct test that the
-   model used the image rather than priors. Pair accuracy (both twins right) is reported separately.
-3. **Two independent answer derivations:** generator graph vs. a pixel parser that only knows the published legend.
-4. **Reasoning variation, not count:** trace / enumerate / counterfactual / cut-set families on identical evidence.
-5. **Deterministic scoring:** strict JSON, exact match, no LLM judge.
-
-## Open originality risks
-- The NeurIPS 2026 P&ID paper may include a synthetic benchmark — read the full paper (TODO).
-- Line-tracing-with-crossings overlaps BlindTest/TraversalBench; our framing must emphasise state + isolation semantics.
+## 5. Open originality risks / to-do
+- Read the full TopoPID-VQA paper when available (question types, whether valve state or counterfactuals appear).
+- Our drawings use a colour legend, not ISA-5.1 symbols — less realistic than real sheets. Planned: monochrome ISA-style
+  variant (verifier would need shape-based valve detection).
+- Misreading attribution can match by chance (a random baseline also "matches" misreadings): always report it next
+  to the random baseline's rates, never alone.

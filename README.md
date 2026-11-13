@@ -1,24 +1,42 @@
 # IsoFactory — a visual task factory for P&ID isolation reasoning
 
-Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · status: v0 prototype
+Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · status: v1 prototype
 
-IsoFactory procedurally generates piping diagrams (equipment, junctions, crossings, valves that are visibly open or
-closed) and asks questions an isolation/lockout check depends on: *is there an open path between two units?*,
-*what is connected to this tank?*, *if this valve were closed, would flow still reach…?*, *which single valve would
-isolate these two units?* Answers come from the generator's graph and are independently re-derived from the
-image pixels; each diagram also gets a **minimal-pair twin** that differs by one valve and has the opposite answer.
+IsoFactory procedurally generates piping diagrams (equipment, junctions, pipes that cross without connecting,
+isolation valves that are visibly open or closed, one-way check valves, instrument distractors) and asks the questions a
+lockout/tagout (LOTO) isolation check depends on. Every answer is computed from the generator's graph **and
+independently re-derived from the image pixels and the question text**; each diagram also gets **single-symbol
+minimal-pair twins** (one valve's state or one check valve's direction changed → the answer flips).
+
+## Question families
+| Family | Reasoning | Answer |
+|---|---|---|
+| flow | directed trace: valve states, check-valve direction, crossings vs junctions | yes/no |
+| reach_set | exhaustive directed search from a unit | set |
+| whatif | counterfactual valve closure, then trace | yes/no |
+| isolated | LOTO judgement — check valves do **not** count as isolation | yes/no |
+| isolate_set | cut sets: which single open valves would isolate two units | set |
+| pair_state / pair_check | minimal pairs; scored per pair | yes/no ×2 |
 
 ## Quick start
 ```bash
-pip install pillow numpy scipy pytesseract pytest   # also needs the tesseract binary
-python -m isofactory generate --out samples/v0 --n 40 --seed 1000
+pip install -r requirements.txt          # plus the tesseract binary (apt install tesseract-ocr)
+python -m isofactory generate --out samples/v1 --n 100 --seed 1000
 python -m pytest -q
+# evaluate (keys from env vars only; never commit keys)
+export ANTHROPIC_API_KEY=...              # or OPENAI_API_KEY / GEMINI_API_KEY
+python -m isofactory evaluate --tasks samples/v1/tasks.jsonl --model anthropic:<model> --out results/v1/<name>
+python -m isofactory evaluate ... --blind                 # text-only shortcut check
+python -m isofactory evaluate ... --perturb jpeg40        # robustness
+python -m isofactory evaluate ... --temperature 0.7 --repeats 3   # reproducibility
+python -m isofactory report --tasks samples/v1/tasks.jsonl results/v1/* --md results/v1/REPORT.md
 ```
-Outputs: `images/*.png`, `plants/*.json` (ground-truth graphs), `tasks.jsonl` (prompt, gold answer, metadata),
-`validation_report.json` (ground truth vs. pixel verifier agreement).
+Baselines without network: `baseline:always-yes | always-no | random | pixel-verifier`.
 
-## Current evidence
-226/226 tasks agree between ground truth and the independent pixel verifier (40 diagrams); 10 unit tests pass.
-Model evaluation has not been run yet.
+## Evidence so far
+- samples/v1: 100 diagrams, 232 images, 740 tasks — **740/740** agree with the independent pixel verifier.
+- yes/no families balanced (always-yes scores 0.50 on each); always-yes gets 0.0 minimal-pair accuracy.
+- 26 tests incl. pixel-mutation tests (erase a pipe / paint a valve closed / join a crossing → verifier follows).
+- **Frontier-model results: none yet** — blocked on API access. Nothing is estimated.
 
-See `docs/` for requirements, architecture, originality research, risks and roadmap.
+See `docs/` (requirements, architecture, originality research, risks, roadmap, decision log).

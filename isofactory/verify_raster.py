@@ -1,12 +1,13 @@
 """Independent answer verification from pixels.
 
-Reads only the PNG and the public drawing standard (spec.py). It never sees the
-generator's graph, so agreement between this parser and the generator's ground truth is
-evidence that (a) the renderer drew what the graph says and (b) the image alone holds
-enough evidence to answer every question.
+Inputs: the PNG and the question TEXT. Knowledge: only the public drawing standard (spec.py).
+It never sees the generator's graph, the task metadata or the gold answer. Agreement between
+this parser and the generator's ground truth is evidence that (a) the renderer drew what the
+graph says and (b) the image alone holds enough evidence to answer the question.
 """
 from __future__ import annotations
 
+import re
 from collections import defaultdict, deque
 
 import numpy as np
@@ -18,17 +19,26 @@ from scipy.optimize import linear_sum_assignment
 from . import spec
 
 RUN = 11                              # min straight run to count as a pipe stroke
-BRIDGE = 2 * spec.CROSS_GAP + 3       # closes crossing gaps but not valve gaps (2*VALVE_HALF)
+BRIDGE = 2 * spec.CROSS_GAP + 3       # closes crossing gaps, never valve gaps (2*VALVE_HALF)
 EIGHT = np.ones((3, 3), bool)
+TAG = r"([A-Z]{1,3}-\d+[A-Z]?)"
+
+# question text -> family (parsed from the public question wording, not from metadata)
+_Q = [
+    ("whatif", re.compile(rf"Suppose valve {TAG} is closed.*flow from {TAG} to {TAG}\?")),
+    ("isolate_set", re.compile(rf"^{TAG} must be isolated from {TAG}")),
+    ("isolated", re.compile(rf"is {TAG} currently positively isolated from {TAG}")),
+    ("reach_set", re.compile(rf"fluid leaving {TAG} can reach")),
+    ("flow", re.compile(rf"can fluid flow from {TAG} to {TAG}\?")),
+]
 
 
 class RasterPlant:
     def __init__(self, path_or_img):
         img = Image.open(path_or_img) if isinstance(path_or_img, str) else path_or_img
         self.rgb = np.asarray(img.convert("RGB")).astype(int)
-        self.adj = defaultdict(set)
-        self.valve_nodes = {}   # tag -> node
-        self.valve_closed = {}  # tag -> bool
+        self.adj = defaultdict(set)     # undirected stroke/equipment graph
+        self.valves = {}                # tag -> dict(kind, closed, sides=(setA,setB), flow=+1/-1 towards B)
         self.equipment = []
         self.warnings = []
         self._parse()
@@ -44,98 +54,111 @@ class RasterPlant:
         H = ndi.binary_opening(black, structure=np.ones((1, RUN), bool))
         V = ndi.binary_opening(black, structure=np.ones((RUN, 1), bool))
         Vb = ndi.binary_closing(V, structure=np.ones((BRIDGE, 1), bool)) | V
-        hlab, nh = ndi.label(H, EIGHT)
-        vlab, nv = ndi.label(Vb, EIGHT)
+        self.hlab, _ = ndi.label(H, EIGHT)
+        self.vlab, _ = ndi.label(Vb, EIGHT)
+        self.H, self.Vb = H, Vb
 
-        def node_h(i): return ("h", int(i))
-        def node_v(i): return ("v", int(i))
-
-        # stroke-to-stroke connections: original vertical pixels overlapping horizontal ones
-        both = V & H
-        for hv, vv in set(zip(hlab[both].tolist(), vlab[both].tolist())):
+        both = V & H   # a real connection: the vertical stroke itself (unbridged) touches a horizontal one
+        for hv, vv in set(zip(self.hlab[both].tolist(), self.vlab[both].tolist())):
             if hv and vv:
-                self._edge(node_h(hv), node_v(vv))
+                self._edge(("h", hv), ("v", vv))
 
-        def touching(mask, grow=2):
-            d = ndi.binary_dilation(mask, structure=EIGHT, iterations=grow)
-            out = set()
-            out.update(node_h(i) for i in np.unique(hlab[d & H]) if i)
-            out.update(node_v(i) for i in np.unique(vlab[d & Vb]) if i)
-            return out
+        self._parse_valves(red)
+        self._parse_valve_tags(gray)
+        self._parse_equipment(blue)
 
-        # ---- valves ----
-        vl, nvl = ndi.label(red, EIGHT)
-        valves = []
+    def _touching(self, mask, grow=2):
+        d = ndi.binary_dilation(mask, structure=EIGHT, iterations=grow)
+        out = {("h", int(i)) for i in np.unique(self.hlab[d & self.H]) if i}
+        out |= {("v", int(i)) for i in np.unique(self.vlab[d & self.Vb]) if i}
+        return out
+
+    def _parse_valves(self, red):
+        vl, _ = ndi.label(red, EIGHT)
+        self._symbols = []
         for k, sl in enumerate(ndi.find_objects(vl), start=1):
             m = vl[sl] == k
             if m.sum() < 25:
                 continue
             y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
-            cx, cy = (x0 + x1 - 1) / 2, (y0 + y1 - 1) / 2
             horiz = (x1 - x0) >= (y1 - y0)
-            off = spec.VALVE_HALF * 0.6
-            pts = [(cx - off, cy), (cx + off, cy)] if horiz else [(cx, cy - off), (cx, cy + off)]
-            fill = np.mean([red[int(round(py)) - 1:int(round(py)) + 2, int(round(px)) - 1:int(round(px)) + 2].mean()
-                            for px, py in pts])
-            full = np.zeros_like(red)
-            full[sl] = m
-            nbrs = touching(full)
-            if len(nbrs) != 2:
-                self.warnings.append(f"valve at ({cx:.0f},{cy:.0f}) touches {len(nbrs)} strokes")
-            valves.append({"c": (cx, cy), "closed": bool(fill > 0.5), "nbrs": nbrs})
+            prof = m.sum(axis=0) if horiz else m.sum(axis=1)       # red pixels per position along the pipe
+            asym = np.abs(prof - prof[::-1]).sum() / max(1, prof.sum())
+            cx, cy = (x0 + x1 - 1) / 2, (y0 + y1 - 1) / 2
+            # end regions (where the pipe stubs attach)
+            endA = np.zeros_like(red); endB = np.zeros_like(red)
+            if horiz:
+                endA[y0:y1, x0:x0 + 2] = True; endB[y0:y1, x1 - 2:x1] = True
+            else:
+                endA[y0:y0 + 2, x0:x1] = True; endB[y1 - 2:y1, x0:x1] = True
+            sideA, sideB = self._touching(endA & red), self._touching(endB & red)
+            if len(sideA) != 1 or len(sideB) != 1 or sideA == sideB:
+                self.warnings.append(f"valve at ({cx:.0f},{cy:.0f}) sides {len(sideA)}/{len(sideB)}")
+            if asym > 0.25:
+                kind = "check"
+                inner = prof[2:-2]
+                flow = 1 if (np.argmin(inner) + 2) > len(prof) / 2 else -1   # apex/bar side = downstream
+                closed = False
+            else:
+                off = spec.VALVE_HALF * 0.6
+                pts = [(cx - off, cy), (cx + off, cy)] if horiz else [(cx, cy - off), (cx, cy + off)]
+                fill = np.mean([red[int(round(py)) - 1:int(round(py)) + 2, int(round(px)) - 1:int(round(px)) + 2].mean()
+                                for px, py in pts])
+                kind, closed, flow = "isolation", bool(fill > 0.5), 0
+            self._symbols.append({"c": (cx, cy), "kind": kind, "closed": closed, "flow": flow,
+                                  "sides": (sideA, sideB)})
 
-        # ---- valve tags (gray text) -> nearest valve via optimal assignment ----
-        words_mask = ndi.binary_dilation(gray, structure=np.ones((5, 9), bool))
-        wl, nw = ndi.label(words_mask)
+    def _parse_valve_tags(self, gray):
+        wl, _ = ndi.label(ndi.binary_dilation(gray, structure=np.ones((5, 9), bool)))
         words = []
         for k, sl in enumerate(ndi.find_objects(wl), start=1):
             y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
             if (x1 - x0) < 15:
                 continue
-            txt = _ocr(self.rgb[y0:y1, x0:x1], "XV-0123456789")
-            if txt.startswith("XV-") and txt[3:].isdigit():
+            txt = _ocr(self.rgb[y0:y1, x0:x1], "ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789")
+            if re.fullmatch(r"[A-Z]{1,3}-\d+", txt):
                 words.append({"tag": txt, "c": ((x0 + x1) / 2, (y0 + y1) / 2)})
             else:
                 self.warnings.append(f"unreadable valve tag OCR={txt!r}")
-        if valves and words:
-            cost = np.array([[np.hypot(v["c"][0] - w["c"][0], v["c"][1] - w["c"][1]) for w in words] for v in valves])
-            ri, ci = linear_sum_assignment(cost)
-            for i, j in zip(ri, ci):
-                tag = words[j]["tag"]
-                node = ("valve", tag)
-                self.valve_nodes[tag] = node
-                self.valve_closed[tag] = valves[i]["closed"]
-                for n in valves[i]["nbrs"]:
-                    self._edge(node, n)
-        if len(words) != len(valves):
-            self.warnings.append(f"{len(valves)} valve symbols but {len(words)} valve tags")
+        syms = self._symbols
+        if len(words) != len(syms):
+            self.warnings.append(f"{len(syms)} valve symbols but {len(words)} valve tags")
+        if syms and words:
+            cost = np.array([[np.hypot(s["c"][0] - w["c"][0], s["c"][1] - w["c"][1]) for w in words] for s in syms])
+            for i, j in zip(*linear_sum_assignment(cost)):
+                s, tag = syms[i], words[j]["tag"]
+                self.valves[tag] = s
+                for n in s["sides"][0] | s["sides"][1]:
+                    self._edge(("valve", tag), n)
 
-        # ---- equipment boxes ----
-        bl, nb = ndi.label(blue, EIGHT)
+    def _parse_equipment(self, blue):
+        bl, _ = ndi.label(blue, EIGHT)
         for k, sl in enumerate(ndi.find_objects(bl), start=1):
             y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
             if (x1 - x0) < 50 or (y1 - y0) < 50:
-                continue  # text glyphs
-            tag = _ocr(self.rgb[y0 + 5:y1 - 5, x0 + 5:x1 - 5], "TKPERC-0123456789")
-            if not tag:
-                self.warnings.append("unreadable equipment tag")
+                continue  # glyphs
+            outline = np.zeros_like(blue)
+            outline[sl] = bl[sl] == k
+            crop = self.rgb[y0:y1, x0:x1].copy()
+            ring = ndi.binary_dilation(outline, structure=EIGHT, iterations=2)[sl]
+            crop[ring] = 255
+            # keep only the central band where the tag sits
+            hgt = y1 - y0
+            band = crop[max(0, hgt // 2 - 16):hgt // 2 + 16, 4:-4]
+            tag = _ocr(band, "ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789")
+            if not re.fullmatch(r"[A-Z]{1,2}-\d+[A-Z]?", tag):
+                self.warnings.append(f"unreadable equipment tag OCR={tag!r}")
                 continue
-            m = np.zeros_like(blue)
-            m[sl] = bl[sl] == k
-            node = ("eq", tag)
             self.equipment.append(tag)
-            for n in touching(m):
-                self._edge(node, n)
+            for n in self._touching(outline):
+                self._edge(("eq", tag), n)
 
     def _edge(self, a, b):
         self.adj[a].add(b)
         self.adj[b].add(a)
 
     # ------------------------------------------------------------------ semantics
-    def _reach(self, src, closed_override=None):
-        closed = dict(self.valve_closed)
-        if closed_override:
-            closed.update(closed_override)
+    def _reach(self, src, closed_override=None, mode="flow"):
         start = ("eq", src)
         seen, q = {start}, deque([start])
         while q:
@@ -143,39 +166,60 @@ class RasterPlant:
             for w in self.adj[u]:
                 if w in seen:
                     continue
-                if w[0] == "valve" and closed.get(w[1], True):
+                if w[0] == "valve":
+                    s = self.valves[w[1]]
+                    closed = (closed_override or {}).get(w[1], s["closed"])
+                    if s["kind"] == "isolation" and closed:
+                        continue
+                    others = s["sides"][0] | s["sides"][1]
+                    if s["kind"] == "check" and mode == "flow":
+                        up = s["sides"][0] if s["flow"] > 0 else s["sides"][1]
+                        down = s["sides"][1] if s["flow"] > 0 else s["sides"][0]
+                        if u not in up:
+                            continue
+                        others = down
+                    for n in others:            # pass through the valve
+                        if n not in seen:
+                            seen.add(n); q.append(n)
                     continue
-                seen.add(w)
-                q.append(w)
+                seen.add(w); q.append(w)
         return {n[1] for n in seen if n[0] == "eq"}
 
-    def connected(self, a, b, closed_override=None):
-        return b in self._reach(a, closed_override)
+    def can_flow(self, a, b, override=None):
+        return b in self._reach(a, override, "flow")
 
-    def connected_equipment(self, a, closed_override=None):
-        return sorted(self._reach(a, closed_override) - {a})
+    def isolated(self, a, b, override=None):
+        return b not in self._reach(a, override, "isolation")
 
-    def single_isolation_valves(self, a, b):
-        if not self.connected(a, b):
-            return []
-        out = [t for t, c in self.valve_closed.items() if not c and not self.connected(a, b, {t: True})]
-        return sorted(out, key=lambda t: int(t.split("-")[1]))
-
-    def answer(self, task):
-        f, m = task["family"], task["meta"]
-        if f == "reach":
-            return "yes" if self.connected(m["a"], m["b"]) else "no"
-        if f == "component":
-            return self.connected_equipment(m["a"])
-        if f == "whatif":
-            return "yes" if self.connected(m["a"], m["b"], {m["hypothetical_valve"]: True}) else "no"
-        if f == "isolate":
-            return self.single_isolation_valves(m["a"], m["b"])
-        raise ValueError(f)
+    def answer_question(self, text: str):
+        """Answer from the question wording alone."""
+        for fam, rx in _Q:
+            m = rx.search(text)
+            if not m:
+                continue
+            g = m.groups()
+            if fam == "flow":
+                return "yes" if self.can_flow(g[0], g[1]) else "no"
+            if fam == "reach_set":
+                return sorted(self._reach(g[0]) - {g[0]})
+            if fam == "whatif":
+                return "yes" if self.can_flow(g[1], g[2], {g[0]: True}) else "no"
+            if fam == "isolated":
+                return "yes" if self.isolated(g[0], g[1]) else "no"
+            if fam == "isolate_set":
+                a, b = g
+                if self.isolated(a, b):
+                    return []
+                out = [t for t, s in self.valves.items()
+                       if s["kind"] == "isolation" and not s["closed"] and self.isolated(a, b, {t: True})]
+                return sorted(out, key=lambda t: (t.rsplit("-", 1)[0], int(t.rsplit("-", 1)[1])))
+        raise ValueError(f"unrecognised question: {text}")
 
 
 def _ocr(rgb_crop, whitelist):
     crop = np.asarray(rgb_crop, dtype=np.uint8)
+    if crop.size == 0:
+        return ""
     gray = Image.fromarray(crop).convert("L")
     gray = gray.resize((gray.width * 4, gray.height * 4), Image.LANCZOS)
     gray = gray.point(lambda p: 0 if p < 200 else 255)

@@ -1,0 +1,740 @@
+{"key": "60353a5e38e1084fba10cfdbbd4652b5073cc1da6d358e28734e062de987008e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.296}
+{"key": "528ce7bd1db9a58b70d079b77a7db4ebfacff4cd5acbe927eb3aaf7ff6771f91", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.459}
+{"key": "2df459e3e845c08343fc01c51d68886f815d4e2172691e93affcf6d2f6d8a867", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.257}
+{"key": "75336847bf0aee6aae7db3f94a64fe7a10b5b0726ef332ed911afd873c404fc6", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.257}
+{"key": "959aabb6fd721eb9eb7dc70cb075029234f05ed754e0da85914dea93e3d8be7e", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.417}
+{"key": "347112706d5efe3fedf6c9a819ed85179abeb4a941cb008c68af703bd79bbaf9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.602}
+{"key": "88e0691db9895a04291c66c5c75bde4e2ca9fce374fb15d0a7c45fbd721e9cf2", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.294}
+{"key": "6457b0befe041435d438aed0311d1d4f729cdab5298e617b93d0978807fdfb0a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.296}
+{"key": "b49827e8af50657c6af49bfac7fc985e7a1544558f00d4945f08da243624efe7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.277}
+{"key": "1e08ee8c98d078aac3213fb57b7c6032df170f9a7e8b216409f09d6f6ce2cc6f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.388}
+{"key": "31e16423d0d9aa056ca375533ea340d8f06dba8910054e925f8c694005e9ec90", "reply": "{\"answer\": [\"C-261\", \"D-228\", \"D-273\", \"D-290\", \"F-211\", \"F-262\", \"R-276\"]}", "error": null, "latency_s": 1.476}
+{"key": "45667d290cf56f96e7e31d9487bb5320beb4ee196e231ae38a952f83fd78f658", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.27}
+{"key": "90d10258b677b2ee6071d609bf741732e45fcb37b0b7c084a6c35aefb296e2a7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.328}
+{"key": "e18f3bfb6305faabdc6f56bae7d94bb7a4379fff8b0df904a8cf3928e41ef5ac", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.264}
+{"key": "4af845330d8d74f1b059d71026cd795d180ae5f6b49e30f80b7126eb7e94d363", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.066}
+{"key": "c77429328108fd7973f7736248ae44cd15ea0e9738c520cf947ed717e758779a", "reply": "{\"answer\": [\"D-294\", \"E-213\"]}", "error": null, "latency_s": 1.125}
+{"key": "cb506129368b3d692a7748cac7eb9e718aadfdc493f6de1e597dd5656f161d41", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.052}
+{"key": "66ea3493faa77a1da7ef16aea96878a434e404d67c39e6ca033e5dd39761aae7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.098}
+{"key": "2ac749870808c0be633b5d50ffc60c80c1192d943e57c44180a2c1f4fe556924", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.117}
+{"key": "6223abf3ac85aec495f5a78be79490f723b9ad04db7545f0fd9fd829a8ca22ec", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.15}
+{"key": "e77bce63213286257e15c96ff041316e895ab8a22873caef14acfd5f2cdcfe95", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.024}
+{"key": "16188c9746917f75d9c8cc5efe81757ec8ca9476e2bcf670faead0b5efc178df", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.105}
+{"key": "cc7267e0a89a66aafb22ef6689ae4de9019288f03a96508d3e5593158092c5bb", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.213}
+{"key": "90492bba8dc62b29a4a08fdde150d87ec30a6bdad22aa2809fc6157aeeabc8d6", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.528}
+{"key": "16997858406f2fdf28a1969dc10c1c163ea78cedbd5b72ef1971ae01ac10082c", "reply": "{\"answer\": [\"C-110\", \"F-143\", \"P-169\", \"R-103\", \"R-144\"]}", "error": null, "latency_s": 1.419}
+{"key": "657c8da905e74f30c10b462d1abbff85da6e96135f2a32b6689bfbf6ac30d6c1", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.373}
+{"key": "95eaecac66244ad34f115f6f7a048de94f2eecb620a41d4966e75a3d17e03fee", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.378}
+{"key": "95107dd34f50ef25646300e0531da85e3a71d26115039f46f88b85bd962cd83d", "reply": "{\"answer\": [\"V-100\", \"V-101\"]}", "error": null, "latency_s": 1.506}
+{"key": "82789a64b17ef734a9e0addf896b18454daf605fda5f403c6cae2583a59f5085", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.401}
+{"key": "b617b244a32a95b84350fde3f0f9ab400c458c769fd4188a7d6a4d73821e7089", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.242}
+{"key": "99c1e16e7dddc2a75bdf127bb91fa0eaece96b6958333add7a704e494270af97", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.608}
+{"key": "d91b4438a90d648b907d96fe447fd97ea90b2c41a59ec73613044feda021ff07", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.703}
+{"key": "201a8129b270f2b3840c7b882846e28a3f6058892ad997a16e7159ece7945aba", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.641}
+{"key": "616f2ca90f050e2c741b337599fbf96d77fb4c262a5b0bb5f01312ad317f1157", "reply": "{\"answer\": [\"XV-18\"]}", "error": null, "latency_s": 1.537}
+{"key": "5eba33d2b4a078c6a4501916e84c6694b0c688e6dafd86160383c819fd647d0d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.571}
+{"key": "b921047d418f7eb9bd565eb567e6e39e353a9dee77847fe62d6f95c5a66e3bea", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.682}
+{"key": "62e06aba981f3011744f5cf28bdfae5cfe04e877133a7485cf0cd707bad81a42", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.581}
+{"key": "c2beff82f5087461ec3bdda4f950fa57c515dddd2cbcb7195ec9b064c2f27d75", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.582}
+{"key": "974a0370a340a1168ea2963b9e1c2042fae3ccadfde4d1b1aabeecc91ab1fa86", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.067}
+{"key": "524b367c554b6279b8cc2b20368117970cafdd13c9b8cc023ddc5a4204cf250e", "reply": "{\"answer\": [\"C-114\", \"C-125\", \"D-140\", \"E-135\", \"P-145\", \"P-153\", \"R-179\"]}", "error": null, "latency_s": 1.097}
+{"key": "6b8fee01752ca4f114961cbac51b95b19c9d46d2c04140805fd4a5df71da50f2", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.164}
+{"key": "48a8bfd7c6ed5b2562ad6176c514e9a9ec2fa84a4a33d84a03b559e0e8bcb9f6", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.338}
+{"key": "0ba52de18b4788d66f59fcbc6e3a40e285d5a72229eb41ff0d2ffa67e34a3913", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.269}
+{"key": "c4d8575d796257ea327f120966db20a83b0fb20825b0100dbcf329a427484b16", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.366}
+{"key": "3cd829b2b931ec0965604fefb33e9fcdc8a9569e2932b2d8f38f0996ceafa6d3", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.2}
+{"key": "5c9c02d2829f2a0e2452120013d60b9a5f7a50f547a4c4ed270fd1901826ac5d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.358}
+{"key": "fe96ad83d1b8b0f386bf7e2a4b47fdc51121f0856e8446e9011487134da10b90", "reply": "{\"answer\": [\"F-314\", \"R-329\"]}", "error": null, "latency_s": 1.415}
+{"key": "7150872ee2a1faebb16744abcfee1cb72065106eccb7f2c1aee4ebbafba84b21", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.461}
+{"key": "81677bc9ba3c1cb482a9c8d2a7f26034989fb5f8643721cf92d9b68e60757b83", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.576}
+{"key": "a020325303c8d1874766fd01090b25756f89c201d1ea62db95c10bb5ab09e1e5", "reply": "{\"answer\": [\"HV-1\"]}", "error": null, "latency_s": 1.406}
+{"key": "e29f8e99dc7a0003809ab12ad609c58c19ce3ab0da73be81abb6aeb574fbb114", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.473}
+{"key": "be3234d0d392158c841c9f4faed6254769cf8f4e208f631545e336e874239aa3", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.413}
+{"key": "302f12867f0bc3f4cba95e3ad2b075d623a085327645c25549c49e568b3ee150", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.55}
+{"key": "3d8f6ae4047e95bc8534fdd82bd0e0f150f31a81df95963501dd85463b820fc6", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.378}
+{"key": "790969591b208d420b4e7d684fe031b80cbb1f17c8d51f5b1a42cfbef73c4f6a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.959}
+{"key": "d9963e7fc1f44e6d708ede5ac160f519b69ad87fea48ed44833c067247cb4759", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.928}
+{"key": "c396cbfad144731f5aedc26eb15a9fe61516731a905c81197784dc956ca3845e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.964}
+{"key": "f5096f8a7607165622d8926546d8d1bd2b36cc42a16fcbb6b684c9d181cbd393", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.083}
+{"key": "1b76e33353b024f740697b513ea23f7e447a075b507bfe70c64deac278c0fbeb", "reply": "{\"answer\": [\"XV-103\"]}", "error": null, "latency_s": 1.131}
+{"key": "39581fb0b8834a1b528ac789e490830a660d0e1dd773ffe2ff4cfac3532e291e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.026}
+{"key": "ac8124a5b3d4e394975d7707804be581b47e1cf6627784647bc10e569db765fd", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.025}
+{"key": "0545b584c0fcf4b87a94adfa4d0e06f344b1650b97e75c93ae398ab15f32d04d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.285}
+{"key": "301de2454c838721b18f42ff517bf0583ffbf72f0d4e8de14e1f3e07c3175bf0", "reply": "{\"answer\": [\"D-105\", \"F-101\", \"R-151\"]}", "error": null, "latency_s": 1.473}
+{"key": "2e90273b73891b030d44dcdbf04e8318067eb1dc9d86ac992a7b236827f1196c", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.252}
+{"key": "61dd0ac5598f9d87ecede225304fb9f510158112c4a5931bdaa0e46f337924ef", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.335}
+{"key": "1531614818fbc602bd1e5a7863c1656ba50fd2fda9a59d2fa9d202a4746c7dda", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.372}
+{"key": "42506795ccc50043f2070575ce8cdbee21da8c939399a6743fca7f077ca3bd58", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.198}
+{"key": "2afb51709c5d8db8548d7f2deb80a5ee4e129c49df790598ea0bf7a56385a2f9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.16}
+{"key": "6c55346830f2d866fd4c9a5adeb87ce30fe02d3ca7305955fe2b3a807e46b9dc", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.881}
+{"key": "869bfc801f320af9c129498c4a13beead3122947f6985bc6ed1760048f932023", "reply": "{\"answer\": [\"C-288\", \"D-205\", \"D-249\", \"TK-259\"]}", "error": null, "latency_s": 2.037}
+{"key": "f23c11f678471b43171c50d8f817c3d2a844f60b6b41a2647ec247d368686a4a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.026}
+{"key": "76dd3f6d93bf4d4c262000ccc39795d939863a732b30b0068b1f69a3dedc56b0", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.823}
+{"key": "fd70ba8e9b3606931ab5c1b1ee741453fefbdb49e8d515ad56c22f7cce4b854c", "reply": "{\"answer\": [\"HV-15\"]}", "error": null, "latency_s": 2.099}
+{"key": "db0f634903d3fa35164aba204cca962a64b22baa61063120a054cf8c84b34c1a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.78}
+{"key": "7d995db0332cd7ab6bfa4aa0cdcba711ee5543e9875fc183c97d1400b544db04", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.767}
+{"key": "410a1b21f4c317ebf981401fa2db2098b33b97ac8a50e5c3b73435a4c2a5c06a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.395}
+{"key": "b4b3a51dbad5966728815ceb1dd036733292cc20f2619e82c87c47c875d73c1f", "reply": "{\"answer\": [\"C-205\", \"D-249\", \"P-239\", \"P-290A\", \"R-230\", \"R-251\", \"TK-291\"]}", "error": null, "latency_s": 1.334}
+{"key": "b77379880086ae8838b2e6a2073a4fa23a3965f9af80e7f600b03962330745c4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.284}
+{"key": "f55c35a9d61d38186c3907700abff4c959a0195d2bb46395e2321dbe6493496d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.274}
+{"key": "53defa681573c8204c76226392bb2c1efb7041e230285ff43867bb5851628976", "reply": "{\"answer\": [\"XV-12\", \"XV-14\", \"XV-15\"]}", "error": null, "latency_s": 1.288}
+{"key": "30117352922e0b20bcede9ebbfee80801091e790c42337c538afc006c53825b9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.292}
+{"key": "2e6d15857c51f7164e91cada6272b2e6dd8bed2168a8ec15842f96e23113fd65", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.347}
+{"key": "e534e1fdd52e524e73764c4a122abc9e026634215311e77b402e0c387375a391", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.782}
+{"key": "470cea259d9007c4ab98fec1b1e3a5d8b4fa481dd3b3a4b173d17ba51e8b26a6", "reply": "{\"answer\": [\"TK-313\"]}", "error": null, "latency_s": 1.888}
+{"key": "3f211efa8dda19c43291bbea7e76d5ddcab8718c38848164d25539db3085decc", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.938}
+{"key": "9c4cc8c066739525ebd4dbb92d33b62cdd5bd7cb70415b25b40f412b3cf5d43c", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.929}
+{"key": "e7941c57b58b4da2461d61bd163079035baccf26c499752f6dd0255e1db617db", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.989}
+{"key": "168c4c8c07d48bd5e5c6c5862904776cb5aea303882eafdba57518fad6e2b998", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.947}
+{"key": "ac9f083f33a7d6505598fd89b0ac8716ea21e758311333603096c0fc873799e8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.894}
+{"key": "8e28979aabacf0aab3ccfaf48b2104a2d03b714cbab30ff26a38e39cf2979913", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.333}
+{"key": "6bbca5a8c70c47b7b0c28d3bea4bf2b1a27166b88e0fe756a7729b6c5705e68c", "reply": "{\"answer\": [\"C-135\", \"F-123\", \"F-138\", \"F-186\", \"P-104B\"]}", "error": null, "latency_s": 1.583}
+{"key": "76354a0a9eb707a467fd5b00464dd3a76bc174a677cbbce5f2a768ad6a242b5b", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.347}
+{"key": "b76fc31f15b83525c3530f102e9ba7b188c9e4f2a8f14e450bc7d45b114167ce", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.283}
+{"key": "eb04ba9305957b88dc9e7619f10e831bc64ed5fd1673db95a539ab772b100f01", "reply": "{\"answer\": [\"V-100\"]}", "error": null, "latency_s": 1.297}
+{"key": "85ad856bae9567c3092df5787f332a30ed7c5f456ced2475e9fd3a825064dc17", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.361}
+{"key": "d37982c7c9111fc2e66caa6aa3a23659bc8eeaea4f6095baef3744f5a5f283f8", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.226}
+{"key": "10f5e730cb6a455f6406615cae51975c174ae5d5bdcb76072eef9588b0d2c14b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.759}
+{"key": "21248e30e4a35d459e0aed9c1555d9296216ee0f6494b47d0dcea40d0515cf06", "reply": "{\"answer\": [\"D-398\", \"R-364\", \"TK-360\"]}", "error": null, "latency_s": 0.899}
+{"key": "655f57cca8a7cdb1f8d2cc1c050539fdb864fa8947d564bd9be8ba2cef6bf0c8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.738}
+{"key": "fa6a69bbccaebf470ee7d0fd2ce9fa14ff6e10982e987e38110e648ace696e13", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.862}
+{"key": "7ca469a5118c5250f84dd8489b22069fc8688935aec32525b5f36d4bd095069e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.713}
+{"key": "d115a7643f9845de5925aa5bdf559e5716cb9f127dcc6d34ce1c2a94cd9e27b9", "reply": "{\"answer\": [\"D-268\", \"E-217\", \"E-236\", \"F-277\"]}", "error": null, "latency_s": 1.827}
+{"key": "99aa112a62bef9511cf6f13ec68f6d78be84434e67080ae9080278c667b5cc86", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.997}
+{"key": "c175334dd5fdd28a1cf52931ed23e3813f8581c9dc59b393127fa905b1e36842", "reply": "{\"answer\": [\"V-106\"]}", "error": null, "latency_s": 1.955}
+{"key": "f3ca28ec2478b8401c14528c4703e09bba332e2308fe98b9134ffb2fa1d71813", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.908}
+{"key": "5efd5c565ef279fbc9a5426d4b70788af83ace2ce49c60816939521807a5a696", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.991}
+{"key": "f3ca28ec2478b8401c14528c4703e09bba332e2308fe98b9134ffb2fa1d71813", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.917}
+{"key": "48e47c772b442143715d54c6bbffb7aaf2a5fe7fab919e4d6c7206f1e31c7341", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.907}
+{"key": "8f2f67261a0671754c117781ea189ffe1616ffe43c963fe173ecd05f04dda4b7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.011}
+{"key": "c8e24df406f6ce712f26efe454e5b3550fab3fd6e0ef759cb0ec1cf232c89b17", "reply": "{\"answer\": [\"C-379\", \"D-376\", \"D-387\"]}", "error": null, "latency_s": 1.222}
+{"key": "665aec6cae26dd7e83a928650f710734dba82532f917dde23d9ad174f2c0031d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.031}
+{"key": "65a330f4d7c2daaa544bede3e1358e8197f3f09674f25d23e0e3fdb8b55a0d0b", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.065}
+{"key": "2e1cb4a4895d6d5fbdf1417ddf7d7ff7c28b9888fa043420ebed987e436146e3", "reply": "{\"answer\": [\"C-153\", \"E-142\", \"TK-146\"]}", "error": null, "latency_s": 0.666}
+{"key": "526c59faccd28714086141bcd1130079523156fcae4a6dc9308d070f132e0fec", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.6}
+{"key": "66d3e36a49932eeb111c986146edb44efa6c1c6b957007ab5bd3fd5c5a70ae5d", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.605}
+{"key": "c59d2be6bdec2b1494467cfb60c5125ea6da75bf3df163abcfa9322fd0f03a7c", "reply": "{\"answer\": [\"D-336\", \"F-306\", \"P-324B\", \"P-333\"]}", "error": null, "latency_s": 1.27}
+{"key": "981569cb6ebc98c401fe8fb3bcdb5b6279c92b483ba786f27e2daed84a9b6e5e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.312}
+{"key": "ce1aecebe5a30d247686f543cc477d82127eac469a4b6f9bc96befaa66056d35", "reply": "{\"answer\": [\"XV-101\", \"XV-102\", \"XV-104\"]}", "error": null, "latency_s": 1.288}
+{"key": "405a8848482370db84513a3d71aa89e069e283dbdecbe80c3d22f359e4a41cfd", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.254}
+{"key": "1151064a030e37294f569feee9584e5a0bddab47b505abdf4ad30a26dc383d8d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.354}
+{"key": "1215e40883223e66ffc30d891c2ead20f8ef5ce16aea05ecd53bf41775b23ab2", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.114}
+{"key": "9e23ac55a51ac565dd7cca1717520e755570a8a8c91e88980b7fdc53ec48972b", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.15}
+{"key": "deef91e4cd88c6d7804603040f9a8e8868852fe3e2374a068c504fd02d594529", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.105}
+{"key": "ac35d977d926e879c68e6209ced208e0ddb33f8130070a1d1d0087cc60a23adb", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.111}
+{"key": "3bb712d89facb08ebfe6b9769e5a2d136758d966af8aae235525ed90f4be10a0", "reply": "{\"answer\": [\"XV-14\"]}", "error": null, "latency_s": 1.037}
+{"key": "a94b36326b6ad4498fac40710be44d1fa251c4da483f3beee98d8bb3289b8565", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.13}
+{"key": "5d0c67a9a7854f53fcfe9006f380e3009d629dcb045ac166462cff062800dcb9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.071}
+{"key": "d73837c5eb133dc7cf3bc18ad2b1bf4e3003557a94c65e62a99b4e84192ab24e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.443}
+{"key": "caa67433b19dd68ac5866d649659bfbb0d2476c431ef9591691c62eddab86867", "reply": "{\"answer\": [\"E-329\", \"F-375\", \"R-319\"]}", "error": null, "latency_s": 1.406}
+{"key": "a85b1b3cad8f6e720c28ec0e7bbcdb1afdb745db90644ba1219580a01a23fbc1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.507}
+{"key": "83fe59fe03187ff424d9ffe50af5f8cf0058e872deaa47ed26c8efd93a73f181", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.442}
+{"key": "026e0d60aaa9845ad29780bdab196cb4be9a7955adfe7943ef1eb7e5ac033694", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.531}
+{"key": "5f672d19c035e46ef57868081bf07040bc60e64709ffeed6295530588b157bfd", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.688}
+{"key": "23e7d0fd01600647d953cc40171d2d2fe22d132327f0022b4898094428145dbe", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.7}
+{"key": "eb400498213f42e381dd43f94277c008cb17c55bae985d55b23d8c4ef992597b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.519}
+{"key": "05b25b113b0b977c34e10da5093ba2af39f003e796b2a090ba12fe937a2078ed", "reply": "{\"answer\": [\"C-352\", \"F-356\", \"P-382\", \"R-303\", \"R-345\", \"R-394\", \"TK-386\"]}", "error": null, "latency_s": 1.544}
+{"key": "4566ffe9f4c926bea07888b168451eb3eb4f6939cb3b3f3ef793031e9d45ed4f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.538}
+{"key": "91cfe1a944eaed4aeb9d67c1230aad4d95264e2425bec8052c5fd252ff5cc450", "reply": "{\"answer\": [\"V-106\"]}", "error": null, "latency_s": 1.58}
+{"key": "eb400498213f42e381dd43f94277c008cb17c55bae985d55b23d8c4ef992597b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.402}
+{"key": "fd84e4dabf6790de97d62c47de8ea609e00d18483a453897607530b792dd2b35", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.333}
+{"key": "0405ee638bf2eb0d6675a5723fec56e79eaa2aa8a2be3296ff163635e84831ba", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.754}
+{"key": "cf46db636382a295fba86448b5a9ca35bd793fd4a7c40b42ac65149e92ca59e0", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.846}
+{"key": "d2dfee41bbcd51edbd19827583982c54979cf0405ca30ca48043b87c23091589", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.789}
+{"key": "2c66121bff8dd3f666c4fa119fc07cf02cef7cd6572a00daaea49de255ed19bb", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.804}
+{"key": "abb3e621a7085d20e83b33f48e6fdf274814cea5e43fa5466b735cdf2fe05ee7", "reply": "{\"answer\": [\"V-13\"]}", "error": null, "latency_s": 1.747}
+{"key": "818f6907d32b88c1db600b275cdb2b7bd6dd7530f1eb02167fc86e25ca3c3b21", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.686}
+{"key": "64174d035b3d5c26279070def84a5f4e64c8023e945020c59acad63ebb82701d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.626}
+{"key": "0442a9d33926c27c98501475a66c4ec195c69cfe53294a7dddf72a0184814805", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.624}
+{"key": "323949102dd568586231e5b9bf490bd4c49d62b7549b85eb99463dbd373022d5", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.772}
+{"key": "afb5c74f3c4437255824c6fed0fdb4676bb152ea3970bbeb3a40c492739345e1", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.645}
+{"key": "3d687807773e26e2b047bf1e4bc8f973686089fe404cb1b636786ef3d7ed4276", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.681}
+{"key": "3dd14753dbc4aec69686fc79c774dca4f4a817a2358b939ac53e15ed8c58f10b", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.722}
+{"key": "52c4d95a23adcce69cba182795d0bcf3ce7d3d1a5a78991e62803fa65780e995", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.769}
+{"key": "d339d1766399ed6faab05b98060044f415c6b9ecb7034042e6f090cadc1f68f6", "reply": "{\"answer\": [\"V-6\"]}", "error": null, "latency_s": 1.765}
+{"key": "d9d717d06155b6e833fc9ee26b83ff80c9692375d53506ffb35db03fed8322a7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.592}
+{"key": "7a2f398db97c8c2dbb477c3f478f050d71b2a3f2d66d68fe869bab586cd058cc", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.518}
+{"key": "bf5f114d85ac02b942d2f112baccf21d7c0b1f1b5f574df36375ec3a52a80565", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.1}
+{"key": "5a35b4f7347801316ad54a34896dcd3f56b1dd7bfeb9ef512d9b3f6cbdbfd94e", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.148}
+{"key": "3de219ca9bd799b4205834dd16c2c066344ff764c32bcbaa7336095d58c681ef", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.095}
+{"key": "2b1f863590441e0c4a0823dcaa399f8d1c334d84d18075665a6c3cc7172b0c03", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.1}
+{"key": "52b0f6faa858d172b74fc2acafb1a3f27bc3065638b5807a074a05d64055d064", "reply": "{\"answer\": [\"XV-13\"]}", "error": null, "latency_s": 1.063}
+{"key": "2a7e9a55cbdbf644cfe090e117e5593547e17f08aae1e7a75518b034835436fc", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.965}
+{"key": "c9ad0d239b4f5109608103efa95b16e76bbb9075f4199ddd90cfba7ed075a831", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.979}
+{"key": "36ae161403985cd420d0266b349f3277453347e41d86144b22e5f82f2076f0de", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.969}
+{"key": "84276c25cd3ceef36964b1994d03d643c6da4a8a6c2bd69785230b81b2ffa6d6", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.065}
+{"key": "9abe80bd687a6f775fe5dc014eb675ac4221b83b112284db06e025b4a08dfdfb", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.589}
+{"key": "2a0f4f5bdbe9c7d94ae03991e332cb97124c3fd3487b0e2279ba98b1703dffdc", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.421}
+{"key": "67f27d84fbe894c06728903967cd23237b2eb242bae5e7afcd885dd269625e62", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.385}
+{"key": "c1390ef6bb536b1bafcfb61253ba2b38266f1d760d9f613ecd1541a3b8e06ed4", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.474}
+{"key": "11ffdb89cc92262fd8c6edf3ce6664dbe74cc6f18c21dbed04c3ac7ca4e83133", "reply": "{\"answer\": [\"V-101\"]}", "error": null, "latency_s": 1.484}
+{"key": "d8a14e88bfc5a449cadf071bd0f1a28a698508bd6e6c3089e2e432426f90100b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.723}
+{"key": "1d348ace2450f5f071f3733edc2d7774b8f5c0ebf3261964398790e0f4787491", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.402}
+{"key": "bcfcf8d8a1064c223bfa94b79f735c633c3c8fa969a4a41e4146b57a458ac7df", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.364}
+{"key": "4eb5cc43380654c5a44de264460959859d3a9f454592304501cde2fa676d2235", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.447}
+{"key": "1a2cf301d0ecf4a5e24a3a9954cbcde9e8a60fef1af2bf76728d15ae9944fd50", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.58}
+{"key": "a82cc0f21a856ab2b401dcc35c93bd985de7fc11801a81169ea74490d2223f7e", "reply": "{\"answer\": [\"C-129\", \"F-143\", \"P-153\"]}", "error": null, "latency_s": 1.548}
+{"key": "3a45246a51d81dccd1718bccc55929bd8d06e601bb71c60d865d4317f64a0bdc", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.451}
+{"key": "ecefd7179c835f5240d9b776fb74adf14b5e68613ad8870e59dc125130b7eaaf", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.416}
+{"key": "ea63da5fbbc0c240d775d3a2fee64e8c11dcd8d3c0ece6eb7c4f9c0894cbde97", "reply": "{\"answer\": [\"V-6\"]}", "error": null, "latency_s": 1.39}
+{"key": "f9bed2f5a0d5ed13998f9a2b106caab7c0ccfbeefd6467f5d0eb87cb200604c4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.653}
+{"key": "276616685897fdb5c686094029bce44cf30b4d3d8b65e0f7784d8cf955ba6f96", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.608}
+{"key": "0b0a11123d6d48cd69c67d90e95a2eec1ac2e03b49eef78ba543d9ec05eb9ba5", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.615}
+{"key": "564c1296338b0e7a2dfdd13c7313426b36415a05a7f1dced512a6e96f65c59c6", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.633}
+{"key": "50479951049e500a07be9dc996a0183e564745e4633fc14b32a4527c2083a0c0", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.736}
+{"key": "ba6eb31f9ecfae9fadc23a496b66e8fa4e1f40e9825ac81e4b936f67bb6d68b8", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.815}
+{"key": "6312b2cc3674cb2c170291364df7dc60a87df32cc43147dea70b087342bc7d31", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.687}
+{"key": "2896c1cb0152323ca9c269732fec2961480b530a2669b086b3d2c19f047d55f4", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.603}
+{"key": "e4071dfbcf5ffa16721f8aa61d0bc30ff008d257626094e2d7cab7b90c75d29f", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.532}
+{"key": "c9874889dd59edc5b27f5854f4389a368d84b70b13000319d6cfd7f26d346de7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.543}
+{"key": "6426fc6c3cf11dc5d1eb90dfa8ff49fa1ffdd2a0454a186f2581090f2465bc9c", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.63}
+{"key": "652d4b154faca3d7df89d024d98ea9492893a414f27edd331d24cceaf22d4ed1", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.813}
+{"key": "0e7baaabbae9800ace71221f707c903a55984f1ec5142651aa75789497fab6bd", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.653}
+{"key": "fb662d968aab9877df5cf388cd591e641d606508a794cb0b05ee1cb995cb00e9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.393}
+{"key": "61c8e576918b40000df2e216ff2e0622837699f4026efc6d11a3aa7ca1289ed7", "reply": "{\"answer\": [\"E-325\", \"F-354\", \"TK-347\"]}", "error": null, "latency_s": 1.44}
+{"key": "4cffa6ec859b000315390276e47cf5b8615185ff87fcf9192cf21661db14aa02", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.386}
+{"key": "3fb5f2c0c59762557609f30a8271204a9afd4eb22f42c01f4f07f29001c9b748", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.509}
+{"key": "9b98d5f18019db8cf391613be317d7eed43c190f8576335a9f9234f348174f70", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.457}
+{"key": "bd9377eeed379d88267c61f24509a872d4e4dfec130d66f85c3b006575c29393", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.426}
+{"key": "3c0079b491080b54c7efafbf987d0477cdb979c1255c4b72a33d7b385a45d73e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.327}
+{"key": "6e923340ddc13ad7b0f8d8dc5bffd1bc5d8de7a48661ca5368869b1e23517ca9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.371}
+{"key": "6674320a26c198d4ca3174fcd1a24f23edf3ba2aa5df22c75cb049e75581fd32", "reply": "{\"answer\": [\"D-336\", \"E-356\", \"E-357\", \"F-343\", \"P-325\", \"P-326\", \"TK-374\"]}", "error": null, "latency_s": 1.34}
+{"key": "cfb6fcd6e99f5df8a4c46cc7a44af9a9a7c3f4171b44cdba38507be6579c2d7b", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.457}
+{"key": "ed0f84c5267edf953140c52a32fbf764ddfabed561624a7c684e11737262296f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.653}
+{"key": "8b455de04ae3a8addca4b47646d247be341f3f4a39658d64c92a231e0b09f449", "reply": "{\"answer\": [\"XV-4\", \"XV-5\"]}", "error": null, "latency_s": 1.544}
+{"key": "a56e7b55a4be3727f5d5152c83e6215192fd9d3913f75db0883442b102257e72", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.573}
+{"key": "51dc4c70fbe1bfaa54d38477cf383757b7ff51ef0286b6ddeeb4794d55cac792", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.524}
+{"key": "fc0d719a808639059f580b8c49dbd1b54cc6ae72bfc6db3d8d0f3e7d214998d7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.374}
+{"key": "a6d27f1590de205e8ddc17526f96da73381acaa10f9153ba54032a9d9b599aea", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.316}
+{"key": "44af5f174a06ff6af8f1c17d1e5d45a89c42f5f20ca44e1158dd29fc34e4acde", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.712}
+{"key": "5813a97959959041eeb13755b3b5828a1f36363e3cf062f37420c5914607161e", "reply": "{\"answer\": [\"E-209\", \"E-276\", \"F-246\"]}", "error": null, "latency_s": 0.745}
+{"key": "cbc3cccaa0baa29913a49125fb2bd0f2a0c37eb9c87894769b602ee2cf290d55", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.794}
+{"key": "1fd2d9348522c9f9cd6148fdb7d8173bde93f3f937515dde0f1407fe762791b4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.764}
+{"key": "6b5b15f9361a85d940ea1a06c94aadf84a80e2d97377cf6bfadf2c017f06c599", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.834}
+{"key": "95e467b65b456ee6a830d494d81c7c3057953912efb3927a068bc8f63dac9f7c", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.853}
+{"key": "e2b5faec2e09924a2a7e1867d9077ffcbe460f7e34b105ffa5238708bd57e254", "reply": "{\"answer\": [\"C-289\", \"D-265\", \"D-277\", \"TK-224\"]}", "error": null, "latency_s": 0.793}
+{"key": "63f775fed330ce3eb3bb38b605b70cfc858fd91349fc04f5b82cb776e05fa0d2", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.813}
+{"key": "9691d08c81ac63990a2ddd5d16b1108fef49c75b33fdb4f0aa91684b135edb01", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.777}
+{"key": "57ee0169de52b06aa7d6895b0825ba785302aee85b422ea7d3be8638986e37ec", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.799}
+{"key": "c04ff501ac7493230740a4766a745d0edeaee35ccf6081720796e0bbeacc25d2", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.753}
+{"key": "1442be1a06d89e937d581adb137c10525446fea66c2c980fe2e924166e483b29", "reply": "{\"answer\": [\"D-221\", \"E-245\", \"R-206\"]}", "error": null, "latency_s": 0.743}
+{"key": "7d4b2fcebc4256e62e70740d49c0ec44e4924b165fd81fc20cdc7c1eaab71d62", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.833}
+{"key": "62560b8335679536b4895274b2c3640d6cb3cd31be961f1e9fd4b1c8659615ce", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.88}
+{"key": "888fd39bdeb7918c7a1b719c6c8722511cee872ddfd96218f5b8c9826c698edc", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.762}
+{"key": "c17e286b721032c5773d6ab78e4b496b73db3d52efcd7d70824395b91a09022f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.802}
+{"key": "05ba5027bf6595f9a1810b22234d90854a64ae276ba843700aa89766ec10cdc2", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.788}
+{"key": "8cd65e698ae8731b9787a2810e92366981fed3493afe8430c84619b466d8e19e", "reply": "{\"answer\": [\"D-246\", \"D-282\", \"E-231\", \"TK-212\", \"TK-243\"]}", "error": null, "latency_s": 1.738}
+{"key": "b99626e22cddbc64ff78544a79582f21930d17312a165bdf1c4b24810c0e5fb8", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.597}
+{"key": "387997ba4e416254004ede615469d15b029790c0d7b29c0aedb4f09787633293", "reply": "{\"answer\": [\"XV-100\"]}", "error": null, "latency_s": 1.948}
+{"key": "430cc4c9294890c4d8f712389b75c42fb782ad00f5b3e3318af52a7f7df72694", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.75}
+{"key": "b0f9f4b64255fdb3c7213945d5fb78c95c15917f69306dc6cee2d70e5c959344", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.675}
+{"key": "9bb350e498193972d54be2631f24d5a0bac937d2d502717902333cfa3cecbc2e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.594}
+{"key": "afe7d39872d09aa6b8587b11c5fdbd991c790af5e16f67bad4e9373bf56d7594", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.565}
+{"key": "8471b9fec505af29bcb60d5ff55213d15633453b6be0bc719963383bf42bb54a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.503}
+{"key": "9287d830f2370bc217483d5ad5ed7899abac02e3d3c2d626b2b5a235c5a1a5f3", "reply": "{\"answer\": []}", "error": null, "latency_s": 2.115}
+{"key": "1333f2960c931b867e31c14b508bbc4c637905fd50a35711302c99e876949840", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.082}
+{"key": "bd38d1c682c2ffb359e020753a97ae3d77dccd69aae813872cf1c126cc87623f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.231}
+{"key": "9c5a8fd6cc66f278d216a16b970b36fb41fa153b3e10fd7bb800bcabb69d0fc7", "reply": "{\"answer\": [\"V-107\", \"V-114\", \"V-115\"]}", "error": null, "latency_s": 2.031}
+{"key": "148070a2503c30830bb7bcc834e6e5609816d31e159d57ff1ec23ded1a6cc003", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.164}
+{"key": "79588a04f6135f08b7ae6d209243e4535352b4f93de7ec8ad69d7d5a862aa456", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.123}
+{"key": "91e2e0f47b6a2ccbe6ee2c278ff1866533905655643db5aac42b6cd2bae2b656", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.322}
+{"key": "feb04aefc590d177998650bbf761329bf44c5f628245272530a33f6dd4afbbc7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.367}
+{"key": "cc179432a568398ef5f71c844d20fd77459d9ff26a50b2f22114f1cbe7617411", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.05}
+{"key": "c3bea0be35711b89e86a3d14311cd8ebeddf8aefd18b33dc393cd7c9c7177f39", "reply": "{\"answer\": [\"D-314\", \"E-373\", \"F-322\", \"F-366\", \"F-397\", \"P-382\"]}", "error": null, "latency_s": 1.121}
+{"key": "ae52c7d4d7dd5c2e7686238df97175aada90737b0454d9fc1b111e95caea1af0", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.054}
+{"key": "28e545edbe5128e10ed5dda15cdab3302b765b23f73ed1ef95fe5c04d4c62a69", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.082}
+{"key": "a03f37ef186e21dd8fc4f77f0ab7480b8592ef295838f60e0f0c6760de5729ec", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.033}
+{"key": "bf0ea776baefb246288cf2c483b512acbfbff7959b516ba47b3696b8132551f1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.07}
+{"key": "60da1f9857aa7cffdb8e025ea79f4c3d41ad49b973974e4c3da9389ce643fb30", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.062}
+{"key": "01a868b2568ad7c84aded092521bac02ef9590b1285805a3b8982f2cf85c2b72", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.176}
+{"key": "487957c0822ff6d3a3f9347537031ffd5220bdf29d3adff44d906fe4fdb8df7a", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.149}
+{"key": "b8cb2d8ba9768a0c618c52e5b18a7c31a649f6f709bf6e7a2f3b8be98d752bd9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.205}
+{"key": "ee1dd319cb5d9ba5088392da2ac605c5da96ff66b2632cc4c001730c253d52b8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.25}
+{"key": "01f34745548e30793d8b2e3ea188806320e05af0c7179e59d452a59baa2f0316", "reply": "{\"answer\": [\"HV-103\"]}", "error": null, "latency_s": 1.222}
+{"key": "480e8bc64a92bc19c2888132848626cd8b2b927f72d09d9ec67069d2dc1f42d1", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.274}
+{"key": "a771db2f019a278e3049486efb68e8ad628702a0c22aa2f8c91e057e3d82af00", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.274}
+{"key": "a73a43c6d191d4e004b11001ede1ac20ad08da75dd46bddc39814616959afb69", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.021}
+{"key": "e48e2d9cb07621663d8b8779837e3ae29be04642836ea29d546ad674b3c4dd3d", "reply": "{\"answer\": [\"C-147\", \"C-157\", \"E-148\", \"E-196\", \"TK-172\"]}", "error": null, "latency_s": 1.114}
+{"key": "905519a5a370991ec722cc85a33bc214fda930b15b398c019d46a2d77dd02ddc", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.058}
+{"key": "152c566cd5760a6ffd70ace6f0ecc81e21b5f7e42aef76c210d28011429709d9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.082}
+{"key": "33d9113d05ed5ff56bd82068f5c49dd72f57e4f4bc85e3cc009f32c0b03a8225", "reply": "{\"answer\": [\"V-102\"]}", "error": null, "latency_s": 1.071}
+{"key": "1d809c0c7d1183089b2fb393b9e5636d7856ba90a69f8d6e24531c62e2718379", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.031}
+{"key": "9b91bfcc5ca6b4fc07a232dc1cb6c1698cd26b9a779f8a8266be7d43b1a9cc37", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.04}
+{"key": "f155157694bc2da3c6cc98f6eb7f7437f152f39ff70c88e1cfcf27e77f3e6bf9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.281}
+{"key": "db1531b538f55fc2a467fa9691db8ed576650027b051f2e2ea5a459354e25833", "reply": "{\"answer\": [\"C-184\", \"D-169\", \"D-175\", \"R-158\", \"TK-103\", \"TK-180\"]}", "error": null, "latency_s": 1.299}
+{"key": "cccc41b2781bf30dd2c646082d6077ea79c9aa5b93d6e647c44cd94256198035", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.281}
+{"key": "b1df54f12682f76f33c19d9893c2bd91dc9f9a576a39183ab991e5c95fbafec4", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.302}
+{"key": "3fee175b81e2a0b8f33bd04a617702b69d8ccd4d0b9d258a2e395aacdf90a3c4", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.314}
+{"key": "f153d536798d9c14cc243eaf30e913e99be1ada7dd89dec82a47da2126d11111", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.299}
+{"key": "a55eec7ad78ebafcf9855a773aad41a047f2e8e08f87719e0cdfbe94c1a7a44d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.293}
+{"key": "3dc04295a7e13ac55ea7ff3d0cbaa3a478761624a8d390f7e3a70aadd8ffe166", "reply": "{\"answer\": [\"C-130\"]}", "error": null, "latency_s": 1.284}
+{"key": "de884a5530244d0c80d70ae3a7e21c4587970248b2749234757d9b84492881b0", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.314}
+{"key": "6ad61fe0b52dd154c6f7ed95ea0e30f7ca6d81731c19bbba17705a36e4751602", "reply": "{\"answer\": [\"HV-12\"]}", "error": null, "latency_s": 1.476}
+{"key": "20885fb4bd1fc447e672343f9dd8aacf19f56fe7e5ed86cc3a0ff67f02ca28e4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.322}
+{"key": "8fb845304228964884834421caa3d4f83613e8423fcf732d52fc515d5e1aad2d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.362}
+{"key": "a61a778ca1df44444c29972905e8dd448f4d16222ffcd673a630839772fd419d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.46}
+{"key": "d470663f3f1c42bb00382d505f16bb82dc84d196594998ce599f5ec47d9f424d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.425}
+{"key": "bfb96475fdad2ed97715c2e0549fce3f4e4c5d552b173d72903592ec4fb4f291", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.662}
+{"key": "b19069de901013a0e3114dcb12778c7e3e0c869a379fa854f76c4f21e357a0bf", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.564}
+{"key": "8f2dd3b05dee68d87f5c90e23ce25b3bd0f1f3c2fae3636ed6a23aed97761c2e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.446}
+{"key": "fc0d58bd22bfe956f1105ed24e31c18cd672bb791a0e62f5e579ab921e8e1368", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.53}
+{"key": "9a232181e2ef59593746080dbd68f57b2b5414c849ea2d0a6cc63c358fc0bfe4", "reply": "{\"answer\": [\"V-100\", \"V-109\"]}", "error": null, "latency_s": 1.459}
+{"key": "bfb96475fdad2ed97715c2e0549fce3f4e4c5d552b173d72903592ec4fb4f291", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.617}
+{"key": "ab9339c13e722b64549101f1eeb2f059fdaca4f9f709caef000a6c8d684caac3", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.53}
+{"key": "20b40905718fb090f5a3ec67a5fbf6bb60317f612f71cdbe98d3370665204b32", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.441}
+{"key": "3c475f15496f07f2b302148c5a62ec39495ae9d1945f845324b56fd74f8e11a4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.618}
+{"key": "ecd78bfffa0d6c1b33ea70608defb53eba418889be484cbbf41ced12d239820f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.11}
+{"key": "f5394a8199cc1931850ecd66be541338a232c557ede033e5a8697ed4a3c4b839", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.173}
+{"key": "1c480c7bd59fb64bfd67360c3c2b58b56dbaaf39fe3bea2372f3782c5c8c75c1", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.164}
+{"key": "6f2aff3ec7fdf623c3cc470a3afba0fc5984efef1cf85126767946f7e7a36772", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.158}
+{"key": "dc61ce119200661d8f5a781b117e425d82b241c6b6bbd4bbb214309b7aacdf18", "reply": "{\"answer\": [\"V-5\"]}", "error": null, "latency_s": 1.137}
+{"key": "db5b4aa3c623945979ed0af825d1e6224b19be0ea5071d3647537f53ce9792bc", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.08}
+{"key": "03adf681b21b13b1b467a13df799a13233a2bea1a95e14c730e4811deae872b1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.079}
+{"key": "4fa81b3df398f1bbc0a2837341d0022d6b0a2a09b3bc6f43ae4c7d68aaaec5f9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.074}
+{"key": "9aa32d9eb37bde77c426fc5fd5139eddf5103382ce4b0aa54b48395398d9e1ab", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.065}
+{"key": "2563b9b6538632396382a402e8b780ce1cac0e630cc1fa6083e7714edf6aec4f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.905}
+{"key": "655d8afb0b710f2db1ea95b9e30b00ff0db757b465c916efda8803c413d145dd", "reply": "{\"answer\": [\"C-365\", \"P-373B\", \"R-378\"]}", "error": null, "latency_s": 0.929}
+{"key": "b7baf1c69aae2aa23f19e414a0c0547739ca077d944a6a5b17f8c35d5df0682a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.02}
+{"key": "ae3deb7747ee6181ec132d4f3d2dbbbdf264831c6b14953bea35991feb2e1930", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.097}
+{"key": "c6cd9350b2ba5f1a56d02f9d99b4cc31ade3fee5cb421d88ba6c69835445df12", "reply": "{\"answer\": [\"HV-12\", \"HV-13\"]}", "error": null, "latency_s": 0.96}
+{"key": "3b1347bc30121c439c9621e575d69835c271bdcb65b2e3f1587bdf8251626c2b", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.017}
+{"key": "7e71a59a23f74e42add9422cac2aabe7dd67b8539d3a0ad4879b36070d3e0e02", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.008}
+{"key": "268db795b53a250314cb305d0d7d9e13a765ddfacdc545656ca047ae4d5a79e9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.34}
+{"key": "e32751c68618746d0f8fc1f5cc3b86e8112bb19993d75b171b19ddf96019c69a", "reply": "{\"answer\": [\"TK-224\"]}", "error": null, "latency_s": 2.504}
+{"key": "b7bbe9a1994bc1831b37e548d0253306618c1c67cfce37a9e43b2b17c92cfb49", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.244}
+{"key": "f0c17998739e6f7da97952780c80dfb6814e0c9990ccb101100ccebd89ed8c8e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.372}
+{"key": "c492fcea54901f3ad6d33f696759e5865ae1ed93ecc099784d2af47897d761d6", "reply": "{\"answer\": [\"HV-103\", \"HV-104\", \"HV-105\", \"HV-107\"]}", "error": null, "latency_s": 2.488}
+{"key": "8d20894fbe31ea406c59397b57759e0f99c3287dd6056e9263ef1e481f203609", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.332}
+{"key": "8ffbe778853961b276c036b087736503e42e1a3ec8c9df74852f26e1fd3288da", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.333}
+{"key": "100e6a527cfeaf6d7178d13ab86efaffb0989d14db70720e74bb0aa624251e99", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.222}
+{"key": "4276ef1639659908c9f40f6e6a80d139ef920a5f47a84df2be15e0c73575df6d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.428}
+{"key": "71da6d3dc3dd7f3ca472411c789a37f116864b64f16856a4b4d3b6659900d694", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.462}
+{"key": "ec7d2e14a0ca2b38fb19b7fa5e3cb7bdf4122a1119b9e32fe3318a3b27d417f9", "reply": "{\"answer\": [\"D-352\", \"D-377\", \"E-399\", \"F-398\", \"R-335\", \"R-352\"]}", "error": null, "latency_s": 1.376}
+{"key": "589abed966220f6ca48011557925b36883b6830529ef641ddd691e22a1100fed", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.34}
+{"key": "cb0247a1f23ceac23c99f1db345c26780a526f6e86a74ba41675a4fc907552f6", "reply": "{\"answer\": [\"XV-13\"]}", "error": null, "latency_s": 1.271}
+{"key": "d0c93336936959112690e36cc562b1034bd35892932b66200386a6dd04e44ceb", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.385}
+{"key": "2a8b8e42bfa926adccc09ba6c846f1d2f4a1e7367ac2fc85ef65336fbeb721b7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.338}
+{"key": "0d0aa468c6c553940d82b4a00342c07ac9a17f3e27b8cb819a2f4a5404b23cff", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.739}
+{"key": "06fdaedbabfb923bb0027b0d4e534d12efec47adb5e310aa7714a6bbb9db76c2", "reply": "{\"answer\": [\"C-152\", \"F-150\", \"P-184\", \"TK-101\", \"TK-116\"]}", "error": null, "latency_s": 0.78}
+{"key": "237d3f5741024bd7ef7408bd5143b1de240ded4b6057c3e843c49cca8347df11", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.831}
+{"key": "d90c16426340d0597d33cd88e384b71250a713c4a04d92f5e87ad78b2b5b0f64", "reply": "{\"answer\": [\"HV-1\", \"HV-2\"]}", "error": null, "latency_s": 0.818}
+{"key": "31d17e19b7feb988c2cbfbd666dcc87fc8f7ab7f19a4237ac4781c533d9a931e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.828}
+{"key": "31a873982c13373873b150047ffa20149d735a56773f580654ede776a6ab2187", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.774}
+{"key": "a103f5aacbc8511a6c51c36bcbfda0d4e6ad61bf45644b92bbdcf599fc2518aa", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.472}
+{"key": "dbf55fdadf4df42a3f9003ab1d9cf60d44496ddca3d738a0ad4e6f40baed98e2", "reply": "{\"answer\": [\"D-354\", \"E-380\", \"R-320\", \"TK-355\", \"TK-396\"]}", "error": null, "latency_s": 1.406}
+{"key": "e252622c8d4eb5639ca50cb2c37c644dfbdf53ebc5ac82153b09757693607b11", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.508}
+{"key": "c9117faa58170de7d8747038c9aa546fb111f24adfeda76463fc5a7806fa43b4", "reply": "{\"answer\": [\"XV-14\"]}", "error": null, "latency_s": 1.634}
+{"key": "c7b88729b0bdc2faa77a00efc23146442ccbe489474ff8ec90fb446db72001e0", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.499}
+{"key": "30419b49e7bea318f99b950a7b644c9ba3cb6d38e719d028aade3ee44564e710", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.551}
+{"key": "a103f5aacbc8511a6c51c36bcbfda0d4e6ad61bf45644b92bbdcf599fc2518aa", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.542}
+{"key": "c71e31b37766c539006fec02853c188d8b67f24dcb8f54060be6d7bbbc17a9a7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.44}
+{"key": "f2ad11f530bcbab9f176ad00ecde0716edef33e577d0a4e6af39b3a23fdb9f52", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.933}
+{"key": "775da464c3634fe14aba1c92472f4155f9593797641e2b2da94a10263a9063d8", "reply": "{\"answer\": [\"D-115\", \"E-118\", \"P-131\", \"P-169\", \"P-184\"]}", "error": null, "latency_s": 0.947}
+{"key": "201a7a004deeace847f3c8e72558d1e71d67929efedbe0cafb374e07f3497de7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.115}
+{"key": "3d341be3647cb93fbe281fd1bb15288836c21811414f8a59d01c4d14605c881c", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.006}
+{"key": "0f0178465b26e5278aeeb0e5c8b3e736c21e4dcb9587fae663117a2b02cf148f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.492}
+{"key": "3cd4a22a206efd373561fac86ae7bb25510782c5cc40626b1e0d1eee605a4f65", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.509}
+{"key": "2ab3f50a109439ff6a4db5c391692c8e86e0498a97439c5fec83a98546c8d60a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.394}
+{"key": "6a037763464768a679a7379f202404629ec97db5f7177f9ba1656d2e340db480", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.413}
+{"key": "e9351aa878317bdcbc3711e495f5cdaa9621b428dd698129759e0d02fb9b40c8", "reply": "{\"answer\": [\"V-103\"]}", "error": null, "latency_s": 1.402}
+{"key": "8c3b5dcb0b669dcbd729c56f1e259be0514cbc49cdc91570b3193f9568e477b5", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.686}
+{"key": "812c1b7dee5d0f55b07d75cc77dd18dee3866e4bbc39fa34df9ae579596624f0", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.533}
+{"key": "e3c4254180cb1ad6aeca926cea36e43db8bad7e854d8b5da7c7eefb94951e7c4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.499}
+{"key": "ff1a6ecdb020e71ffe2b463a19bee7852e7af155195eed7113fefe6a8c122078", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.526}
+{"key": "baa2ac29cb7175bbb3d701a7d93f63d988fda8aa8622de72db2e6217add5e3ad", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.455}
+{"key": "7f00d8a5f576d8ffca3f64cc14bb75581289bffb75aaa965528506d977e91677", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.443}
+{"key": "b5e72d8823b6efb7d45b0a559dd214e8f08efc8d956574af78dde20054f939f3", "reply": "{\"answer\": [\"XV-104\"]}", "error": null, "latency_s": 1.475}
+{"key": "89b5019ec1f3c8c03215c1e87983eb2681b3a5a006e3a3f98516da1abaabf509", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.632}
+{"key": "9a7ad925c4d5d6175425d4836b430a90abeba3534ad179cfe55caba8478d8c7e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.577}
+{"key": "4625bdae50516ee65900297b4aafec1d0152fa7cec6cc3258c58ec2b12fb42a5", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.576}
+{"key": "4d9c5fc06b65502c672a49e28bb3b06beb4e6d2b3058a26a741b2add8c1155a7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.326}
+{"key": "da17f8eb62e2899e14207328c373b29b49c2672815a2c325a1f22cb7b4ef51a8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.282}
+{"key": "1adba38fadb78b7fa471f6f05efbdcfc1eeaa9fa0014929a87476b1f440af978", "reply": "{\"answer\": [\"E-156\"]}", "error": null, "latency_s": 1.263}
+{"key": "8f21708b6e80a75f55e50e004f4672b18ac3f16df0e0e1583544cfc8d85ec329", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.263}
+{"key": "bad615fe68d58da8bc102e4fbb7586e77e115a01806d41ae0f121e0da62f1479", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.515}
+{"key": "f0de87e55d07c9a4674dcfba42fa0679630bd78c0cb3d77e1c479c313147918b", "reply": "{\"answer\": [\"HV-100\", \"HV-102\"]}", "error": null, "latency_s": 1.361}
+{"key": "f3b5b8fcf7211c8d6c45ee251124285fb5009cf66a701eda981cc3fe6b074f7c", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.391}
+{"key": "98c537cb43bca3bcbb40e28fa032424e64cd905fcf5fa9a713d767e75b75f88c", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.236}
+{"key": "fac03c1d6862e17438da285f38f4a5b893bb23ca0b706ae80925885419c77113", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.414}
+{"key": "638d8b2e29196cf9ac4a7be83852da6b049da4887009d1c819e1dcd5c49bc61f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.347}
+{"key": "7bc8abc3e0ab19d0f18336c4adb838179069da6783e3a0837331727444fbb9d6", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.813}
+{"key": "9b19835e33b9722f80e44e589e0432bdb08568abeef3a04b259cc7399b969b26", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.811}
+{"key": "129e7e751490387b0ec91c34ca5ae9436358f948da4a9fb7c1f2b46120559449", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.789}
+{"key": "049ab38c3124d210ace75a198c8127a1a30b25b70f0d7bc52057cb495a52cb15", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.728}
+{"key": "9069ea2c000fc935c6bfd5bff856829094a85a3007b6e7011407027a963586b3", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.74}
+{"key": "3b09288e93963e4d53974b3341dfbd828ded9db526dad7146d97995ad732b9ca", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.77}
+{"key": "d2c5abe3789fb2e4e5a8f74f287a6352928382597f80259717faa6deafd07c17", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.791}
+{"key": "a5e7e38d4fec95465cfbce4361600d6376fdaeba43e274b43ad7d0549dd2f4ab", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.876}
+{"key": "d9a5dc8806ea116bb9219c80bd791ce0cc47d269d997d5061c1b1e8d64339650", "reply": "{\"answer\": [\"F-256\", \"P-243\", \"R-276\", \"TK-287\"]}", "error": null, "latency_s": 0.979}
+{"key": "3525c6ddaffb4c01b456941eebb2089b76373cb6f7be4d6b00941495903ae419", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.99}
+{"key": "d01c62d400a27edbf9b2c19d124de478c225a19ff569843a029426c5213dc0b3", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.953}
+{"key": "1ce551c9185dc638f3bef9006c9e11428d9cbc5450164a1a71bf50e055de464e", "reply": "{\"answer\": [\"XV-12\"]}", "error": null, "latency_s": 0.995}
+{"key": "9db49e1e2da737e0a2f5b498de530287f781bb26b54d15d68359a20370731ad1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.923}
+{"key": "dff73ae14e0be741b5ec76f01dcf7d5c2205df20f4679276c5c22ce1dba5dc45", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.868}
+{"key": "914585f7ed43bd7d8c816c92f1de19a1b28ac77ec5d536dbba837845e3fd5872", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.008}
+{"key": "9481e724cad6dd44778278ce3e85d819234943c8f37b3995034ebf3b02448cf9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.075}
+{"key": "291ccc728cc58d8865ad00da48c8e62acf23669abe5be88c59a027602d0d054d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.16}
+{"key": "8328ed5d9b2bc95b98ba69c1a672e662c4ba0a17d37dbb781fdb7fec6bcd84ba", "reply": "{\"answer\": [\"D-106\", \"R-106\", \"TK-139\"]}", "error": null, "latency_s": 1.078}
+{"key": "1e4c8a314011d16bf1f6f6b678ec50151b14cd29f4edb20f1797faeb577cebe9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.999}
+{"key": "55d5523ef5d2cfe08f0a65c0a22d5904f0bcda5083e59159710a04b6221584e6", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.982}
+{"key": "9f501dcc0756857e394d353778f751b735a67bc47c9d4f66efc7259db733b99f", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.124}
+{"key": "1148369bd159b4dfd0f5494f0436ba0104066693a794c0b5cf046c9aac601f33", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.101}
+{"key": "74c2700c855ff8b14631d32fbf720245443a926498011e1e2d39ab8fdb1e823e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.105}
+{"key": "6fe9370c755119d9f26ad4dd242fd0a89cf895ade1b4b928b22e1cdf592113a4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.542}
+{"key": "e4f1dd86eeedb544e60d6e05c8fc4f6a8306163e8b2f8ac1f360621a61474830", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.543}
+{"key": "e003183442be0c74115a8b392e47865fd1973273dedc7a779f04b716ea1708c3", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.555}
+{"key": "657329e72bdf7b7b354d645279801bb274dd13a6406ab05607919a1baa6ddb2e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.559}
+{"key": "4dffde04bfd422fcc7e3ef169b09326a6812959f5292025f8c503f940dc70c69", "reply": "{\"answer\": [\"V-11\"]}", "error": null, "latency_s": 0.597}
+{"key": "6fe9370c755119d9f26ad4dd242fd0a89cf895ade1b4b928b22e1cdf592113a4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.629}
+{"key": "f03359170124cf3a1c25f961afe08c2bd9cf31da40d8156756e03885de4d24b8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.612}
+{"key": "5455fb09c159de9b9a09d54447167a986bf47a9f33d1a26a77da2588d861df2f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.59}
+{"key": "fb857af9168f5f44d946583c5ff2c64bba357b0e3ce3837d48791d5215b710d2", "reply": "{\"answer\": [\"D-232\", \"D-293\", \"E-202\", \"E-235\", \"F-209\", \"F-221\", \"P-270\"]}", "error": null, "latency_s": 1.605}
+{"key": "6cdd31bfa34dfd7329f06164be365c5ab005ffa9525b6685ebba43f9caaf325b", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.64}
+{"key": "c9c0322209aff20cd7138d846df4be32e88c86d354640d90750d39d071494d53", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.67}
+{"key": "77289dff7c72671948539e5332c94e61eef3b929e9824364efa45dcb1803df7c", "reply": "{\"answer\": [\"HV-18\", \"HV-19\"]}", "error": null, "latency_s": 1.69}
+{"key": "f7a6df34caad256c953efc1e48c120dd37997df986edd6decfc521e6ee8720af", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.628}
+{"key": "9b1bd1d4df47e052d9d8ef47dc07231c285de438b09e8278ac692462d24eddb7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.524}
+{"key": "bfbf85a2d6dae65894dc30e6862fa11bd4daf8f4f5096ace7c2ad41af404dd59", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.106}
+{"key": "ec6e679bc5694f7c45f426dbbda7757276db5b1adaaac16466959d7ffb45a6b9", "reply": "{\"answer\": [\"C-210\", \"C-258\", \"D-234\", \"D-244\", \"F-257\", \"R-231\", \"TK-260\"]}", "error": null, "latency_s": 1.141}
+{"key": "624c148fdeae0f62b94381ee2cdcd01d0b6b7467ab198103d706fb4528aa715f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.101}
+{"key": "e9c380a125419cd818192d694026c504d96b5b8d02ff27c617ee5c3454186ca7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.174}
+{"key": "f9d5bd7486299a9a2c3d3179f6d2c77792e5a1d9042a06df387366e7f549b64a", "reply": "{\"answer\": [\"XV-103\"]}", "error": null, "latency_s": 1.142}
+{"key": "78dc88ec504a0334c652948195d1dfe9c6c10ea99f109a3c7e6dec0af0441f60", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.176}
+{"key": "ca3d93660f0eec33fdecd39a1053dd135d0b21ac27d06d9fb792c6faad090989", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.125}
+{"key": "dbd2a7df1dcc360326fe753c2d87088075046bd879588dd7c833cecdf76121eb", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.927}
+{"key": "a5ffe607245bea3fc2fed381c08f5bd9e32a945f76ce1900358f602975af2d4b", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.003}
+{"key": "c4a73809a4977ba3d003303893f6cb7d2400551534ff5d6da2eba2738b9ccf82", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.99}
+{"key": "40315edd84a121ea7d0d475a24f23eac2a26f8f25c11b22c394039002d0014c1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.981}
+{"key": "f792f72c1b5f52774b04eb8c8ffc42b51214280352afed26cd2b65dbfdea2851", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.874}
+{"key": "d28e1b2c36a6c93eb5b51add9890721d15b7130f5cd0a558e4c9346d6797d2a4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.816}
+{"key": "8b0fad61d12d359d92b03f7f8e731eea86a65fd8b1a8b439dd304cd0915f041f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.854}
+{"key": "b2b1762bcd5a9018d75feac429d0ed8f3a62d2cac65f58bd9382681f0e046b1e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.88}
+{"key": "9d7064f93547f6c9d560740648279377a96b3c88cc87a8d4d27ac7f7b1634257", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.874}
+{"key": "b1df935646c5b159742d2f1a588f751c8887d49d40a18ae991d786f369c459b8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.126}
+{"key": "c7dbcb19496d9b72a3ecce89229e73dd085fdf131e460c485808a15f263e3422", "reply": "{\"answer\": [\"C-141\", \"D-177\", \"E-121\", \"E-178\", \"F-127\", \"P-187\", \"R-198\", \"TK-104\"]}", "error": null, "latency_s": 1.256}
+{"key": "108c1bfcdfe17bc8ed34d1525c4beb7c347f6a264588db5e939aaca14eb43d29", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.302}
+{"key": "84badc2ea5623a2172300ab808086bebefee9dbf3795008c6d7032278df1439a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.445}
+{"key": "bd9663e5bfeddbf7f4884bbc6f2df9a90d696aeb5a9b2a37767527cef2677378", "reply": "{\"answer\": [\"V-11\"]}", "error": null, "latency_s": 1.288}
+{"key": "3ddd0ca7962942b0b24fd9fe1a5afc9727b664c22d182fae1f32ef98b75ce63c", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.171}
+{"key": "29a72055a155775dc3e2eba018c296669dd92fe2d22bda797a4fd4d170122b6f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.232}
+{"key": "fb5408a8638446cf06150a9acbbdcb9b9abab34ba7dc53ce7a3c02f252e00121", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.207}
+{"key": "3b264d5f19e28f2940189a9d35916d3feedc6979bc38f9c4a68b5e4aca3c56b7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.141}
+{"key": "e7aa97c436405e8a577e428efbe8cf4be019922f54defa21902c0aa54448cd37", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.553}
+{"key": "371966937cdf0c01ee34a21932a48f2a3ece98ac9e6ca8679ba38f66c9f750a2", "reply": "{\"answer\": [\"P-233B\"]}", "error": null, "latency_s": 1.687}
+{"key": "40116296a524949061bab737c9b19baefb697cb7226a1fe63b5f10f8b39b38e1", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.945}
+{"key": "010ff2a6eb878d22890e352e8afa96b30e5dac7e4192d3d7d3d876e1e2c46a51", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.599}
+{"key": "1695cab9b3bdbdc229ec70d5f844f637c56230cfee9a1696b035904441feb34b", "reply": "{\"answer\": [\"XV-16\"]}", "error": null, "latency_s": 1.561}
+{"key": "f0b6dfa7fe78a12f2ea29ccf47b94906198ed7448638e43bc9e7c8172c3e996d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.692}
+{"key": "6b68dffdbe0f3138d418ddc25131e47ebe29483133e1ff4147fee5970bb06987", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.912}
+{"key": "b795feac040cbfe0ac24d16771af108ecc65f8fe2ebec8f5b7b291f58d474c0a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.74}
+{"key": "9c558665c2b6b60b8ad25a34a50e0fca1d0e318e3a0e0dbe52b5aae534a72301", "reply": "{\"answer\": [\"C-154\", \"C-195\", \"D-198\", \"P-168\", \"TK-124\"]}", "error": null, "latency_s": 1.902}
+{"key": "4fe3cdaefec462597819f87b9086db7e89cb88f811a35e70f8c35b512157ea36", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.516}
+{"key": "feb6143bb7bc8e2b296d4b4bb422260a66c86cdc634f86f0eb59157e22ca1dd2", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.481}
+{"key": "d4a1d2144adaca39ef94f83571f3e20f8cfd0fe8ff96c17e935e37376cec5eec", "reply": "{\"answer\": [\"XV-11\"]}", "error": null, "latency_s": 1.462}
+{"key": "a4aaf845c66c44b8bd6f602e226a0ea14bb96bc20effd4b9dd6baf4adcc44b58", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.6}
+{"key": "c863306c40d6c87d2fba35649f219fcb466853e8516f7416a63ed3ca5338418b", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.518}
+{"key": "fbce4635ccb736900e34965caf08d017a50dc7c349eef1848a60d9a1109312a5", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.626}
+{"key": "0bf2b392aad446fc788650c2551d12ba86faa57cd8ac448cb597a2f00838a84d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.58}
+{"key": "1dd816024d6adc99ea3dba23e3e5f5fdb0fe936a1a82f443ca515a144c69e956", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.155}
+{"key": "5d5389f7a84a60309c2b7c3e6abf10cd427908fcd1949242997c29a504f781c1", "reply": "{\"answer\": [\"D-341\", \"D-392\", \"F-354\", \"P-349\", \"R-332\"]}", "error": null, "latency_s": 1.165}
+{"key": "2153b5b10abaa48bc67d7c383f7d6f779e059ddab60d3d2e423ce3e6457d839d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.238}
+{"key": "1e6fbe7ead37ee2cbd319b6c7adc311c630b3e2ef6994de02d7363c222232ba3", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.166}
+{"key": "f8ff2c105cbebcd4e243a63da04e9db2fb854c0da1d313a7c595f7ecefdf30b1", "reply": "{\"answer\": [\"HV-13\"]}", "error": null, "latency_s": 1.137}
+{"key": "757add93aad297fdda5529da836a0dc739f452212adfa59d377b0e15c19d1c76", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.1}
+{"key": "ac6fffcadb8ce57a9c445de345a78f25cebfea82096c183cd4c39d0736839a38", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.094}
+{"key": "5399372db82e0b15c0f1f730e278b94fe68d20628b6a5bb7330499795aac2528", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.671}
+{"key": "c536d894f47f0ab052d00dabae107de83d1e6029dbb5db751648f29f8c1e894c", "reply": "{\"answer\": [\"E-176\", \"E-189\", \"P-157A\", \"P-160\"]}", "error": null, "latency_s": 0.671}
+{"key": "25d3a9acba9a1bc0fae2070064fc40c9d87aaa4db9801689fd7b16c4ebcb8da9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.674}
+{"key": "d0ae4050527d92b641fecf4bb5568b032737b246dc6f814ce60a6f76b3ec9815", "reply": "{\"answer\": [\"XV-3\"]}", "error": null, "latency_s": 0.691}
+{"key": "3d704123f93ebb742ebc7e65cfd423368ce5d0ba99c29f82797c8bb2ab22781b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.711}
+{"key": "18e64446817f1909a36389183f9c7fcee9b5da30424d535ba67c943cf04a9f7b", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.697}
+{"key": "d1c6001d7a6cc7abb40987d592d01307943bf9e7965ab72b1e29c0048779226d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.248}
+{"key": "f2e436d71e414e18f51674b38817bf27e52fd04436501a2103b1a3f469b2022b", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.135}
+{"key": "bc716c2c17ba747a49f94342b30b40ca88332a969f262cda717e59359c7afd77", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.239}
+{"key": "0003667cb3f29a8bce3c383df7cd2894c4eb7a1ee048bab6d30358532cbf459b", "reply": "{\"answer\": [\"HV-5\"]}", "error": null, "latency_s": 1.22}
+{"key": "cc2a479b4ae4d6bc4535d7b59739d45177cf7a63b1733a71545a68ce05d6dab5", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.253}
+{"key": "f5a483e6e390b4ad837fd4738e315fc46eb812b362e2d6e2d1f0ee64fdb49b8c", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.173}
+{"key": "134c52cb9912e94de5ee2bf63144c9b5e5b251468810e201077c546985473622", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.298}
+{"key": "ef1b6d47b1e18e7fc4eb8796d8e9332bcbeb274df62c546ab66c193feb658751", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.247}
+{"key": "312d9c5274277932807b34f71c08471734660347df4650534dafba147beb3060", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.053}
+{"key": "9196ec1974d060d904de46439a20a85a033d184b5dffe2be33be7cbe687cd98a", "reply": "{\"answer\": [\"C-166\", \"D-141\", \"TK-130\"]}", "error": null, "latency_s": 1.011}
+{"key": "a0e69a7e0e979465f5ec126d7849fb0936e4c5485c01d223b51835627a9927fb", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.073}
+{"key": "7c5c49f78e9d542a8b113fb342a2514688f1fbbd293f9954b20e5dd807e9e73a", "reply": "{\"answer\": [\"V-101\", \"V-102\"]}", "error": null, "latency_s": 0.983}
+{"key": "b9950e1a789d1857990cfadc50c2eec2d010ccbb559023490a4f74937d163c4e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.895}
+{"key": "236f1b38871028ce68e2c83158e693498526e7966446753b0713c95af829f9e7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.896}
+{"key": "f17724a4cef2b37daf26fa0b30dd7f6fc3ad2d9dfca8e905370dc3a581a20d74", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.437}
+{"key": "399cc8b56c09c50fa0561406b12b0441010e43200fba9e8a3c0eb0291f347d6b", "reply": "{\"answer\": []}", "error": null, "latency_s": 2.286}
+{"key": "92d3760fbcd2f80b6c00528bdcf02c040979e8dfcbf02a317826348306a020be", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.403}
+{"key": "be2c355c163f2e63fa139e5cfcae7e6a2b4344b46b4c7702dfa61f2ea70775f5", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.259}
+{"key": "e7c2893d073d32f33122d07fded1fb48ffa360326c0e34fbf92f82242441ee46", "reply": "{\"answer\": [\"HV-112\", \"HV-113\"]}", "error": null, "latency_s": 2.069}
+{"key": "92855b6919af97b7ce769e6098212e0e994da2ac290ffe471b54089fed7364e0", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.237}
+{"key": "d436c196bfe5c7d9617e4b6345195638600baf7de92a30fb99610899096ce9bf", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.389}
+{"key": "92855b6919af97b7ce769e6098212e0e994da2ac290ffe471b54089fed7364e0", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.514}
+{"key": "300458e9744ed6c58ada06dec68450ed01660a3d164ea6d40a73b9c37e0ae138", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.226}
+{"key": "208c3f4d1601de3fa44f1f212f23b179437574f1bc5f0b1c2c25c70e430b0389", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.011}
+{"key": "307d8b9883caaa4e96eadef636b221dd2a9b0fcfed4487246870b0e11980b9ee", "reply": "{\"answer\": [\"D-165\", \"E-123\", \"F-179\", \"R-138\", \"R-198\"]}", "error": null, "latency_s": 0.983}
+{"key": "b907eec93696badaec1c0d2f52521559dda8bccf9228aa8725c47768364ccd0e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.946}
+{"key": "8cceaf2b839d3e0d374e582977bbdbca2c97da19d8d46cea7531f6c677562b10", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.059}
+{"key": "4adcb38ae7c3afd76c3dafaf197e8bf50c597d0ea08369408003a51c030e774a", "reply": "{\"answer\": [\"HV-14\"]}", "error": null, "latency_s": 1.095}
+{"key": "6101dddfa8b855f41512fd77026ba29a399248987463cfc87d020153548544b2", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.012}
+{"key": "f65107072356bb4ea95aee890230628c4b962e1687bb0e7f1846cf07ba8f0890", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.946}
+{"key": "186bc04b22b7bbbe9cb31ec6cea9882084ac6d9753fc5211f87e9dfba167d105", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.882}
+{"key": "c828ef0fe7f70d6476231b7cb2de3f3cadb451fc5d266ef0222ee8d09c31f316", "reply": "{\"answer\": [\"D-146\"]}", "error": null, "latency_s": 0.883}
+{"key": "c0a3dc4523092cf0b6bc182d0d6a2fecce47d593115f01d184beef90bd477b68", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.914}
+{"key": "bb797a847a9337734a1636518bca0d7bc503e9bf9ab5f38248182ec9ee49897b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.9}
+{"key": "ae272e7e40757e19f19b24ae5e994bcd5192fafedc568001d8a2bd62e82d4d57", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.842}
+{"key": "217d9d65cda50a1f84a739eb8883a248298c482436bdb87b8c6b0365806305ab", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.837}
+{"key": "2b0ac27c4e14ebc10e508fd97010b4e0212b00ac4c9b55fb5135c9458e9a3107", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.818}
+{"key": "ad40847efba13e1bcaab4befd1fefc397be23150580a25aed4bcd5752f3327cb", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.836}
+{"key": "bbb8f74bd4afdbebc059081e19014c869e225d862ea65847466c24b2f4772bd5", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.871}
+{"key": "e7f0bf1920f886d1a094e2695311765b12e66c7b0b304eb91a3785f15ef9fe36", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.512}
+{"key": "6e72223bdd3aff33a1fe84100c24109744b74d8fbf1cf92a6b3a0e2fc2df4822", "reply": "{\"answer\": [\"C-207\", \"C-278\", \"E-291\", \"TK-295\"]}", "error": null, "latency_s": 1.52}
+{"key": "3480cc91163661e4d00ddeec0fb0f1e8c20cb9026cb8dc0c551b78ad29abe953", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.585}
+{"key": "c16d636702dcf8dc35068e590bb8014f28b8a723f4b38410957344cf0c0c3956", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.57}
+{"key": "5cdb41169313c9eb52a3270b9ce3df2fd2e52ac49e2c460327b7b5d13ce415b0", "reply": "{\"answer\": [\"V-107\", \"V-108\"]}", "error": null, "latency_s": 1.484}
+{"key": "6122a61f92d30706a6dcde2544e5f8c9e4b5ef6fbba1a96b94fa57b73b22559d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.62}
+{"key": "2ec0db80c15081d385487143bac0a1d174fd5659a605c0b1660d4140e021fe2f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.778}
+{"key": "9a00ba91f65082b4c00cd061238db288166e4392e129aafa6643e6388ed3e37c", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.68}
+{"key": "30570a13da82b2a048bb9a7ef9fa2a805480919d1e43908183aa81d66f92fa5d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.661}
+{"key": "95e8128917953ac01ddeff118a910139835707454ceea59384697c22fa9e9d37", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.888}
+{"key": "2ee1c9199b31297466db67131a50732ade09a01d39fbf69caeb568c05295e660", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.882}
+{"key": "48a53291e733c407c7e52361d35ae4c450d1e58045498d069140aaa748048710", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.912}
+{"key": "e4578e7c314208fbd2cadf88025b3300594c179357d6529b2adb209e18d61845", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.9}
+{"key": "1191ee3351a8bd5a32e07a3e09ad026fcd2058943351064bd90b7dae6a759c39", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.899}
+{"key": "2577a5e3a4d4127e2bf8b960c437ba88871b9b05e6e0ab909d5e0c5578055dc2", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.76}
+{"key": "b783163c95fe711857b9a6f16aa80f3e7515da894886123a0211f64d7829e541", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.814}
+{"key": "c07f094a5ebce49c97c41d0359f9e2da02d9c8640ff82e2d38404e8c57dc6d8f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.738}
+{"key": "e427234c0187a9f9e5ab650467f88d8cc790254002e5cf261c1123c91d5dda9e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.641}
+{"key": "66623a33e84b121c8e8e09dec4db32cd27e7863d9a2109f2be3055bccd7c71c8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.974}
+{"key": "996f68917f19c5a7853e934c0327b8fa30f125fca8e34f2ca11795282aedc4d5", "reply": "{\"answer\": [\"P-313\", \"P-398\", \"TK-355\", \"TK-373\"]}", "error": null, "latency_s": 0.988}
+{"key": "f5c522f4407b161e457d2d7361937a5da4338e2bd664b6ae13b42341bbcc5983", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.883}
+{"key": "db96a841f3bc4efbd8491860e1474e22989789dfbf601b8bb72496daf8cbb232", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.949}
+{"key": "7492d638320e07802425410708f6587f6d00ef898e40a3d9f271fcc6715c8fbb", "reply": "{\"answer\": [\"V-10\", \"V-11\"]}", "error": null, "latency_s": 0.86}
+{"key": "6e38f025412b9bcd3de2085e6920a645326cb978b79726225d1d09fe53b762e2", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.876}
+{"key": "dd3291899b995e3bbf303efd3d6c3f0110bda0e348e82953677997e8f6b5dc60", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.976}
+{"key": "39102683baf02ebb12a24a3fbdb02e12ad386070ad3d0748205a8e43cd95d313", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.431}
+{"key": "6b18c736a46309005f8006e0d1bfc0703611ea3efdf17e8b1f84a4eec4ec4666", "reply": "{\"answer\": [\"D-187\", \"E-194\", \"P-179\", \"R-161\", \"R-172\", \"R-182\"]}", "error": null, "latency_s": 1.358}
+{"key": "f53c67352ecf68fd194c9bba37f2a2f0a1545e6145443368b645fe3725f3b599", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.524}
+{"key": "678ddfcf2371d190a5a41100ef426186aaa175e8e689c1001875bb0bd24495ac", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.275}
+{"key": "43174c867ea2342ee04014df265da727228c7d925b39a96951f8e9671d95824f", "reply": "{\"answer\": [\"XV-101\", \"XV-102\"]}", "error": null, "latency_s": 1.256}
+{"key": "b95d544e11ca9f8f84d2c5da8933c7b25d5d22f5d03eb893cdd153c83547416d", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.203}
+{"key": "ce300d6fbd005273161a187f4db6caafe520d4ec52dcdf2b31093cfb2cdb9e05", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.441}
+{"key": "13a608997d8f4080cc6a317afb4e15887c0fe0f68ff67960ba3e0840e5912709", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.408}
+{"key": "8ee0679cf643729d9706f9dfb0035ed2e11f211623e0d30767d2ad0fe2503871", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.289}
+{"key": "444faa9f1400bdf5cefd4f161435b9042a5e9b04b742a6daf444552f83c3448a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.379}
+{"key": "0d88927af162c68c248dce26fe38b767eeef2d1b501870ad37bb1b5a3a4bd4ea", "reply": "{\"answer\": [\"C-247\", \"F-253\", \"P-237A\", \"P-285\"]}", "error": null, "latency_s": 1.538}
+{"key": "64c124190f58c3a726efe95a5f40e02a3c1dd779f59057de9733dd58f734b062", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.397}
+{"key": "7403d387093a6b1ba922da93a571046aa1c0a5a1fa38359cdf1dbf2af224f451", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.415}
+{"key": "21687fa60bad81600a6f2004ea12a5fbb022af1c7495f686c78c13380fde95dc", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.555}
+{"key": "f7ac9fd67e247d9821c00cf797c39b098d82a31ac8ec07cb540a6b43fab71520", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.578}
+{"key": "7d800d4a8b58f7fb98a6653a2137d5bc8d2e93d46a716ba7b71a80dc4e18288d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.632}
+{"key": "ec147ab2e313c071d8663d31afad4daaba491a0ce2feb1dc1639b813abf3ad49", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.312}
+{"key": "7ee85e3d10802e38331189d83e083e44d12632463ba7ad1a54c71811a501b782", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.303}
+{"key": "f179dceae65c08d7138b2f892b18ea8716aa2db8383700f4f341ab3294639ca8", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.436}
+{"key": "d2975bda3bd140e680cf3fc49ec70a88cb2f51c9a3e6cce28d102275c890276a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.281}
+{"key": "2f9c6c38198f4613f9d04a950f3956f65a5feec19f3530f36e9912c5b7568da2", "reply": "{\"answer\": [\"XV-107\"]}", "error": null, "latency_s": 1.254}
+{"key": "b833e62b9fa2e9ece5e0dbf26cb86d7916ba010dce8f188375d2847823782097", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.434}
+{"key": "66355cce89f47cddf8ad5535a00662c07595b7db472bc284be9e1404567c8018", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.46}
+{"key": "6680e9dbd76ba5461c7dc76e23f23fee0bc00e9e349eb36cf3126af57c1db5b5", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.774}
+{"key": "7180ce379d36e3171a11cb4e633f7c5f422bb5eca56b38baf75fa3df2927bb48", "reply": "{\"answer\": [\"E-203\", \"E-276\", \"F-258\", \"P-218\"]}", "error": null, "latency_s": 0.794}
+{"key": "1432dd6ec8eaa82ed89df3255352c486dad0208448e36fe71c3477931bc9acc7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.714}
+{"key": "cfe699f0585812d6aa41d7d2e5be8dadef67508b54f20d09607272cdfa036456", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.799}
+{"key": "4495689c6c45c0366ab7f9f66ff838af75c6e295ed87e9f95b4a27247d4cdd95", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.8}
+{"key": "7bbf7d33344b4760c6c6c1188feddf09ecba9fbafdad5a12eefcb9b374cb9de6", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.055}
+{"key": "e005064174360fe165eabd98584abb1a76f456db1c9b7b638186d629d3b15621", "reply": "{\"answer\": []}", "error": null, "latency_s": 2.059}
+{"key": "79e4e26be9a1b75ee9ae149f27a3b841dddefc831fb52f059c11fb4459d4bf89", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.951}
+{"key": "02651530e80ddcd6cf7301ad49d51b2d63be342b0a7ca4c2a3c1296854e54a93", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.103}
+{"key": "0e70a12f2227f1a3c58a3fef3639caa4ae36fabdf90965ac4b102277a218fa8d", "reply": "{\"answer\": []}", "error": null, "latency_s": 2.345}
+{"key": "bcaecb1a1047305f218daef6b22468f2d516abcdd89dc643f2d58146aaff1c71", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.386}
+{"key": "d8caf5ac4044cd5dfc6f34eee98469bdca91302c5e7907d57b314955c9f124c4", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.152}
+{"key": "d6838ca47331a1b6ddbcfd0c1bbd3138dbde634cbd7209ae457a0679eb33bbb3", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.146}
+{"key": "aa8e7042ab6f32a85791d93463ba0acfde91832471ce5713b63f162565101a89", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.431}
+{"key": "d2f37ba35a748bf08f1ec766450ae65f392eecbdd3ef130156194c670048136c", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.136}
+{"key": "6826f81e6f6b55b68d236bfeadccf9c4a107a85107f937b0b7f532ca30f083dd", "reply": "{\"answer\": [\"C-248\", \"C-262\", \"P-284\", \"R-235\", \"R-280\"]}", "error": null, "latency_s": 1.208}
+{"key": "f65aaea6588906bf27316573ca334be0e9398ca816fbf6dac75abb92df358551", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.37}
+{"key": "c02104c515fd44d6dff5ba8fae1f3031e4dbdc21d75394eb925aef3a5b0ca2b9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.196}
+{"key": "5a3952451a5b8877c438abcca72782fe8e2a48d9d32f9a68b84edd6e00b2347a", "reply": "{\"answer\": [\"XV-1\"]}", "error": null, "latency_s": 1.068}
+{"key": "20fe2315e989f9b1672e566aa4b0b0300f7bbc77c68bb6281038321be86c6233", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.074}
+{"key": "15bd1e763b6de444bb5ef8c4916177e2b0e9528d89cf16dddc8478b4b97cd9cf", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.036}
+{"key": "9a76ef1ad7bf2471f8e408a3dc283dc533ea6b43e0d7871229aeef1df3046fc8", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.112}
+{"key": "123186f32b4095068b9f662caaf907d14494434b69b5692cbaff46fa9d4bfd07", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.12}
+{"key": "4710aea8af6e0b45844c0ae6a317b79df2fe032c88177da78af264d2d1bbe5e1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.112}
+{"key": "51d52d860def7521504016bc24c62cba6a676f6f2782a3de8260454496773f71", "reply": "{\"answer\": [\"D-193\", \"F-106\", \"P-196\", \"TK-122\"]}", "error": null, "latency_s": 1.197}
+{"key": "f656984185c25e18bcf9974ff37b5fd844a380793d4a020e65e0dfc8bd9cb30f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.116}
+{"key": "a4ae3c20222d1d1012e31175634ea28598e0773cd951d395732699575791fc23", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.151}
+{"key": "6f7216f7e7fa77e5573ebbf03b699148351f2c60d644a9b514ba3aee921e86fa", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.201}
+{"key": "1e152d3eb6c72878ac7ff353c0e7d75985f52f9f73c16f23bec4ac41c8f19a51", "reply": "{\"answer\": [\"C-250\", \"F-215\"]}", "error": null, "latency_s": 1.164}
+{"key": "d3bdba7738c2925059ba8e375f14f01df08c27ab654a06fb826624e263e52c59", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.18}
+{"key": "ed526c9180ed13929e6250c132a6af3fa604b1b8c61b3dca765cf8786e139074", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.204}
+{"key": "e29fb68607c6d226291a1822fb67b5a5e6287e5e3ec4e2bc9bfe6a3fcac7d12f", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.173}
+{"key": "5a1afca7f8dd3afe519576e7d2a0325c3e5409fd97784ea5f29ea6974dac143d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.288}
+{"key": "8707192de26db098fade53d2416eb2dcfd44ee5a1142c2ad5800f7a263db50e1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.324}
+{"key": "9f03323c95df0e51ad5e1fc6cb3fed8e580188100a56bdc4dbbe0f9e23f94854", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.017}
+{"key": "8fbb8a5417ffca639d1faec22d43049cfd4f59a1bfb684cb84ed3f0d79063029", "reply": "{\"answer\": [\"E-297\", \"F-245\", \"P-209\", \"R-257\"]}", "error": null, "latency_s": 1.042}
+{"key": "d3ed37feb4d463543c0cc971a242baf0fbb86d2a7eff3ad9ec4bbe4fff9315c4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.172}
+{"key": "04b41e0c0eabece28042f2cc9e3667edd04882806ca8fe0bcb0f1ae14648e3d5", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.995}
+{"key": "b18d0458d117ee501b9f91407130e4b570566d2d89e7d365f6d0fe41f28e2d03", "reply": "{\"answer\": [\"V-102\", \"V-103\", \"V-104\", \"V-105\"]}", "error": null, "latency_s": 1.014}
+{"key": "22537cf20fa81fbcc220d7e49121ba73822268a22496a3dd7354cfc3e084925a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.08}
+{"key": "e511930b22c5c75c02c8d0399decf50bf7b72d488a408e0acfb4fb875039474c", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.029}
+{"key": "af5d685f5ace0dad82c2cb28195ee86fbfc73a7d7d2e70806daf35d012ebb52d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.773}
+{"key": "033a767c27a75130568bc226470770954ed74c07c071f808ac61028c7317a990", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.871}
+{"key": "cad5048a2ad7cc892e30b07c5d6e0dca56544a3c28d396ebeac15081cb75ced5", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.706}
+{"key": "eab904616b1354829a5e0360a875e93b5960abcbfdc215af3c9bdb73c67e4670", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.851}
+{"key": "a34c1f3209c32730c7538d6b10636dd0e3c2e1baa8cadc73a4955490d6de19e1", "reply": "{\"answer\": [\"HV-100\"]}", "error": null, "latency_s": 1.928}
+{"key": "49ff81f4e752bd2ccc58d3c27bbfbedc5a0365ec8e063e4643b45fb197085679", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.577}
+{"key": "2abf5c2e5a397d2e49888404c5a24bfa5188d1cdeb28483f2d68191e21aa3a77", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.729}
+{"key": "d6d90f991fd70df82822c013c59d70b3e5c403354c8ddf8440b615599a02c9ce", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.745}
+{"key": "6f8944ad039d566ecce462ef7898fd7b072fe8dea5ddcd9694ac229745eb3036", "reply": "{\"answer\": []}", "error": null, "latency_s": 0.705}
+{"key": "38702cfd91bd5d0693904fd4ac26f37e1fb95a638d24ca5b09d627d06a761501", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.701}
+{"key": "7582ed6f0b7fd87578a834bfb672678723df42b0a4fb76e480ef5ede03d308ef", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.73}
+{"key": "9afe966a42d39c718de03e6930b315ba6c163dbdf92257e5e7af7077e2bc9f50", "reply": "{\"answer\": [\"HV-102\"]}", "error": null, "latency_s": 0.736}
+{"key": "bc4cd2f4af56c31856b29c7e8e2b2cd0c717205158b3dceeffef42063c7e1f54", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.691}
+{"key": "0a6be617cd84e96a738dced87bde01e5c9a889b5c3cda242c614ac2097970654", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.705}
+{"key": "f315dd6726d5b5d44dd751d74f7ca6dcdbcd9b1b3e18a7275ab66cc6c6dd156b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.058}
+{"key": "b29698be61e86e9c4c5cd8564297abe65d95595bfdbfb60ec7892f370d8d9949", "reply": "{\"answer\": [\"P-215A\", \"TK-211\", \"TK-252\"]}", "error": null, "latency_s": 1.035}
+{"key": "d089eb728f2178cad6d216ed739cf2fa94a269234040d1bda111058536f36f16", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.05}
+{"key": "5b6321ac566d722f3f5c5051f781ade24c543580754107cb262f18aed10da06e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.044}
+{"key": "a9db6978ee253e4e773756e8a312db142d2f0c6bc37c0e383e44fef992a6eaf4", "reply": "{\"answer\": [\"XV-6\"]}", "error": null, "latency_s": 0.987}
+{"key": "9295b922429ca50f2cd6229275a2bd6fa7c42469a1cf1010b96ac8308488fb66", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.037}
+{"key": "8652514b5a76d4e11050c9cd75140b5040205ec887dac55b9b6446879326b573", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.084}
+{"key": "cc117682c2610e122a7a05913e90d2989425b421c0a4e79de672491a15221028", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.836}
+{"key": "e96265bd6fda8f4f7836f93d169920b0eec0b7122b8baf6ea699b5fd05d043a0", "reply": "{\"answer\": [\"C-129\", \"D-193\", \"TK-196\"]}", "error": null, "latency_s": 1.797}
+{"key": "e06cd8efae84fb802f223b54807a4a81532b3315098d31aa087ec4702a1d0fda", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.794}
+{"key": "4c154a34c904b0556fd352738c59dbff2c8f79cdc50a7b02d973b58aa1a9a254", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.577}
+{"key": "0face38cf220a5167dc71d18da766056fad1e43434b35ab55fe2b24118fb0346", "reply": "{\"answer\": [\"HV-10\"]}", "error": null, "latency_s": 1.603}
+{"key": "33ae219210b0b67a43fdf34dfd2999fcaa302f4664bb33b38fce0da8780f79ba", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.567}
+{"key": "ceaded1a53d3402a23b6ab597752e3187740ecf8ffd36405c977345cc121d9c2", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.712}
+{"key": "39b7743dddeb3c8d018eba70e0c8e5d97e872da591084799e0c630ea7cfb6ebb", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.62}
+{"key": "358136f6e64e021fb8596e11b2aed8d8c2b2da548aa48a2de22de6a682529b8e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.813}
+{"key": "d053514c663650d9a91c9add0022db3a83a6c667f52d36eca6299feedc6f366b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.073}
+{"key": "91a64dc897a1f8889821979db9b29518d7febfbe23310318109499a9aca47041", "reply": "{\"answer\": []}", "error": null, "latency_s": 2.009}
+{"key": "b39aeeedf7be08a830758d0ab3263b8ae232e40c9200d562b765ea33b7ac2d27", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.166}
+{"key": "10881539553e69cd487c318616f61f9117cfcae7ae85cc69fd620040761f514d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.161}
+{"key": "7f5729fc80d6a89b65f3f2b33fc16b23e7f46f3b3b7efc6c807837c6dec9810d", "reply": "{\"answer\": []}", "error": null, "latency_s": 2.211}
+{"key": "b0ddbc2bcd18cbdaf9a8cb9ce7d793f5179f4bd341db4a9b85aa12561068ae20", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.058}
+{"key": "30acec8c5cc77b0ca094437907fcba879371a5fe89f7d1d004caf9065ece8872", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.989}
+{"key": "416f295b9e557fc4eed0c74b1701e9585d0e4510b7ffaf63aa2d0eb1cb055e7a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.073}
+{"key": "032a90a61774f6c739e2f7637857a211b6c99272b43e95a017255a35f9deec69", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.969}
+{"key": "eb2df0bdfe38058eace0d382b4e1bc4abd93661ca8fd685a318f481a77348da9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.594}
+{"key": "6caced6b17c4502de84f060cab6ac5b6cf94e435865d5f881b3e17af251bfadd", "reply": "{\"answer\": [\"D-379\", \"F-366\", \"P-355B\", \"TK-326\"]}", "error": null, "latency_s": 1.545}
+{"key": "18f1cf1e1939894193d1af853031e6102a8db98e09fb7e68c1c8e13227f0c443", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.632}
+{"key": "88c4e8fa0f0cb36400a18b9cf66a43f7a518aaaf8960f315866f2dae2bb26380", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.485}
+{"key": "65cb829a976a7f787899ab369799c4348836c9472e08776684848ed1e6709c06", "reply": "{\"answer\": [\"HV-12\", \"HV-13\", \"HV-14\"]}", "error": null, "latency_s": 1.607}
+{"key": "4be51cb68723b6378423dccdab073ff4f4c367ca92f5ad0ceccbf8c8dc905a55", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.588}
+{"key": "14eeb80fafd9a49dae30e0fc3034532a6347eb22c9e308614198e6609995e34d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.658}
+{"key": "907a722868ca381a7dfefe4a627601903136cf77fd587b85715f6ebb7b72262f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.597}
+{"key": "6e31db3b747c01d5edf78f2fc0739a552cda713ec133458865c7429b39da4eac", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.629}
+{"key": "34e6343fbe6aff51b789018fd27532a67da111bdec484617244a40d1239bd169", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.922}
+{"key": "f88b60ca6f9bfa0db170d16ac28b65683b6ccfe70fceb943c2fb1b41ca1477e1", "reply": "{\"answer\": [\"D-324\", \"P-351B\", \"R-349\"]}", "error": null, "latency_s": 0.829}
+{"key": "923371b8a53c4d7f07d12d6bfbf88abaffbd33da19d45fda6384169df101d204", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.017}
+{"key": "844ec83f2e4caf03b731331e46dc1d13d01a7491a37eb00f3ee94591ec5a1753", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.939}
+{"key": "927177f6d617248bacf2c8d22aa4904ad2093a449c96bcc7917644a8273401f0", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.101}
+{"key": "dca782a5ce223c60f5bb3c10a620697bb184305fcd3f39d521a1b3fc9c476aee", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.42}
+{"key": "e114fa274e81e88edeef1ddf8bd467d90a177c5f660dfdd2be2040cd4869ac50", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.312}
+{"key": "7ec0ab135b5274b0bb63f9455c8d9a896cc721cdf3c052be01d7e0232843adf3", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.473}
+{"key": "e1abe7d6673870c4812eb6c20676dbe5312d64b6a77c45a3de4a0900de06af6f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.361}
+{"key": "32fc087212d76ca7d581838a08d62d5f33870ff540dc05ea051977a601fa4782", "reply": "{\"answer\": [\"HV-1\"]}", "error": null, "latency_s": 1.289}
+{"key": "365e42954062b6283aa1fcae21d753b1b9df2884ec538d10f4b198c046b2abe6", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.318}
+{"key": "c290e03d677c7196e1ba6e07f4bd2c8d5e16fc1b70c3548c9198c6dd221ccaa9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.32}
+{"key": "d77f6189b93bc9c0e9931279369f5626f2cd902b3e844669dbcf65e965c5540f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.302}
+{"key": "06711d932900fc574c8ba04a8f7a14ef75bcee455950898e0ffb259a28427bda", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.224}
+{"key": "e8bad467990570c65d05ccd2ddcec53fa83dc43e97f416fd33aada91968e1038", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.422}
+{"key": "78cc08458392b9d3c4b06b781704d92e00d40fac2ab72c26ac05cb64b514ec5f", "reply": "{\"answer\": [\"C-218\", \"D-289\", \"E-299\", \"F-283\", \"P-299\", \"TK-267\"]}", "error": null, "latency_s": 1.529}
+{"key": "2200a501277932f462743ea6cd557035626910bca4a3e1ab54d8150b39671ab6", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.581}
+{"key": "daeb049439391ef550d7ad1dec32756d43a61ead76fccd25f77835b171e10def", "reply": "{\"answer\": [\"HV-14\", \"HV-15\"]}", "error": null, "latency_s": 1.569}
+{"key": "79c5439ef112b43d28ece95cc1df7eb292ea9729fadc4f8254cdc7091804d127", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.41}
+{"key": "fc4bc6d524a9038161240fd3b652c9013c4c6c6cfaa6db93c0f22fcf22c020e7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.559}
+{"key": "09d72fafa695dca1cfa49e1b6db086a434c4cc2d0e762257aa2cd1b76826be8a", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.876}
+{"key": "872e56ceb69c472124be68b4bc99bd20b2c589040b30f255ba52a42dd540e8d4", "reply": "{\"answer\": [\"E-118\", \"R-161\", \"R-167\", \"TK-175\"]}", "error": null, "latency_s": 0.929}
+{"key": "7c3ae0587721056124a6386bf3aede6980351cf77dc0415c2788f7e40e359c84", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.868}
+{"key": "1cf837a2875aeec410e89224afd9278b6285c9de6be60f31475d2af95d4404ff", "reply": "{\"answer\": [\"HV-11\", \"HV-12\"]}", "error": null, "latency_s": 0.923}
+{"key": "926a09b608bed4b603ccaee7d8dd846cd8ed9c3e95ddaa29040b24571af584b9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.906}
+{"key": "5b9300665061afb55ae3faa796c3b1a33bb5c37b4c17012625279c53af354834", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.861}
+{"key": "81a019e5bc81572e36edf579483d32589d2a795192686a3910005815a91e98a3", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.049}
+{"key": "ac3574824e90bd9f2aa7b40ce2b5c3b5751152eb0b48b5a3c5d32bbee14ee204", "reply": "{\"answer\": [\"C-125\", \"E-161\", \"E-197\", \"F-167\", \"P-158\"]}", "error": null, "latency_s": 1.196}
+{"key": "b002472e85be4abcd240ad13135f510d2d5edc8151699ab5ac532df134a934d9", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.198}
+{"key": "60f3665f9c4dcbedfb38dc1f7808202da0166fec1a4abbc4cb3198cf213b0b14", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.175}
+{"key": "538eecdbe26a5914af5a11a8557508dd7db2c9b97e4785c8b1af1a6546ded71e", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.207}
+{"key": "7a3cdd43d230033bdec9d0f77e400b5910c5b283630d1786a7e31c412befdde9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.154}
+{"key": "876fb71452dffeeac015a315f167feb3b0ff7969c9bc89bc871ad936656f93c1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.202}
+{"key": "3dd0d90c86f8572472afd61bca1755478ac5f81c75cdc9b197984a94902741c1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.212}
+{"key": "55a12db682e8bad74641e26abb4eaeb8cbdadc2b6fa54ba9b0ebda3cfd1fccab", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.324}
+{"key": "7a433fcf7728deb68537aa5f0d31faa97c9c44beaf7f98aa77c85a407b2cb8b1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.507}
+{"key": "434e26da90d2c2583c7e3f11be036a0b876d38341d28cd5f954adcf50d993c17", "reply": "{\"answer\": [\"D-312\", \"D-369\", \"E-355\", \"P-323\", \"TK-310\"]}", "error": null, "latency_s": 1.379}
+{"key": "a2af2223f930612c4750cf35e8b0fb87e3bfa3347653766e62c63248ce164253", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.44}
+{"key": "a79962e462c5940202eb1b2faebca7c7828a44368f9e4611aee71c209cd216fc", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.336}
+{"key": "b9a210dbcc61adcde2ee37a5be5584b0b3e80ef1ec190750ac6270b9a28597cb", "reply": "{\"answer\": [\"HV-13\"]}", "error": null, "latency_s": 1.33}
+{"key": "9ffa58486a61de967f8304403f0797a5f03c051187b3aa3001c548123e9335ae", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.346}
+{"key": "b2e3afaa56cbbd9b5854770fd6e52e78dec5c10e2f95dc15f41fe79ae0bbf240", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.568}
+{"key": "cbf7fb6d015d81ad64df2b686e4f0f2e04c177058e21c01dcc239443cd9db2c7", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.241}
+{"key": "65b88a1b667fa48a5643d29fc0c970069cca36dff21b67a75afa5d391d00f25c", "reply": "{\"answer\": [\"F-353\", \"P-321\", \"R-315\"]}", "error": null, "latency_s": 1.344}
+{"key": "6c1006444cf294c6cc8e595d2095d3e2e71881ac361a01deb0bf998307dfa5d6", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.466}
+{"key": "e8e47777a5331fe436a8115c31d2f823b36087bddf5af66385a11bd948f3ce0e", "reply": "{\"answer\": [\"HV-102\"]}", "error": null, "latency_s": 1.353}
+{"key": "5e846f0e918674e93bf23f0c36e293e493b851d4696b8b688a7a466fc0c2ace5", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.199}
+{"key": "084120c34684e4c15b187b9902188df7335a662d7348696f85f870bcdbacb64d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.239}
+{"key": "bd27932755b3a85a2dbeb1de42cb80d555781cbd74ab616b388971aa14208956", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.23}
+{"key": "d79505ab2d58ead2bf4d65a278acc5433fb408bf941a6d33ef518274abe3fa18", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.346}
+{"key": "ca7b89c526b18c91ddf7d2a4c781df37bac2cb05f4c0a0ac53e7ed861440cf7d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.227}
+{"key": "2590e16da11fbbf24a63dba090e445ee5e782d35a4c8690b59a9fbd588b2173a", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.293}
+{"key": "de91a5381b27064ef57aa38360ffb6749035775eb892aeb9d92b97355bd839a4", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.208}
+{"key": "6b8f246c866db3d4bf45bc39d681c4c0efda2a5b55ffafb2a4159e52ec70cb72", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.189}
+{"key": "8a335a648f195640f561dab0764cf13820210ecc228499cef35ebfbbf1be2939", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.29}
+{"key": "842e0ae3e685b582d62b5cb73c67b8b1d7c13989e88cce8a89afe9acb9ec2d6e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.217}
+{"key": "9a923d62a3b256871e3924ddb6fa22ab965b4cc006ac0094c65dc828d508b2c8", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.168}
+{"key": "c6863ebbec678cb61c8452431e1fac968ba9a13344e1397675c78189d0201e8f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.085}
+{"key": "abd7018f82a21b33d339acecb14e15ba38baab0097a79eda6889f4912a0a5fc3", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.11}
+{"key": "c9c79938fd5690b7ad87b862eb21344c04af73de577117faba56b2a1e268f325", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.19}
+{"key": "a70af9dfaf064bb3b3b3ddd47b3be008a41c9cdf9b8fef5bc9e3bbbf0816d944", "reply": "{\"answer\": [\"C-212\", \"D-251\", \"TK-244\"]}", "error": null, "latency_s": 1.118}
+{"key": "7206b0831c779b1987cc5db66898b4d8061c42acbc338db7dabc60c6ed645207", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.156}
+{"key": "a15a8ea34a74a74809e5127f71a3fb1098da9ae4574b27f2a6d10a763b569a08", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.476}
+{"key": "80f684fa98dbb9d22c1f25e89259a504c50c4fac1e9ee772d7924be30bf46a4b", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.353}
+{"key": "dc712c989f7100227040dd0ff8b355f319e832e4eccf25a06654f60d71f48176", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.187}
+{"key": "6a17a4b270b7d51c0597c9a78e0e62afdd2de9b0d822b373570950c0c07f7743", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.148}
+{"key": "b0048d8ebe0e2d64d8c37ed078dc703e4f92967619706a6fec6ca23ab8f45dcc", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.044}
+{"key": "86c5ae0db9d9c2406c865a609ebda49eac25eb3d18a95d84fdbd63ca0b0ed0fe", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.151}
+{"key": "5c4342c568913b7f9686bff1266f851553c1d12a550b41d063af7a4a4671c41a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.061}
+{"key": "cb554bbb12eec59d07d9980fe1ba3e58a8eb69c0edb617149a27f1408801a26b", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.025}
+{"key": "2697acbd3c1ae2214dc421394fb1a34b9219f90bd64664e5932b6840518548c4", "reply": "{\"answer\": [\"HV-10\"]}", "error": null, "latency_s": 1.038}
+{"key": "51f895cf55174346d220ff1aeb72bef7f2bfb24d311d07ec172dedbd82593aa6", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 0.99}
+{"key": "9e6dedbc9dee28910f2e658eaa6840988306068e71d4f5fc6ab8e9d71eee4d99", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 0.997}
+{"key": "4fe94da423670a644c2f0de12f7f16f2e8558e261c014155d7895f15a3dd079f", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.066}
+{"key": "5d3a7753fca3d8f518b4b5371e77c401544e6efa2e7c66035e0f16d7c714c52e", "reply": "{\"answer\": [\"D-289\", \"E-249\", \"F-208\", \"P-263\"]}", "error": null, "latency_s": 1.22}
+{"key": "01acf49f867666adeacb958bce7551027e14394c95e196e2d9ddb6dbef430678", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.084}
+{"key": "9cdc0e4f00a7c795167abb2b83dd54da7e7c2a4094b0fc33e066df57950b54ec", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.169}
+{"key": "b0766bd0839d461ad63e54ea5fce5fed067aaa817c6fb14b4c0e709172ac2a79", "reply": "{\"answer\": [\"HV-101\"]}", "error": null, "latency_s": 1.099}
+{"key": "f0b8105a0d3deab52dec96797ff02205c5cd678a39902583cca40f0e650e74e2", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.22}
+{"key": "7fad0727864457ac9496e5a7e8194f82005e9d591876cc2e51a6a5edbec58b4e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.174}
+{"key": "5923c96bdb7a99d19e270e34a07c02d1c9eb4b89832c10787600811df415b582", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.284}
+{"key": "5cafe6413eff22d69734db68149331649b8e7a13d8503da7ab0a45a669152f82", "reply": "{\"answer\": [\"C-148\", \"E-198\", \"F-119\", \"R-157\", \"TK-134\"]}", "error": null, "latency_s": 1.257}
+{"key": "8b0dffaa96d0edc3870a5139f36de03ef06b1e54c13411af41d5783f2191914d", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.232}
+{"key": "b796e1988234f74892bcd4f6429cc0da6edd7d06aea76d16edd12166344e27fb", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.187}
+{"key": "a369d352aa43da4ea6f53a4101eb2711e5be126244d5be42746f6660e67bd953", "reply": "{\"answer\": [\"XV-105\", \"XV-106\"]}", "error": null, "latency_s": 1.235}
+{"key": "e0225e67f32afc9ea433ed7d3cbfc8c0f2b8a1097b49b6d230f829d79a56494e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.351}
+{"key": "724732f95f926b43358c924b6c3b4370cb1ffcd597137e1b3cb671f38a0d16be", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.424}
+{"key": "7cb9ac1b4ff4a6ee565c6ec5f3a5302b42229ef5559f972e51cd2f7824eb001f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.184}
+{"key": "c6c476ed160163fe4a60003fcb1a41c41c0117e48c97369b44f8688debfd4371", "reply": "{\"answer\": [\"C-126\", \"C-142\", \"E-187\", \"R-149\"]}", "error": null, "latency_s": 2.204}
+{"key": "0be4b71d1b7ae5da17b32945c769cebcbe9fb1233c012c03c25d096548155110", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.044}
+{"key": "f180459962c436ccd737ba10c58a9b0f05e2a250b8e70a2ad7316646add8c904", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.94}
+{"key": "bfe24e2211da8840ceb67959616eb901d2533283f66ef73becdef9fae1b69f8c", "reply": "{\"answer\": [\"XV-103\", \"XV-104\"]}", "error": null, "latency_s": 2.108}
+{"key": "9f3f90fbb81213df687325cf4bc7393b681e055c5c42fb34641567cddd4cea03", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.13}
+{"key": "63a94213b2111646867a0f62358418529af55735277b79dbefdb541c766b29e1", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.88}
+{"key": "a01a1c1cce3e524cf6950d89a89dfaf1dd42cbb40f0fb63d9754a4891d895c5a", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.013}
+{"key": "494763889496ae387e6752c32546df328f2bf89aee39e01b314b20e8faefe452", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.057}
+{"key": "47676b9d0cf31c219c73912f1e21167dacc75c9deadf20f00b556b0480694fdf", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.624}
+{"key": "6b61e0170e265c19bedf81a1bcecd8d010cec376e4230737c3d6a32279acc3af", "reply": "{\"answer\": [\"D-172\", \"F-163\", \"R-184\", \"R-194\"]}", "error": null, "latency_s": 2.689}
+{"key": "b40afdbe23422325203cb092f0be7cd15266d0f44d95ced224a08aa4603d4782", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.646}
+{"key": "e2e8d0796ebde33c2018569722f800960e551c98521dccda0da05130f8b33586", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.686}
+{"key": "c3d050d535737aca73b9106c013dc11fcc8f89a3f6f1865750cfee044a29b5f2", "reply": "{\"answer\": [\"XV-9\"]}", "error": null, "latency_s": 2.722}
+{"key": "5c317df0b1a4318e7f097768b179afbefc65a6797c1f031771446a7904d6e47e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.365}
+{"key": "03372ba4b9cb522d03b42d1e8227e53e92958b27c002d30455b8246f9fb80ab3", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.715}
+{"key": "28767d5e96a640fd4e167de04f35aa541004fe28a1e2d15f35e235e057c83593", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 2.558}
+{"key": "abd3fad619177e9380ff273744a80eb13eeb5ab2a2f9e1d6ff314513209eb3b9", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 2.53}
+{"key": "54889dcdafc8b60fdc327ac595607e0e4feb5a8cc830d68bb7136404c2e6d0eb", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.89}
+{"key": "bac5598610172aee1a412855caf7836d48e52766b54ce0d4850fea6cfc54e493", "reply": "{\"answer\": [\"D-217\", \"D-280\", \"F-292\", \"P-252\", \"R-238\", \"R-285\", \"TK-245\"]}", "error": null, "latency_s": 1.743}
+{"key": "ccd4c0334f48be1f461e8270c8d995dde41456c353f1fbafd9b2cf8a59802775", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.673}
+{"key": "d7ae1cb44d4dd402c843b3c144cfee29c38b621e1a5f9e039ef65f392867262e", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.655}
+{"key": "7155af1c4701c263308ea5f5ff32859ec0c30be6fe8f5a26554aeeb64663af47", "reply": "{\"answer\": []}", "error": null, "latency_s": 1.957}
+{"key": "21347ee20cfd2dcc937a6a93b285269add0a4dd0302e5b217e5b0dda4703c286", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.753}
+{"key": "87538b1e3cb3fc9b1b8850aae24417d0c490fb6a1c753b13e76f0bfb161dcff7", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.681}
+{"key": "38ca0fe3177cce70c678cd44b2dfaa8729ee218b25d2838853b162d55645049f", "reply": "{\"answer\": \"no\"}", "error": null, "latency_s": 1.703}
+{"key": "50ab261f13f64e086607e8b3107ec5626031fbc47f0409799015a7532ea2a28e", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 1.827}

@@ -9,3 +9,6 @@
 | Model access / limits unknown | Evaluation scope | Cache replies; small stratified sets first |
 | Prior P&ID QA work (PIDQA, ChatP&ID, NeurIPS 2026 paper) | Originality score | Emphasise counterfactual twins, state-dependence, independent verification |
 | Dashboard instructions unseen | Possible format mismatch | Read dashboard ASAP |
+| Event page is a JS app; scheduled monitor cannot read it without a browser | Monitoring gaps | Monitor reports FAILED explicitly; manual check in Chrome |
+| No model API keys yet | Cannot produce findings (15% criterion) | Framework ready; request organiser credits; small pilot first |
+| Closest work TopoPID-VQA (NeurIPS 2026) already targets isolation/reachability | Originality | Differentiate on state-dependence, LOTO semantics, minimal pairs, pixel verification, misreading attribution |
