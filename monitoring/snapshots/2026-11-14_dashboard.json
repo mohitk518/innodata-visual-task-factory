@@ -1,0 +1,30 @@
+{
+  "source": "https://hack2skill.com/event/innodata/dashboard/*",
+  "captured_at": "2026-11-14T09:55:00+05:30",
+  "account": "Hack2skill account signed in to the user's Chrome (display name Mohit Katara)",
+  "registration": "You are registered",
+  "team": "NO TEAM: Team Management shows 'Create a Team' / 'Explore public teams'; no invitations or requests",
+  "roadmap": {
+    "registration": "Tue 10 Nov 2026 4:06 PM IST - Sun 06 Dec 2026 4:06 PM IST",
+    "team_formation": "Tue 10 Nov 2026 4:06 PM IST - Sun 06 Dec 2026 4:06 PM IST",
+    "prototype_submissions": "Tue 10 Nov 2026 4:06 PM IST - Sun 06 Dec 2026 11:55 PM IST",
+    "evaluation": "Mon 07 Dec 4:06 PM - Mon 14 Dec 4:06 PM IST",
+    "screening_result": "Mon 14 Dec 4:06 PM - 11:00 PM IST",
+    "webinar": "Tue 15 Dec 4:06 PM - 5:06 PM IST",
+    "finale": "Sun 20 Dec 4:06 PM - 6:06 PM IST"
+  },
+  "submission_form": {
+    "challenge": "select: Coding Task Factory | Visual Task Factory (required)",
+    "prototype_brief": "text, max 1024 chars (required)",
+    "technology_stack": "text, max 1024 chars (required)",
+    "github_public_repository_link": "max 1024 chars (required) - repository must be PUBLIC",
+    "demo_video_link": "max 1024 chars (required)",
+    "solution_deck": "PDF upload, max 5 MB (required)",
+    "note": "Form also shows 'AI Evaluation Score Feedback' (1-5 rating of how accurately the AI evaluation score reflects the latest submission) - suggests automated AI scoring of submissions"
+  },
+  "resources": "none added",
+  "interactions": "no workshops/mentoring slots scheduled",
+  "announcements": "none",
+  "challenges": "Visual Task Factory detail = same text as public problem statement; no repo/models/datasets listed",
+  "public_page": "unchanged vs 2026-11-13 snapshot except CTA now 'Team Dashboard' (account registered)"
+}

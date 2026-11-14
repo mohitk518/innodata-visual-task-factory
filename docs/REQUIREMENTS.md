@@ -7,9 +7,9 @@ Participant dashboard: **not yet verified** (see DASHBOARD_CHANGELOG.md).
 ## Event
 | Item | Requirement | Status |
 |---|---|---|
-| Team | 3–4 members, 18+, solo not accepted | User reports registered, team of 3 — not yet confirmed on dashboard |
+| Team | 3–4 members, 18+, solo not accepted | Account registered (verified 14 Nov). **No team created/joined yet — team formation closes Sun 6 Dec 4:06 PM IST** |
 | Track | One track per team | Track 2 chosen (DECISION_LOG D-001) |
-| Submission deadline | Sun 6 Dec 2026 | — |
+| Submission deadline | Sun 6 Dec 2026, **11:55 PM IST** (dashboard) | — |
 | Explainer session | Thu 19 Nov 2026 | Attend; re-check requirements after |
 | Finalists | 7–14 Dec (top 10–15); mentor connect 15 Dec; Grand Finale 20 Dec, New Delhi | — |
 
@@ -37,6 +37,17 @@ Participant dashboard: **not yet verified** (see DASHBOARD_CHANGELOG.md).
 - [ ] Technical explanation (incl. reused components, manual steps, limitations)
 - [ ] Demo (scoring separates right from wrong)
 - [ ] No API keys or secrets anywhere in the submission
+
+## Dashboard submission form (verified 2026-11-14)
+| Field | Constraint | Status |
+|---|---|---|
+| Challenge | select Visual Task Factory | — |
+| Prototype brief | ≤ 1024 chars | draft in docs/SUBMISSION_DRAFT.md |
+| Technology stack | ≤ 1024 chars | draft in docs/SUBMISSION_DRAFT.md |
+| GitHub **public** repository link | must be public | repo currently private; push access not granted |
+| Demo video link | required | not started |
+| Solution deck | PDF ≤ 5 MB | not started |
+The form also asks for feedback on an "AI Evaluation Score", suggesting submissions are screened by an automated AI scorer → README, brief and deck must state the criteria evidence explicitly.
 
 ## Not yet available (organisers release to registered participants)
 Target models, rules, interface specification, submission format. **Blocker** until the dashboard is read.

@@ -11,6 +11,8 @@
 | 6 Dec | Submit | |
 
 ## Next concrete tasks
+0. **Team:** create or join the team on the dashboard (closes Sun 6 Dec 4:06 PM IST) — user action.
+0b. New deliverables from the dashboard form: demo video link, PDF deck ≤5 MB, public GitHub repo, brief/stack texts (drafted).
 1. **Blocker:** model API access (organiser-provided or own keys as env vars).
 2. **Blocker:** read the participant dashboard (registered teammate's Hack2skill login).
 3. **Blocker:** give the Claude GitHub app access to `innodata-visual-task-factory`; push.
