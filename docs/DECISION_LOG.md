@@ -14,3 +14,4 @@
 | D-010 | 2026-11-14 | Dataset-level balancer; skip over-represented yes/no only; never skip set families | v0 had 32/8 yes/no; skipping set families starved isolate_set | Claude |
 | D-011 | 2026-11-14 | Misreading attribution reported only alongside random-baseline rates | Random answers also match misreadings by chance | Claude |
 | D-012 | 2026-11-14 | Monitor falls back to web search when the SPA page can't be fetched; such findings marked SUSPECTED | WebFetch gets only a JS shell | Claude |
+| D-013 | 2026-11-14 | Evaluate with own/free/open-source models, 100–200 stratified tasks per model, 2–3 models | Organiser email confirms this is acceptable; credits are finalists-only | Organisers + Claude |

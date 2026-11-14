@@ -51,3 +51,10 @@ The form also asks for feedback on an "AI Evaluation Score", suggesting submissi
 
 ## Not yet available (organisers release to registered participants)
 Target models, rules, interface specification, submission format. **Blocker** until the dashboard is read.
+
+## Organiser clarifications by email (2026-11-14, Simarjit Mukherjee, Hack2skill support)
+- AI model credits: finalist teams only, shared later. Prototype round: use own tools.
+- Own API keys / free tiers / open-source models (e.g. Qwen-VL): allowed; document every model, library and tool in the technical explanation; no keys or secrets in submitted code.
+- Target models: our choice for the prototype round, if documented.
+- Evaluation size: 100–200 tasks per model is acceptable. Jury priorities: working repeatable pipeline that generalises, solid validation evidence, honest scope and limitations.
+- Problem Statement Explainer: Thu 19 Nov 2026.
