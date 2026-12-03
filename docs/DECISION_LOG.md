@@ -15,3 +15,7 @@
 | D-011 | 2026-11-14 | Misreading attribution reported only alongside random-baseline rates | Random answers also match misreadings by chance | Claude |
 | D-012 | 2026-11-14 | Monitor falls back to web search when the SPA page can't be fetched; such findings marked SUSPECTED | WebFetch gets only a JS shell | Claude |
 | D-013 | 2026-11-14 | Evaluate with own/free/open-source models, 100–200 stratified tasks per model, 2–3 models | Organiser email confirms this is acceptable; credits are finalists-only | Organisers + Claude |
+
+## D-014 (2026-12-03) Bridge vertical gaps only at crossings
+Mutation sweep found the verifier bridged any <17 px vertical gap. Now bridges only where a horizontal stroke passes through. 740/740 agreement and 26 tests unchanged; sweep 176/176.
+## D-015 (2026-12-03) Team: solo (user-confirmed); models: free-tier API keys via env vars only.

@@ -53,7 +53,7 @@ class RasterPlant:
 
         H = ndi.binary_opening(black, structure=np.ones((1, RUN), bool))
         V = ndi.binary_opening(black, structure=np.ones((RUN, 1), bool))
-        Vb = ndi.binary_closing(V, structure=np.ones((BRIDGE, 1), bool)) | V
+        Vb = V | self._crossing_bridges(V, H)
         self.hlab, _ = ndi.label(H, EIGHT)
         self.vlab, _ = ndi.label(Vb, EIGHT)
         self.H, self.Vb = H, Vb
@@ -66,6 +66,20 @@ class RasterPlant:
         self._parse_valves(red)
         self._parse_valve_tags(gray)
         self._parse_equipment(blue)
+
+    @staticmethod
+    def _crossing_bridges(V, H):
+        """Close a gap in a vertical stroke only where a horizontal stroke runs through it (a drawn crossing).
+        A bare gap with nothing crossing it is a real break and must not be bridged."""
+        gaps = ndi.binary_closing(V, structure=np.ones((BRIDGE, 1), bool)) & ~V
+        lab, n = ndi.label(gaps, EIGHT)
+        out = np.zeros_like(V)
+        for k, sl in enumerate(ndi.find_objects(lab), start=1):
+            y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+            pad = 2
+            if H[max(0, y0 - pad):y1 + pad, max(0, x0 - 6):x1 + 6].any():
+                out[sl] |= lab[sl] == k
+        return out
 
     def _touching(self, mask, grow=2):
         d = ndi.binary_dilation(mask, structure=EIGHT, iterations=grow)

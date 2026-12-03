@@ -33,10 +33,17 @@ python -m isofactory report --tasks samples/v1/tasks.jsonl results/v1/* --md res
 ```
 Baselines without network: `baseline:always-yes | always-no | random | pixel-verifier`.
 
+## Docker
+```bash
+docker build -t isofactory .
+docker run --rm isofactory          # tests + CLI check (Dockerfile not yet built in CI: no Docker daemon in my sandbox)
+```
+
 ## Evidence so far
 - samples/v1: 100 diagrams, 232 images, 740 tasks — **740/740** agree with the independent pixel verifier.
 - yes/no families balanced (always-yes scores 0.50 on each); always-yes gets 0.0 minimal-pair accuracy.
 - 26 tests incl. pixel-mutation tests (erase a pipe / paint a valve closed / join a crossing → verifier follows).
+- Mutation sweep: 176/176 pixel mutations tracked exactly (it first found and fixed a real verifier bug, 9/60 erase failures) — `docs/MUTATION_EVIDENCE.md`.
 - **Frontier-model results: none yet** — blocked on API access. Nothing is estimated.
 
 See `docs/` (requirements, architecture, originality research, risks, roadmap, decision log).
