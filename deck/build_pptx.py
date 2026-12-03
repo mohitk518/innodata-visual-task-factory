@@ -7,7 +7,7 @@ from pptx.enum.shapes import MSO_SHAPE
 M=1000000
 INK=RGBColor(0x0F,0x10,0x16); BLUE=RGBColor(0x1F,0x6F,0xB5); ORG=RGBColor(0xD9,0x82,0x2B); GREY=RGBColor(0x55,0x5F,0x6A); CARD=RGBColor(0xF3,0xF5,0xF8)
 HF="League Spartan Medium"; BF="League Spartan"
-p=Presentation('TEMPLATE_PATH.pptx  # organiser template, not stored in repo'); S=list(p.slides)
+p=Presentation('/home/claude/tpl/t.pptx'); S=list(p.slides)
 
 def drop(slide, ids):
     for sh in list(slide.shapes):
@@ -162,10 +162,8 @@ rows=[("Runnable source code","GitHub repo (private until submission)"),("Sample
 for i,(a,b) in enumerate(rows):
     y=1.3+i*0.62; box(s,0.31,y,3.95,0.56,fill=CARD,line=None)
     tb(s,0.31,y,3.95,0.56,[(a,11.5,{'head':True,'color':BLUE}),(b,10.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.1)
-pic(s,'demo_terminal.png',4.45,1.3,w=4.4)
-tb(s,4.45,2.84,4.4,0.4,[("demo.sh, 25 tasks, no key: verifier 25/25, always-yes 10/25, random 9/25",10,{'color':GREY})],margin=0.02)
-pic(s,'gallery_crop.png',4.45,3.3,w=3.0)
-tb(s,7.5,3.35,1.4,1.4,[("Gallery: same question, one symbol changed, answer flips",10,{'color':GREY})],margin=0.02)
+pic(s,'report_still.png',4.45,1.3,w=4.4)
+tb(s,4.45,4.45,4.4,0.5,[("Real run: Gemini flash-lite on 238 tasks, report as generated (macro 0.407, parse rate 1.0). demo.sh, no key: verifier 25/25",9.5,{'color':GREY})],margin=0.02)
 tb(s,0.31,4.45,4.0,0.5,[("Docker, walkthrough video and human check: pending",10.5,{'bold':True,'color':ORG})],margin=0.02)
 
 # ---- appendix slides (after closing)
@@ -183,11 +181,11 @@ for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
 tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
 b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
-rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("0.634 vs 0.624","whatif text-only signal marginally above null; other 10 families not")]
+rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("0 of 11","families above null with question text only; whatif 0.634 vs 0.624 only when plant-size counts are added")]
 for i,(n,l) in enumerate(rows):
     y=1.3+i*0.78; box(b,0.31,y,2.5,0.68,fill=CARD,line=None); tb(b,0.31,y,2.5,0.68,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.68,[(l,13,{})],anchor=MSO_ANCHOR.MIDDLE)
-tb(b,0.31,4.5,8.5,0.5,[("Human check of 28 tasks: not done yet. All numbers: docs/VALIDATION.md",11,{'color':GREY})])
+tb(b,0.31,4.4,8.5,0.6,[("Robustness (21 tasks): exact on clean, JPEG75 21/21 robust mode; blur, salt-and-pepper, full scan fail ~half. Human check of 28 tasks not done yet. docs/VALIDATION.md",10.5,{'color':GREY})])
 c=new_slide(); heading(c,"Appendix C. Variation: three styles, same drawing standard")
 for k,(im,lab) in enumerate([('classic.png','classic'),('blueprint.png','blueprint'),('warm.png','warm')]):
     pic(c,im,0.31+k*2.95,1.4,w=2.75); tb(c,0.31+k*2.95,3.35,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)

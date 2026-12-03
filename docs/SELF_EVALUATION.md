@@ -138,3 +138,9 @@ What is left to the target, per artefact (points are my estimates):
 - **Template deck** (7.8 → 9): export from PowerPoint with the template fonts and check by eye (+0.5 Impact, Mohit); replace the demo slide's captured terminal text with a real screen recording still (+0.3); add model-profile numbers once more runs exist (+1.0).
 - **Video**: record the walkthrough from `docs/DEMO_VIDEO_SCRIPT.md` (+2.0 Impact, Mohit; no Docker/video asked for now).
 Unreachable from the sandbox alone: Docker build, human check, video, strong-model quota. Reaching every target is not possible without those.
+
+## Update 4 Dec (robustness + deck)
+- Variation: robustness table added (docs/VALIDATION.md): honest mixed result, verifier exact on clean, not scan-grade; no second domain built (not done). Variation own 17.5/20 (unchanged, +0 for robustness since it fails half of heavy degradations).
+- Accuracy: classic mutation sweep reconfirmed 176/176 after OCR change.
+- Deck: slide 10 now shows the real Gemini run report; own score 8.5/10.
+- Jury own: Working 23.5/25, Accuracy 22.5/25, Variation 17.5/20, Originality 12/15, Impact 11/15 = 86.5/100 (honest; targets not claimed).
