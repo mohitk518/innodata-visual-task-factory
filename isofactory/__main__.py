@@ -26,6 +26,16 @@ def main():
     e.add_argument("--repeats", type=int, default=1)
     e.add_argument("--limit", type=int)
     e.add_argument("--families", nargs="*")
+    e.add_argument("--rpm", type=int, default=0, help="max requests per minute (free tiers are rate limited)")
+    e.add_argument("--dry-run", action="store_true", help="print the request plan and exit; no API calls")
+
+    pf = sub.add_parser("preflight", help="1 tiny request to prove an API key works (key is never printed)")
+    pf.add_argument("--model", required=True)
+
+    sb = sub.add_parser("subset", help="take the first K diagrams (with all their twins) as a small task set")
+    sb.add_argument("--tasks", required=True)
+    sb.add_argument("--plants", type=int, required=True)
+    sb.add_argument("--out", required=True)
 
     r = sub.add_parser("report", help="metrics + misreading attribution for one or more prediction dirs")
     r.add_argument("--tasks", required=True)
@@ -37,12 +47,43 @@ def main():
         _, report = build(a.out, a.n, a.seed, GenConfig(), verify=not a.no_verify)
         report.pop("config", None)
         print(json.dumps(report, indent=2, default=str))
-    elif a.cmd == "evaluate":
-        from .evaluate import ModelUnavailable, run
+    elif a.cmd == "preflight":
+        from .evaluate import ModelUnavailable, preflight
         try:
-            preds = run(a.tasks, a.model, a.out, a.blind, a.perturb, a.temperature, a.repeats, a.limit, a.families)
+            print(preflight(a.model))
+        except (ModelUnavailable, RuntimeError) as ex:
+            raise SystemExit(f"BLOCKED: {a.model}: {ex}")
+    elif a.cmd == "subset":
+        import shutil
+        tasks = [json.loads(l) for l in open(a.tasks)]
+        seeds = sorted({t["plant_seed"] for t in tasks})[:a.plants]
+        keep = [t for t in tasks if t["plant_seed"] in seeds]
+        base = os.path.dirname(os.path.abspath(a.tasks))
+        os.makedirs(os.path.join(a.out, "images"), exist_ok=True)
+        for t in keep:
+            shutil.copy(os.path.join(base, t["image"]), os.path.join(a.out, t["image"]))
+        with open(os.path.join(a.out, "tasks.jsonl"), "w") as f:
+            f.writelines(json.dumps(t) + "\n" for t in keep)
+        print(f"{len(keep)} tasks from {len(seeds)} diagrams -> {a.out}")
+    elif a.cmd == "evaluate":
+        from .evaluate import ModelUnavailable, TooManyErrors, run
+        if a.dry_run:
+            tasks = [json.loads(l) for l in open(a.tasks)]
+            if a.families:
+                tasks = [t for t in tasks if t["family"] in a.families]
+            if a.limit:
+                tasks = tasks[:a.limit]
+            n = len(tasks) * a.repeats
+            mins = f", >= {n / a.rpm:.1f} min at {a.rpm} rpm" if a.rpm else ""
+            raise SystemExit(f"plan: {a.model} {len(tasks)} tasks x {a.repeats} repeat(s) = {n} requests{mins}; "
+                             f"mode={'blind' if a.blind else 'image'} perturb={a.perturb}. No API calls made.")
+        try:
+            preds = run(a.tasks, a.model, a.out, a.blind, a.perturb, a.temperature, a.repeats, a.limit, a.families,
+                        a.rpm)
         except ModelUnavailable as ex:
             raise SystemExit(f"BLOCKED: {a.model} unavailable - {ex}. No results were produced.")
+        except TooManyErrors as ex:
+            raise SystemExit(f"ABORTED: {ex}")
         ok = sum(p["correct"] for p in preds)
         print(f"{a.model}: {ok}/{len(preds)} correct -> {a.out}/predictions.jsonl")
     elif a.cmd == "report":

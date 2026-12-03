@@ -44,6 +44,14 @@ def _img_bytes(path, perturb):
     return buf.getvalue(), "image/png"
 
 
+def _redact(text):
+    for var in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+        v = os.environ.get(var)
+        if v:
+            text = text.replace(v, "[REDACTED]")
+    return text
+
+
 def _post(url, headers, body, timeout=180, retries=4):
     data = json.dumps(body).encode()
     for attempt in range(retries):
@@ -55,11 +63,11 @@ def _post(url, headers, body, timeout=180, retries=4):
             msg = e.read().decode(errors="replace")[:300]
             if e.code in (429, 500, 502, 503, 529) and attempt < retries - 1:
                 time.sleep(2 ** attempt * 5); continue
-            raise RuntimeError(f"HTTP {e.code}: {msg}") from None
+            raise RuntimeError(_redact(f"HTTP {e.code}: {msg}")) from None
         except urllib.error.URLError as e:
             if attempt < retries - 1:
                 time.sleep(2 ** attempt * 3); continue
-            raise RuntimeError(f"network error: {e.reason}") from None
+            raise RuntimeError(_redact(f"network error: {e.reason}")) from None
 
 
 class Model:
@@ -108,11 +116,15 @@ class Model:
             parts = [{"text": prompt}]
             if img:
                 parts.insert(0, {"inline_data": {"mime_type": img[1], "data": base64.b64encode(img[0]).decode()}})
-            url = (f"https://generativelanguage.googleapis.com/v1beta/models/{self.name}:generateContent"
-                   f"?key={os.environ['GEMINI_API_KEY']}")
-            r = _post(url, {}, {"contents": [{"parts": parts}],
-                                "generationConfig": {"temperature": self.temperature}})
-            return "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
+            url = (os.environ.get("ISOFACTORY_GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta")
+                   + f"/models/{self.name}:generateContent")
+            r = _post(url, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+                      {"contents": [{"parts": parts}],
+                       "generationConfig": {"temperature": self.temperature, "maxOutputTokens": self.max_tokens}})
+            cands = r.get("candidates") or []
+            if not cands or "content" not in cands[0]:
+                raise RuntimeError(f"no candidate returned: {json.dumps(r)[:200]}")
+            return "".join(p.get("text", "") for p in cands[0]["content"].get("parts", []))
         raise ModelUnavailable(self.spec)
 
     def _baseline(self, task, image_path):
@@ -136,8 +148,12 @@ def cache_key(model_spec, mode, perturb, temperature, repeat, task, image_sha):
     return hashlib.sha256(s.encode()).hexdigest()
 
 
+class TooManyErrors(Exception):
+    pass
+
+
 def run(tasks_path, model_spec, out_dir, blind=False, perturb="none", temperature=0.0, repeats=1,
-        limit=None, families=None):
+        limit=None, families=None, rpm=0, max_consecutive_errors=8):
     from . import scoring
     base = os.path.dirname(os.path.abspath(tasks_path))
     tasks = [json.loads(l) for l in open(tasks_path)]
@@ -154,6 +170,7 @@ def run(tasks_path, model_spec, out_dir, blind=False, perturb="none", temperatur
             d = json.loads(l); cache[d["key"]] = d
     mode = "blind" if blind else "image"
     preds = []
+    streak, last_call, aborted = 0, 0.0, None
     with open(cache_path, "a") as cf:
         for t in tasks:
             img_path = os.path.join(base, t["image"])
@@ -163,19 +180,47 @@ def run(tasks_path, model_spec, out_dir, blind=False, perturb="none", temperatur
                 if k in cache:
                     reply, err, lat = cache[k]["reply"], cache[k]["error"], cache[k]["latency_s"]
                 else:
-                    t0 = time.time()
+                    if rpm and model.provider != "baseline":      # stay inside free-tier rate limits
+                        wait = 60.0 / rpm - (time.time() - last_call)
+                        if wait > 0:
+                            time.sleep(wait)
+                    t0 = last_call = time.time()
                     try:
                         reply, err = model.ask(t["prompt"], img_path, perturb, blind, t), None
                     except Exception as e:  # noqa: BLE001 - recorded, scored as wrong
-                        reply, err = None, str(e)
+                        reply, err = None, _redact(str(e))
                     lat = round(time.time() - t0, 3)
-                    rec = {"key": k, "reply": reply, "error": err, "latency_s": lat}
-                    cf.write(json.dumps(rec) + "\n"); cf.flush()
+                    if err is None:                      # failed calls are NOT cached: a rerun retries them
+                        cf.write(json.dumps({"key": k, "reply": reply, "error": err, "latency_s": lat}) + "\n")
+                        cf.flush()
+                        streak = 0
+                    else:
+                        streak += 1
                 sc = scoring.score(t, reply)
                 preds.append({"id": t["id"], "family": t["family"], "repeat": rep, "model": model_spec,
                               "mode": mode, "perturb": perturb, "temperature": temperature,
                               "gold": t["answer"], "reply": reply, "error": err, "latency_s": lat, **sc})
+                if streak >= max_consecutive_errors:
+                    aborted = f"{streak} consecutive API errors (last: {err}); stopped. Rerun to resume from cache."
+                    break
+            if aborted:
+                break
     with open(os.path.join(out_dir, "predictions.jsonl"), "w") as f:
         for p in preds:
             f.write(json.dumps(p) + "\n")
+    if aborted:
+        raise TooManyErrors(aborted)
     return preds
+
+
+def preflight(model_spec):
+    """One tiny text request: proves the key works without running the benchmark. Never prints the key."""
+    m = Model(model_spec)
+    if m.provider == "baseline":
+        return "baseline needs no key"
+    import tempfile
+    from PIL import Image
+    with tempfile.NamedTemporaryFile(suffix=".png") as f:
+        Image.new("RGB", (32, 32), "white").save(f.name)
+        reply = m.ask('Reply with exactly {"answer": "yes"}', f.name)
+    return f"ok: {reply.strip()[:80]}"
