@@ -1,0 +1,32 @@
+# Model experiments log (every real model call made so far)
+Provider: Google Gemini API, free tier, key in an environment variable only (never in files, logs or commits). All runs at temperature 0, 1 repeat. CI = 95% Wilson interval. Summary and context: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md). Raw files are under `results/v2/`.
+
+| # | Model | Prompt mode | Tasks answered | Result (95% CI) | Shortfall | What we did | Evidence |
+|---|---|---|---|---|---|---|---|
+| 1 | gemini-3.5-flash-lite | JSON only, with image | 238 / 238 (20 diagrams) | macro acc **0.407**; per-family e.g. flow 0.55 (0.34–0.74), isolate_ops 0.00 (n=8) | at chance; says "no" on 141/238; same answer to both twins on 90–100% of pairs | harness sanity check (below); added `--think` | `results/v2/gemini_gemini-3.5-flash-lite/predictions.jsonl`, `results/v2/REPORT_gemini_gemini-3.5-flash-lite.md` |
+| 2 | gemini-3.5-flash-lite | JSON only, **blind** (no image) | 238 / 238 | macro acc **0.472** | not meaningfully different from #1 (n=238, within noise) | none needed: shows text alone gives no signal beyond chance | `results/v2/gemini_gemini-3.5-flash-lite-blind/` |
+| 3 | baselines (no model) | random / always-yes / always-no | 238 | 0.483 / 0.469 / ~0.47 | — | reference lines for chance | `results/v2/gemini_gemini-3.5-flash-lite-base-*/` |
+| 4 | gemini-3.5-flash-lite | `--think` (step by step) | 21 of 34 answered (13 stopped by 429 daily quota) | **14/21** correct (0.67; CI 0.45–0.83) vs 9/21 for #1 on the same 21 tasks; on first 9 tasks 6/9 vs 3/9 | quota; tiny n | reported only answered tasks; failed calls are not cached, rerun resumes | `results/v2/s3_flashlite_think/` |
+| 5 | gemini-3.5-flash | `--think` | 9 of 34 answered (20/day free quota, 5 rpm) | **9/9** (CI 0.70–1.00), incl. both twins of one pair_state pair | quota; tiny n; one subset; run was stopped by me after no progress | scored from cache with the harness' own cache key | `results/v2/s3_flash_think/cache.jsonl` |
+| – | gemini-3.1-pro-preview, gemini-pro-latest | probe, 1 call | 0 | HTTP 429 (no free-tier quota) | not available on this key | none | — |
+| – | gemini-2.5-pro | probe | 0 | HTTP 404 (unavailable to new users) | — | — | — |
+| – | gemini-3.8-flash | probe | 0 | HTTP 503 (demand) | — | not retried | — |
+
+## Harness sanity check (why we believe the chance-level result is the model, not the harness)
+- Image sent as inline PNG part (~16.7 KB), mime `image/png`, placed before the text.
+- "Describe this diagram" test on `plant_02000.png`: lists all 8 equipment tags correctly (C-301, C-337, C-367, C-388, D-357, D-380, P-304, P-346); valve tags were read, but on this image it called all three hand valves open, which matches the truth (HV-11/12/13 open, NRV-10 check). On the twin image it called HV-11 and HV-13 closed (truth for the twin was not printed in this check, so no claim is made about it). Valve-state reading is where the tasks later fail.
+- Parsing: all replies parse (rate 1.0). Image-mode and blind predictions differ on 97/238 tasks.
+- Cause of the "no" bias: the prompt asks for JSON only, so there is no reasoning step.
+
+## Raw response examples (verbatim from the files)
+1. JSON-only wrong answer, task `02000-02-whatif` (gold "no"): reply ` ```json {"answer": "yes"} ``` ` — no reasoning at all.
+2. JSON-only, twin pair `02000-07-pair_state` (gold yes) and `02000-08-pair_state` (gold no): the model answered "yes" for both (`images/plant_02000.png` vs `images/plant_02000_pair_state.png`): image-insensitive.
+3. flash-lite `--think`, task `02000-01-reach_set` (gold `[]`): it reasons that "NRV-10 points away from C-388" and answers `["D-380","P-346"]` — wrong direction reading of the check valve (the most common attributed misreading: reverses_check_valves 19).
+4. gemini-3.5-flash `--think` (correct): "Any fluid attempting to leave C-388 would need to move from left to right through NRV-10, which is blocked by the check valve ... fluid cannot leave C-388 to reach D-357." → `{"answer": "no"}`.
+
+## Failure images
+- `samples/v2/images/plant_02000.png` (tasks 02000-01 … 02000-06 failed by #1)
+- `samples/v2/images/plant_02000_pair_state.png` (twin: one valve state changed; #1 answered 02000-08 wrongly)
+
+## Honest limits
+n is small everywhere except #1–#3; no run has repeats; free-tier quotas decide what could be run; one provider only. These rows support "the tasks are solvable from the image and the harness is sound; a small model fails mainly on valve state, check direction and the flipped legend", not any ranking of models.

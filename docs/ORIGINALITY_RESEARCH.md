@@ -83,3 +83,11 @@ Evidence limits: TopoPID-VQA was read through its NeurIPS 2026 workshop poster p
 
 What we do NOT claim: first P&ID benchmark; first isolation benchmark; real-plant scans; ISA-complete symbols; double block-and-bleed (we test double block only; no bleed valve);
 multi-sheet off-page connectors; large-scale results. Real-model results are pending a free-tier run and will be reported with confidence intervals whatever they show.
+
+## Addendum 2026-12-04 (c): the difference from TopoPID-VQA-type work, in four claims (all built and tested in this repo)
+Evidence limit unchanged: TopoPID-VQA was read via its poster page and abstract summary, not the full paper; "not described" means not described there.
+1. **Pixel-verified answer key.** Every reference answer is produced twice: by the graph solver that drew the picture, and by a verifier that sees only the PNG and the question text (and the public legend). samples/v2: 1131/1131 agree over 11 families; samples/v1: 740/740. Work that derives answers from the underlying graph alone cannot detect a drawing that no longer shows what the graph says.
+2. **Mutation testing of the benchmark itself.** We edit pixels (erase a pipe, paint a valve closed, join a crossing, add or remove a lock) and require the verifier to track an independently edited graph: classic 176/176, warm 85/85, blueprint 85/85. The first sweep failed 9/60 and exposed a real bug (fixed, documented).
+3. **Legend-flip and state twins.** Twin images differ by exactly one symbol (answer flips); legend-flip twins keep the image byte-identical and invert the legend text ("hollow = CLOSED"), so a model that recites the usual convention gets one of the pair wrong. Metrics: both-correct rate and image-insensitivity per pair. In the first real run, a small model gave the same answer to both twins on 90–100% of pairs.
+4. **Operational isolation rules.** Locked valves (orange square) cannot be operated and are excluded from isolating cut sets; double-block isolation asks for two closed valves on every connection; check valves never count as isolation although they block reverse flow. We do not model bleed valves.
+Not claimed: first P&ID benchmark, real scanned drawings, large-scale model comparison. Closest work to re-read before the final: TopoPID-VQA full paper, PIDQA, ChatP&ID.
