@@ -54,3 +54,48 @@ Evidence added: real run gemini-3.5-flash-lite on 238 tasks (0 API errors; image
 Report-doc rubric: Implementation & Repeatability 8.5 (deterministic, automated, Docker unbuilt); Validity & Validation Evidence 8.0 (strong mutation + pixel agreement; human check missing); Task Quality & Novelty 8.0 (twins, legend flip, locks, double block, 3 palettes; one domain).
 
 Honest status vs the rule "no criterion below 9": **nothing is at 9 yet**. The targets (24.4 / 24.8 / 19.5 / 15 / 15) are not reachable from here without the items in the last column: they need things I cannot do in this sandbox (Docker build, a human annotator, video recording) plus a stronger-model result. They are stated as targets, not as claims.
+
+
+## Gap table 2026-12-04: what exactly is needed per criterion, and how many points each item is worth (my estimates, not jury scores)
+Current own estimate ≈ 80/100 (21.3 / 20.0 / 17.0 / 12.0 / 9.8 on the weights 25/25/20/15/15).
+
+**Working Implementation (25) — now 21.3, target 24.4 (+3.1)**
+| Needed | Points | Who/what |
+|---|---|---|
+| `docker build` + `docker run` succeed on a machine with Docker; paste the log into docs | +1.5 | Mohit (or me once a daemon exists) — deferred by request |
+| Fresh-clone run of `scripts/demo.sh` / `run_eval.ps1` on Mohit's Windows laptop recorded | +0.7 | Mohit |
+| CI-style single command that runs generate → verify → tests → baseline report and exits non-zero on any mismatch | +0.5 | me (not started) |
+| Stronger-model full run (needs daily quota) shows the harness at scale | +0.4 | quota |
+
+**Accuracy & Validation (25) — now 20.0, target 24.8 (+4.8)**
+| Needed | Points | Who/what |
+|---|---|---|
+| Human check: `human_check_v2.html` (28 tasks) answered by Mohit; ≥ 95% agreement or fix findings | +2.0 | Mohit (≈ 30 min) |
+| Second human or second independent annotator on the same 28 tasks (separates my drawing standard from "the truth") | +1.0 | another person |
+| Re-run classic mutation sweep after the OCR change; add mutation counts for locked/double-block questions | +0.8 | me (≈ 40 min CPU) |
+| Wider real-model evidence with repeats (≥ 2 models, ≥ 2 repeats) | +1.0 | quota / paid key |
+
+**Meaningful Variation (20) — now 17.0, target 19.5 (+2.5)**
+| Needed | Points | Who/what |
+|---|---|---|
+| Closely related second domain (e.g. instrument loop or HVAC schematics) with its own verifier proof | +1.5 | me (≈ 1–2 days) |
+| Scan-noise / hand-drawn style with a noise-robust verifier and proof | +0.7 | me; verifier currently fails on JPEG40 (60/134) |
+| Larger sample (≥ 300 diagrams) regenerated and re-verified | +0.3 | me (CPU hours) |
+
+**Originality & Engineering (15) — now 12.0, target 15 (+3.0)**
+| Needed | Points | Who/what |
+|---|---|---|
+| Read the full TopoPID-VQA paper and revise the difference table from the paper itself | +0.8 | me |
+| One measurement that only this design can produce, shown with a real model (e.g. legend-flip gap across 3+ models) | +1.2 | quota |
+| Public repo with clean README and a reproducible release tag | +0.5 | Mohit's approval to make public |
+| External validation (someone outside the team runs it) | +0.5 | Mohit |
+
+**Practical Impact & Clarity (15) — now 9.8, target 15 (+5.2)**
+| Needed | Points | Who/what |
+|---|---|---|
+| Walkthrough video recorded (script and shot list ready) | +2.0 | Mohit — deferred by request |
+| Deck exported to PDF ≤ 5 MB and visually checked | +0.7 | Mohit/me |
+| A real strengths-and-weaknesses profile: ≥ 2 models with CIs, per-family and twin results | +1.8 | quota |
+| One concrete use-case page (how a plant-safety team or model vendor would use the pair metrics) | +0.7 | me |
+
+Honest summary: items marked "me" add roughly +5 points in total; the rest depend on Mohit, a Docker host, a second annotator or model quota. Reaching every target is not possible from here.

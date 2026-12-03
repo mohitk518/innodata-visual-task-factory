@@ -1,8 +1,8 @@
 # Submission form drafts
 
-## Prototype brief (705/1024 chars)
+## Prototype brief (883/1024 chars) — v2, 2026-12-04
 
-IsoFactory is a Visual Task Factory for P&ID isolation reasoning. It procedurally generates piping diagrams (equipment, junctions, crossings, open/closed isolation valves, one-way check valves) and asks the questions a lockout/tagout check depends on: can fluid flow from A to B, what can A reach, what if valve X closes, is A positively isolated (check valves don't count), which single valve isolates A from B. Answers come from the generator graph and are re-derived independently from pixels and question text (740/740 agreement). Each diagram gets single-symbol minimal-pair twins whose answer flips. Answers are balanced; scoring is strict JSON; wrong answers are attributed to specific misreadings.
+IsoFactory is a Visual Task Factory for P&ID isolation reasoning. A seeded generator draws piping diagrams (equipment, junctions, crossings, open/closed valves, one-way check valves, locked valves) in three visual styles and asks lockout/tagout questions: can fluid flow from A to B, what can A reach, what if valve X closes, which open valves would isolate A from B, is there double block isolation. Single-symbol twin images and legend-flip twins (byte-identical image, inverted legend) expose models that ignore the picture. Every answer is checked twice: by the graph solver and by an independent verifier that sees only the PNG and the question text (1131/1131 agree on the v2 sample). Pixel-mutation tests are tracked 176/176 (classic) and 85/85 per new style. One command, no API key, no manual fixes. A real Gemini free-tier run is included, with intervals and honest limits.
 
 ## Technology stack (377/1024 chars)
 
