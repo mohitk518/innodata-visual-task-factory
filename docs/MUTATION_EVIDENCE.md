@@ -27,3 +27,6 @@ Command: `python tools/mutation_sweep.py --seeds 30 --seed0 5000 --palette <warm
 Classic palette (earlier, seeds 1000+): 176/176. Files: `results/v1/mutation_sweep_{warm,blueprint}.json`.
 Bug found by the first warm sweep (seed 5002, 3 mutation types failed): the BASELINE already misread one equipment tag (P-309B read as P-308B) — a single-threshold OCR error, not a topology error. Fix: tag OCR now takes a majority over several scales/thresholds among well-formed tags. The same fix repaired the 4 disagreements on plant 02019 in samples/v2.
 samples/v2 re-verified after the fix (`python tools/revalidate.py samples/v2`): **1131/1131** agree (all 11 families).
+
+## Classic sweep re-run after OCR voting
+Re-run on the final verifier: erase 60/60, close 60/60, join 56/56 (176/176). Raw: results/v1/mutation_sweep_classic_rerun.json.

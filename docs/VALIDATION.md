@@ -16,7 +16,7 @@ Pixels are edited so the drawn topology changes; the same change is applied inde
 | classic (seeds 1000–1059) | 60/60 | 60/60 | 56/56 | **176/176** |
 | warm (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
 | blueprint (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
-Non-vacuous: mutations changed an answer in 23 / 29 / 10 of the classic cases (erase / close / join) and 11 / 8 / 4 in each new palette. Bugs the sweeps found and we fixed: the verifier bridged any vertical gap (9/60 failures first), and an OCR single-threshold misread (warm). Not re-run since the OCR change: the classic sweep (the palette check on 84 classic pairs matched).
+Non-vacuous: mutations changed an answer in 23 / 29 / 10 of the classic cases (erase / close / join) and 11 / 8 / 4 in each new palette. Bugs the sweeps found and we fixed: the verifier bridged any vertical gap (9/60 failures first), and an OCR single-threshold misread (warm). The classic sweep was re-run after the OCR-voting change: erase 60/60, close 60/60, join 56/56 (176/176 verifier flips as predicted; results/v1/mutation_sweep_classic_rerun.json).
 Also tested: lock add/remove pixel mutations, brute-force check of the double-block solver, cross-process determinism (`pytest`: 49 passed, 2 skipped).
 
 ## 3. Twins (the answer must depend on the picture)
