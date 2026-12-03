@@ -6,6 +6,7 @@ this parser and the generator's ground truth is evidence that (a) the renderer d
 graph says and (b) the image alone holds enough evidence to answer the question.
 """
 from __future__ import annotations
+import collections
 
 import re
 from collections import defaultdict, deque
@@ -25,7 +26,7 @@ TAG = r"([A-Z]{1,3}-\d+[A-Z]?)"
 
 # question text -> family (parsed from the public question wording, not from metadata)
 _Q = [
-    ("isolate_ops", re.compile(rf"^{TAG} must be isolated from {TAG}.*orange lock square")),
+    ("isolate_ops", re.compile(rf"^{TAG} must be isolated from {TAG}.*valve marked with a lock square")),
     ("double_block", re.compile(rf"does every connection between {TAG} and {TAG} contain at least two closed")),
     ("whatif", re.compile(rf"Suppose valve {TAG} is closed.*flow from {TAG} to {TAG}\?")),
     ("isolate_set", re.compile(rf"^{TAG} must be isolated from {TAG}")),
@@ -35,10 +36,35 @@ _Q = [
 ]
 
 
+def normalise_palette(rgb, palette):
+    """Map a picture drawn in a public alternative palette onto the canonical (classic) colours by nearest legend colour.
+    Pixels far from every legend colour (anti-aliased text edges) fall back to background."""
+    P, C = spec.PALETTES[palette], spec.PALETTES["classic"]
+    keys = ["bg", "pipe", "equip", "valve", "tag", "instr", "lock"]
+    src = np.array([P[k] for k in keys], float); dst = np.array([C[k] for k in keys], int)
+    d = ((rgb[:, :, None, :].astype(float) - src[None, None]) ** 2).sum(-1)
+    idx = d.argmin(-1)
+    idx[d.min(-1) > 90 ** 2] = 0
+    return dst[idx]
+
+
+def _ink_image(rgb, palette):
+    """Grey image, 255 = background, 0 = full ink, from the distance to the palette background colour."""
+    P = spec.PALETTES[palette]; bg = np.array(P["bg"], float)
+    scale = 0.8 * min(np.linalg.norm(np.array(P[k], float) - bg) for k in ("tag", "equip"))
+    ink = np.clip(np.linalg.norm(rgb - bg, axis=-1) / scale, 0, 1)
+    g = (255 * (1 - ink)).astype(np.uint8)
+    return np.stack([g, g, g], -1)
+
+
 class RasterPlant:
-    def __init__(self, path_or_img):
+    def __init__(self, path_or_img, palette: str = "classic"):
         img = Image.open(path_or_img) if isinstance(path_or_img, str) else path_or_img
         self.rgb = np.asarray(img.convert("RGB")).astype(int)
+        self.ocr_rgb = self.rgb
+        if palette != "classic":      # the palette is part of the public legend shown with the question
+            self.ocr_rgb = _ink_image(self.rgb, palette)   # text is read from the ORIGINAL pixels (anti-aliasing intact)
+            self.rgb = normalise_palette(self.rgb, palette)
         self.adj = defaultdict(set)     # undirected stroke/equipment graph
         self.valves = {}                # tag -> dict(kind, closed, sides=(setA,setB), flow=+1/-1 towards B)
         self.equipment = []
@@ -151,7 +177,7 @@ class RasterPlant:
             y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
             if (x1 - x0) < 15:
                 continue
-            txt = _ocr(self.rgb[y0:y1, x0:x1], "ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789")
+            txt = _ocr_tag(self.ocr_rgb[y0:y1, x0:x1], "valve")
             if re.fullmatch(r"[A-Z]{1,3}-\d+", txt):
                 words.append({"tag": txt, "c": ((x0 + x1) / 2, (y0 + y1) / 2)})
             else:
@@ -175,13 +201,13 @@ class RasterPlant:
                 continue  # glyphs
             outline = np.zeros_like(blue)
             outline[sl] = bl[sl] == k
-            crop = self.rgb[y0:y1, x0:x1].copy()
+            crop = self.ocr_rgb[y0:y1, x0:x1].copy()
             ring = ndi.binary_dilation(outline, structure=EIGHT, iterations=2)[sl]
             crop[ring] = 255
             # keep only the central band where the tag sits
             hgt = y1 - y0
             band = crop[max(0, hgt // 2 - 16):hgt // 2 + 16, 4:-4]
-            tag = _ocr(band, "ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789")
+            tag = _ocr_tag(band, "equip")
             if not re.fullmatch(r"[A-Z]{1,2}-\d+[A-Z]?", tag):
                 self.warnings.append(f"unreadable equipment tag OCR={tag!r}")
                 continue
@@ -287,14 +313,43 @@ class RasterPlant:
         raise ValueError(f"unrecognised question: {text}")
 
 
-def _ocr(rgb_crop, whitelist):
+def _ocr(rgb_crop, whitelist, thresh=200, psm=7, scale=4):
     crop = np.asarray(rgb_crop, dtype=np.uint8)
     if crop.size == 0:
         return ""
     gray = Image.fromarray(crop).convert("L")
-    gray = gray.resize((gray.width * 4, gray.height * 4), Image.LANCZOS)
-    gray = gray.point(lambda p: 0 if p < 200 else 255)
+    gray = gray.resize((gray.width * scale, gray.height * scale), Image.LANCZOS)
+    if thresh is not None:
+        gray = gray.point(lambda p: 0 if p < thresh else 255)
     pad = Image.new("L", (gray.width + 40, gray.height + 40), 255)
     pad.paste(gray, (20, 20))
-    txt = pytesseract.image_to_string(pad, config=f"--psm 7 -c tessedit_char_whitelist={whitelist}")
+    txt = pytesseract.image_to_string(pad, config=f"--psm {psm} -c tessedit_char_whitelist={whitelist}")
     return txt.strip().replace(" ", "")
+
+
+_TAG_RX = {"valve": re.compile(r"[A-Z]{1,3}-\d+"), "equip": re.compile(r"[A-Z]{1,2}-\d+[A-Z]?")}
+_NODASH = re.compile(r"([A-Z]{1,3})(\d+)")
+
+
+def _ocr_tag(rgb_crop, kind):
+    """OCR a tag. The first reading is the original one; only if it is not a well-formed tag do we retry with other
+    thresholds and, last, repair a dropped dash (tags are always PREFIX-NUMBER). Never invents characters beyond the dash."""
+    wl, rx = "ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789", _TAG_RX[kind]
+    first = _ocr(rgb_crop, wl)
+    votes = collections.Counter()
+    for kw in (dict(), dict(thresh=None), dict(thresh=None, scale=3), dict(thresh=None, scale=6),
+               dict(thresh=170), dict(thresh=225), dict(thresh=140)):
+        t = first if not kw else _ocr(rgb_crop, wl, **kw)
+        if rx.fullmatch(t):
+            votes[t] += 1
+        if sum(votes.values()) >= 3 and votes.most_common(1)[0][1] >= 3:
+            break          # three agreeing well-formed readings: stop early
+    if votes:
+        top = votes.most_common()
+        best = [t for t, n in top if n == top[0][1]]
+        return first if first in best else best[0]
+    for t in (first,) + tuple(_ocr(rgb_crop, wl, thresh=th) for th in (170, 225)):
+        m = _NODASH.fullmatch(t)
+        if m and rx.fullmatch(f"{m.group(1)}-{m.group(2)}"):
+            return f"{m.group(1)}-{m.group(2)}"
+    return first

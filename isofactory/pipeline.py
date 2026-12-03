@@ -24,7 +24,7 @@ def _renders_ok(plant):
 def build(out_dir: str, n_plants: int, seed0: int = 0, cfg: GenConfig = None, verify: bool = True,
           profile: str = "v1"):
     v2 = profile == "v2"
-    cfg = cfg or (GenConfig(p_locked=0.4, p_closed=0.5) if v2 else GenConfig())
+    cfg = cfg or (GenConfig(p_locked=0.4, p_closed=0.5, palettes=("classic", "blueprint", "warm")) if v2 else GenConfig())
     os.makedirs(os.path.join(out_dir, "images"), exist_ok=True)
     os.makedirs(os.path.join(out_dir, "plants"), exist_ok=True)
     tasks, checks = [], []
@@ -69,8 +69,9 @@ def build(out_dir: str, n_plants: int, seed0: int = 0, cfg: GenConfig = None, ve
                     plant_tasks.append(t)
 
         for i, t in enumerate(plant_tasks):
+            t["palette"] = plant.style.get("palette", "classic")
             t["id"] = f"{seed:05d}-{i:02d}-{t['family']}"
-            legend = spec.legend_text(flipped=t["legend"] == "flipped", locks=v2) if v2 else spec.LEGEND_TEXT
+            legend = spec.legend_text(flipped=t["legend"] == "flipped", locks=v2, palette=t["palette"]) if v2 else spec.LEGEND_TEXT
             t["prompt"] = f"{legend}\n\n{t['question']}\n{questions.ANSWER_INSTRUCTIONS[t['answer_format']]}"
         tasks.extend(plant_tasks)
 
@@ -78,7 +79,7 @@ def build(out_dir: str, n_plants: int, seed0: int = 0, cfg: GenConfig = None, ve
             cache = {}
             for t in plant_tasks:
                 if t["image"] not in cache:
-                    cache[t["image"]] = RasterPlant(os.path.join(out_dir, t["image"]))
+                    cache[t["image"]] = RasterPlant(os.path.join(out_dir, t["image"]), t["palette"])
                 rp = cache[t["image"]]
                 try:
                     got = rp.answer_question(t["question"], t["legend"])   # question text + public legend variant only

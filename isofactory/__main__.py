@@ -22,6 +22,7 @@ def main():
     e.add_argument("--model", required=True, help="e.g. anthropic:<model>, openai:<model>, gemini:<model>, baseline:random")
     e.add_argument("--out", required=True)
     e.add_argument("--blind", action="store_true", help="send the prompt without the image")
+    e.add_argument("--think", action="store_true", help="let the model reason step by step before the final JSON line")
     e.add_argument("--perturb", default="none", choices=["none", "downscale50", "jpeg40"])
     e.add_argument("--temperature", type=float, default=0.0)
     e.add_argument("--repeats", type=int, default=1)
@@ -83,7 +84,7 @@ def main():
                              f"mode={'blind' if a.blind else 'image'} perturb={a.perturb}. No API calls made.")
         try:
             preds = run(a.tasks, a.model, a.out, a.blind, a.perturb, a.temperature, a.repeats, a.limit, a.families,
-                        a.rpm)
+                        a.rpm, think=a.think)
         except ModelUnavailable as ex:
             raise SystemExit(f"BLOCKED: {a.model} unavailable - {ex}. No results were produced.")
         except TooManyErrors as ex:

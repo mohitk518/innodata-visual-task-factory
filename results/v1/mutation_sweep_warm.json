@@ -1,0 +1,20 @@
+{
+ "erase_pipe_segment": {
+  "applied": 30,
+  "answers_changed": 11,
+  "tracked_exactly": 30,
+  "failures": []
+ },
+ "paint_open_valve_closed": {
+  "applied": 30,
+  "answers_changed": 8,
+  "tracked_exactly": 30,
+  "failures": []
+ },
+ "join_crossing": {
+  "applied": 25,
+  "answers_changed": 4,
+  "tracked_exactly": 25,
+  "failures": []
+ }
+}

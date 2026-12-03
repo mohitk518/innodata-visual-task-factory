@@ -141,6 +141,7 @@ class GenConfig:
     turn_cost: float = 1.0
     cells: tuple = (36, 40, 44)
     line_w: tuple = (2, 3, 4)
+    palettes: tuple = ("classic",)      # visual styles drawn from (v2 profile adds more)
     p_locked: float = 0.0               # share of gate/ball valves drawn locked (v2 profile only)
 
 
@@ -417,6 +418,8 @@ def _generate_once(rng: random.Random, cfg: GenConfig, seed: int) -> Optional[Pl
         for v in valves:
             if v.kind != "check" and lr.random() < cfg.p_locked:
                 v.locked = True
+    if cfg.palettes != ("classic",):   # separate RNG stream again: layouts are identical across palettes
+        style["palette"] = random.Random(seed * 104729 + 7).choice(cfg.palettes)
     return Plant(seed=seed, grid_w=gw, grid_h=gh, equipment=equipment, junctions=junctions, pipes=pipes,
                  valves=valves, crossings=crossings, instruments=instruments, style=style)
 

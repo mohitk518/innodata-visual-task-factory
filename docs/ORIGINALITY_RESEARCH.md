@@ -63,3 +63,23 @@ in *how tasks are constructed and validated* (below).
 - Not found in the sources reviewed (absence of evidence, not proof): valve open/closed state drawn in pixels changing the answer; check-valve direction; LOTO rule that check valves do not isolate; single-valve cut sets; single-symbol minimal-pair twins; pixel re-derivation of every answer.
 - Originality risk: medium. Claim only the combination above; never "first P&ID benchmark". Skip multi-sheet off-page connectors (plantgraph claims it).
 - Planned, not yet built: double block-and-bleed, locked-open/closed tags, legend-flip twins, scan-noise variant (needs a degradation-robust verifier — see docs/SELF_EVALUATION.md).
+
+## Addendum 2026-12-03 (b): IsoFactory vs TopoPID-VQA and the other closest work — what is actually different
+Evidence limits: TopoPID-VQA was read through its NeurIPS 2026 workshop poster page and the arXiv abstract summary, not as a full paper.
+"Not mentioned" below means not mentioned in what I read; it does not prove absence. Re-check the full paper before the finale.
+
+| Axis | TopoPID-VQA (closest) / PIDQA | IsoFactory |
+|---|---|---|
+| Task goal | Topology questions (connectivity, isolation/counterfactual routing) over synthetic sheets | LOTO *procedure* reasoning: what is blocked NOW given drawn valve positions, and what one action would change |
+| Valve state in pixels changes the answer | Not mentioned (graph is stateless/undirected as described) | Yes: hollow vs solid symbol decides flow; every task has single-valve twins |
+| Flow direction (check valves) | Not mentioned; PIDQA edges are bidirectional | Yes: one-way check valves, plus the LOTO rule that they do NOT count as isolation (two semantics deliberately kept apart) |
+| Crossings vs junctions | PIDQA flags crossings as a modelling risk | Drawn explicitly (broken line vs dot); route-crossing count recorded as a difficulty factor |
+| Answer provenance | Graph-derived; images not shown to the LLM in PIDQA | Graph solver AND an independent verifier that re-derives every answer from pixels + question text only (no graph, no metadata) |
+| Validity testing of the benchmark itself | Not described on the poster | Pixel-mutation tests (erase pipe / flip valve / join crossing / add-remove lock), text-only leakage test with permutation null, brute-force checks of the solver, determinism across processes |
+| Paired evaluation | Not described | Minimal-pair twins differing in one symbol; legend-flip twins with byte-identical image and inverted legend text (separates reading the picture from reciting a convention); pair accuracy and image-insensitivity metrics |
+| Operational rules beyond reachability | Not described | Locked valves (excluded from operable cut sets), double-block isolation (min closed valves on every connection) |
+| Visual variation | Not described | 3 palettes (classic / blueprint / warm) with an identical drawing standard, verified by the same pixel verifier; per-diagram line weight, cell size, font |
+| Failure attribution | Not described | Wrong answers are explained by named misreadings (ignores valve state, reverses check valves, crossings-as-junctions, check valve counted as isolation, ignores flipped legend) |
+
+What we do NOT claim: first P&ID benchmark; first isolation benchmark; real-plant scans; ISA-complete symbols; double block-and-bleed (we test double block only; no bleed valve);
+multi-sheet off-page connectors; large-scale results. Real-model results are pending a free-tier run and will be reported with confidence intervals whatever they show.

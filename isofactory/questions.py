@@ -24,7 +24,7 @@ TEMPLATES = {
     "isolated": "For maintenance, is {a} currently positively isolated from {b}, i.e. is every connection between them blocked by a closed isolation valve? Check valves do not count as isolation.",
     "isolate_set": "{a} must be isolated from {b} for maintenance. Check valves do not count as isolation. List every currently open isolation valve that, if it alone were closed, would leave no connection between {a} and {b} in either direction.",
     "double_block": "For maintenance, does every connection between {a} and {b} contain at least two closed isolation valves in series (double block isolation)? Check valves do not count as isolation.",
-    "isolate_ops": "{a} must be isolated from {b} for maintenance. Check valves do not count as isolation, and a valve marked with an orange lock square must not be operated. List every currently open, unlocked isolation valve that, if it alone were closed, would leave no connection between {a} and {b} in either direction.",
+    "isolate_ops": "{a} must be isolated from {b} for maintenance. Check valves do not count as isolation, and a valve marked with a lock square must not be operated. List every currently open, unlocked isolation valve that, if it alone were closed, would leave no connection between {a} and {b} in either direction.",
 }
 PAIR_TEMPLATE = {"pair_state": "flow", "pair_check": "flow", "pair_legend": "flow", "pair_dbb": "double_block"}
 V2_FAMILIES = ("flow", "reach_set", "whatif", "isolated", "isolate_set", "double_block", "isolate_ops")

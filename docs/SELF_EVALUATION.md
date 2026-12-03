@@ -37,3 +37,20 @@ Added locked valves (orange lock square; locked valves excluded from operable cu
 | Task Quality & Novelty | 7.5 | 8.0 | same |
 | Originality & Engineering (15) | 8.0 | 8.0 | legend-flip twins and double-block are not found in the prior art reviewed (absence of evidence only) |
 Everything else unchanged. Nothing is at 9 yet.
+
+
+## Update 2026-12-04: real Gemini run, palettes, deck — scores against the 9/10 rule and the target points
+Evidence added: real run gemini-3.5-flash-lite on 238 tasks (0 API errors; image 0.407 / blind 0.472 / random 0.483); harness sanity check passed (image reaches the model as inline PNG; model reads all 8 equipment tags on 2 diagrams; parsing correct; image vs blind predictions differ on 97/238 tasks); second and third visual style (warm, blueprint) verified: samples/v2 **1131/1131**, mutation sweeps 85/85 per new palette; OCR voting fix found by the warm sweep; 49 tests pass, 2 skipped; 11-slide deck draft; video script + shot list; ORIGINALITY addendum (b).
+
+| Criterion (weight) | Own score /10 | Jury points (own estimate) | Target | What exactly is left |
+|---|---|---|---|---|
+| Working Implementation (25) | 8.5 | 21.3 | 24.4 | Docker image never built (no daemon here) — Mohit must run `docker build` + `docker run` once and we record the output; one clean-machine run of `run_eval.ps1` by Mohit's laptop already worked as the real run substitute |
+| Accuracy & Validation (25) | 8.0 | 20.0 | 24.8 | Human check not answered (28-task form exists); renderer and verifier share the drawing legend (a person answering from images is the only fix); verifier valid on lossless PNG only; real-model results are one weak model |
+| Meaningful Variation (20) | 8.5 | 17.0 | 19.5 | One domain only; no scan-noise or hand-drawn style (verifier is not noise-robust — would need new work and its own proof); a closely related second domain (e.g. instrument loops) not started |
+| Originality & Engineering (15) | 8.0 | 12.0 | 15 | Differences from TopoPID-VQA are stated narrowly and from its poster/abstract only; full paper not read; no outside user or adopter |
+| Practical Impact & Clarity (15) | 6.5 | 9.8 | 15 | Findings so far show a floor effect (weak model at chance); a stronger-model profile with repeats is missing; walkthrough video not recorded; deck must be exported as PDF ≤ 5 MB |
+| **Total** | | **≈ 80 / 100** | ≈ 99 | |
+
+Report-doc rubric: Implementation & Repeatability 8.5 (deterministic, automated, Docker unbuilt); Validity & Validation Evidence 8.0 (strong mutation + pixel agreement; human check missing); Task Quality & Novelty 8.0 (twins, legend flip, locks, double block, 3 palettes; one domain).
+
+Honest status vs the rule "no criterion below 9": **nothing is at 9 yet**. The targets (24.4 / 24.8 / 19.5 / 15 / 15) are not reachable from here without the items in the last column: they need things I cannot do in this sandbox (Docker build, a human annotator, video recording) plus a stronger-model result. They are stated as targets, not as claims.

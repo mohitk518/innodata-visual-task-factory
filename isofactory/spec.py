@@ -53,12 +53,38 @@ LOCK_TEXT = (" A small orange square attached to a valve marks it as LOCKED in i
              "it must not be operated.")
 
 
-def legend_text(flipped: bool = False, locks: bool = False) -> str:
+# ---- visual styles (palettes). The drawing STANDARD (geometry, fill convention) is identical; only colours differ.
+PALETTES = {
+    "classic":   {"bg": WHITE, "pipe": PIPE, "equip": EQUIP, "valve": VALVE, "tag": VALVE_TAG, "instr": INSTR, "lock": LOCK},
+    "blueprint": {"bg": (16, 32, 72), "pipe": (235, 240, 255), "equip": (80, 200, 255), "valve": (255, 90, 90),
+                  "tag": (170, 180, 200), "instr": (110, 230, 150), "lock": (255, 200, 40)},
+    "warm":      {"bg": (250, 244, 230), "pipe": (60, 40, 30), "equip": (0, 128, 128), "valve": (200, 0, 120),
+                  "tag": (130, 115, 100), "instr": (120, 60, 160), "lock": (230, 150, 0)},
+}
+COLOUR_NAMES = {   # words used in the legend text
+    "classic":   {"bg": "white", "pipe": "black", "equip": "Blue", "valve": "red", "instr": "Green", "lock": "orange"},
+    "blueprint": {"bg": "dark blue", "pipe": "white", "equip": "Cyan", "valve": "coral-red", "instr": "Green", "lock": "amber"},
+    "warm":      {"bg": "cream", "pipe": "dark brown", "equip": "Teal", "valve": "magenta", "instr": "Purple", "lock": "orange"},
+}
+
+
+def legend_text(flipped: bool = False, locks: bool = False, palette: str = "classic") -> str:
     """The public legend as shown to a model. `flipped` inverts the fill convention for gate/ball valves
-    (hollow = CLOSED, solid = OPEN); check valves and everything else are unchanged."""
+    (hollow = CLOSED, solid = OPEN); `palette` renames the colours for the other visual styles."""
     t = LEGEND_TEXT
     if flipped:
         old = "hollow = OPEN, solid red = CLOSED"
         assert old in t
         t = t.replace(old, "hollow = CLOSED, solid red = OPEN")
-    return t + (LOCK_TEXT if locks else "")
+    if locks:
+        t += LOCK_TEXT
+    if palette != "classic":
+        n = COLOUR_NAMES[palette]
+        for old, new in (("black lines", f"{n['pipe']} lines"), ("filled black dot", f"filled {n['pipe']} dot"),
+                         ("Red bow-tie", f"{n['valve'].capitalize()} bow-tie"), ("solid red", f"solid {n['valve']}"),
+                         ("A red triangle", f"A {n['valve']} triangle"), ("Blue shapes", f"{n['equip']} shapes"),
+                         ("Green circles", f"{n['instr']} circles"), ("orange square", f"{n['lock']} square")):
+            assert old in t or old == "orange square" and not locks, old
+            t = t.replace(old, new)
+        t = f"The background is {n['bg']}. " + t
+    return t

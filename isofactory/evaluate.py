@@ -148,12 +148,19 @@ def cache_key(model_spec, mode, perturb, temperature, repeat, task, image_sha):
     return hashlib.sha256(s.encode()).hexdigest()
 
 
+THINK_SUFFIX = {
+    "yesno": "\nThink step by step: first read the tags and the state of every valve in the drawing, trace the pipes, then give your"
+             " final answer as the LAST line, exactly: {\"answer\": \"yes\"} or {\"answer\": \"no\"}.",
+    "set": "\nThink step by step: first read the tags and the state of every valve in the drawing, trace the pipes, then give your"
+           " final answer as the LAST line, exactly a JSON object {\"answer\": [\"TAG\", ...]} (an empty list if none)."}
+
+
 class TooManyErrors(Exception):
     pass
 
 
 def run(tasks_path, model_spec, out_dir, blind=False, perturb="none", temperature=0.0, repeats=1,
-        limit=None, families=None, rpm=0, max_consecutive_errors=8):
+        limit=None, families=None, rpm=0, max_consecutive_errors=8, think=False):
     from . import scoring
     base = os.path.dirname(os.path.abspath(tasks_path))
     tasks = [json.loads(l) for l in open(tasks_path)]
@@ -161,19 +168,21 @@ def run(tasks_path, model_spec, out_dir, blind=False, perturb="none", temperatur
         tasks = [t for t in tasks if t["family"] in families]
     if limit:
         tasks = tasks[:limit]
-    model = Model(model_spec, temperature)
+    model = Model(model_spec, temperature, max_tokens=8192 if think else 2048)
     os.makedirs(out_dir, exist_ok=True)
     cache_path = os.path.join(out_dir, "cache.jsonl")
     cache = {}
     if os.path.exists(cache_path):
         for l in open(cache_path):
             d = json.loads(l); cache[d["key"]] = d
-    mode = "blind" if blind else "image"
+    mode = ("blind" if blind else "image") + ("-think" if think else "")
     preds = []
     streak, last_call, aborted = 0, 0.0, None
     with open(cache_path, "a") as cf:
         for t in tasks:
             img_path = os.path.join(base, t["image"])
+            if think:
+                t = dict(t, prompt=t["prompt"].split("\nReply with JSON only")[0] + THINK_SUFFIX[t["answer_format"]])
             sha = hashlib.sha256(open(img_path, "rb").read()).hexdigest()
             for rep in range(repeats):
                 k = cache_key(model_spec, mode, perturb, temperature, rep, t, sha)

@@ -43,14 +43,17 @@ def _half(center, d, length):
 
 
 def render(plant: Plant, path: str | None = None, return_meta: bool = False):
+    PAL = spec.PALETTES[plant.style.get("palette", "classic")]
+    BG, PIPEC, EQUIPC, VALVEC, TAGC, INSTRC = PAL["bg"], PAL["pipe"], PAL["equip"], PAL["valve"], PAL["tag"], PAL["instr"]
     R = _R(plant)
     W = spec.MARGIN * 2 + plant.grid_w * R.cell
     H = spec.MARGIN * 2 + plant.grid_h * R.cell
-    img = Image.new("RGB", (W, H), spec.WHITE)
+    img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
     half = R.cell // 2
 
-    def line(p, q, color=spec.PIPE):
+    def line(p, q, color=None):
+        color = color or PIPEC
         draw.line([p, q], fill=color, width=R.lw)
 
     valve_at = {v.cell: v for v in plant.valves}
@@ -85,20 +88,20 @@ def render(plant: Plant, path: str | None = None, return_meta: bool = False):
     for j in plant.junctions:
         cx, cy = R.center((j.x, j.y))
         r = spec.DOT_R
-        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=spec.PIPE)
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=PIPEC)
 
     # ---- equipment (white fill hides port lines inside the outline) ----
     for e in plant.equipment:
         x0, y0, x1, y1 = R.block(e)
         if e.shape == "rect":
-            draw.rectangle([x0, y0, x1, y1], fill=spec.WHITE, outline=spec.EQUIP, width=3)
+            draw.rectangle([x0, y0, x1, y1], fill=BG, outline=EQUIPC, width=3)
         elif e.shape == "circle":
             s = min(x1 - x0, y1 - y0)
             cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-            draw.ellipse([cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2], fill=spec.WHITE, outline=spec.EQUIP, width=3)
+            draw.ellipse([cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2], fill=BG, outline=EQUIPC, width=3)
         else:  # capsule (rounded square when the block is square, so tanks never look like pumps)
             rad = min(x1 - x0, y1 - y0) / 2 if e.w != e.h else 12
-            draw.rounded_rectangle([x0, y0, x1, y1], radius=rad, fill=spec.WHITE, outline=spec.EQUIP, width=3)
+            draw.rounded_rectangle([x0, y0, x1, y1], radius=rad, fill=BG, outline=EQUIPC, width=3)
         # fit the tag inside the shape with clearance (chord width for circles)
         if e.shape == "circle":
             rr = min(x1 - x0, y1 - y0) / 2 - 3
@@ -111,7 +114,7 @@ def render(plant: Plant, path: str | None = None, return_meta: bool = False):
             size -= 1
             font = ImageFont.truetype(R.efont.path, size)
         tw = draw.textlength(e.tag, font=font)
-        draw.text(((x0 + x1) / 2 - tw / 2, (y0 + y1) / 2 - size * 0.6), e.tag, fill=spec.EQUIP, font=font)
+        draw.text(((x0 + x1) / 2 - tw / 2, (y0 + y1) / 2 - size * 0.6), e.tag, fill=EQUIPC, font=font)
 
     # ---- valves ----
     for v in plant.valves:
@@ -126,20 +129,20 @@ def render(plant: Plant, path: str | None = None, return_meta: bool = False):
         if v.kind == "check":
             s = 1 if v.flow_dir in ("R", "D") else -1
             tri = [P(-a * s, -w), P(-a * s, w), P(8 * s, 0)]
-            draw.polygon(tri, fill=spec.VALVE, outline=spec.VALVE)
+            draw.polygon(tri, fill=VALVEC, outline=VALVEC)
             bar = [P(8 * s, -w), P(a * s, -w), P(a * s, w), P(8 * s, w)]
-            draw.polygon(bar, fill=spec.VALVE, outline=spec.VALVE)
+            draw.polygon(bar, fill=VALVEC, outline=VALVEC)
         else:
-            fill = spec.VALVE if v.closed else spec.WHITE
+            fill = VALVEC if v.closed else BG
             for t in ([P(-a, -w), P(-a, w), P(0, 0)], [P(a, -w), P(a, w), P(0, 0)]):
-                draw.polygon(t, fill=fill, outline=spec.VALVE, width=2)
+                draw.polygon(t, fill=fill, outline=VALVEC, width=2)
             if v.kind == "ball":
-                draw.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=fill, outline=spec.VALVE, width=2)
+                draw.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=fill, outline=VALVEC, width=2)
 
     # ---- lock markers: orange square on a short stem, off the pipe axis (tags are placed afterwards) ----
     for v in plant.valves:
         if getattr(v, "locked", False):
-            draw_lock(draw, *R.center(v.cell), v.orient)
+            draw_lock(draw, *R.center(v.cell), v.orient, PAL['lock'])
 
     # ---- instrument bubbles + dashed signal lines (distractors) ----
     for ins in plant.instruments:
@@ -150,11 +153,11 @@ def render(plant: Plant, path: str | None = None, return_meta: bool = False):
         L = int(math.hypot(px - sx, py - sy)) - R.lw
         for t in range(2, L, 7):
             t2 = min(t + 4, L)
-            draw.line([(sx + dx * t, sy + dy * t), (sx + dx * t2, sy + dy * t2)], fill=spec.INSTR, width=2)
+            draw.line([(sx + dx * t, sy + dy * t), (sx + dx * t2, sy + dy * t2)], fill=INSTRC, width=2)
         r = spec.BUBBLE_R
-        draw.ellipse([bx - r, by - r, bx + r, by + r], fill=spec.WHITE, outline=spec.INSTR, width=2)
+        draw.ellipse([bx - r, by - r, bx + r, by + r], fill=BG, outline=INSTRC, width=2)
         tw = draw.textlength(ins.tag, font=R.ifont)
-        draw.text((bx - tw / 2, by - 6), ins.tag, fill=spec.INSTR, font=R.ifont)
+        draw.text((bx - tw / 2, by - 6), ins.tag, fill=INSTRC, font=R.ifont)
 
     # ---- valve tags: placed only on blank space, never touching anything ----
     label_boxes = {}
@@ -174,8 +177,8 @@ def render(plant: Plant, path: str | None = None, return_meta: bool = False):
             box = (int(lx) - 2, int(ly) - 2, int(lx + tw) + 2, int(ly + th) + 2)
             if box[0] < 0 or box[1] < 0 or box[2] >= W or box[3] >= H:
                 continue
-            if _region_blank(img, box) and not any(_overlap(_grow(box, 8), b) for b in label_boxes.values()):
-                draw.text((lx, ly), v.tag, fill=spec.VALVE_TAG, font=R.vfont)
+            if _region_blank(img, box, BG) and not any(_overlap(_grow(box, 8), b) for b in label_boxes.values()):
+                draw.text((lx, ly), v.tag, fill=TAGC, font=R.vfont)
                 label_boxes[v.tag] = box
                 break
         else:
@@ -215,8 +218,8 @@ def _into(R, e, ctr, d):
     return (min(max(p[0], x0 + 6), x1 - 6), min(max(p[1], y0 + 6), y1 - 6))
 
 
-def _region_blank(img, box):
-    return img.crop(box).getextrema() == ((255, 255), (255, 255), (255, 255))
+def _region_blank(img, box, bg=(255, 255, 255)):
+    return img.crop(box).getextrema() == tuple((c, c) for c in bg)
 
 
 def _grow(b, k):
