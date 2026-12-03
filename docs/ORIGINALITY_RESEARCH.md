@@ -57,3 +57,9 @@ in *how tasks are constructed and validated* (below).
   variant (verifier would need shape-based valve detection).
 - Misreading attribution can match by chance (a random baseline also "matches" misreadings): always report it next
   to the random baseline's rates, never alone.
+
+## Addendum 2026-12-03 — deep-research findings (report wf-e48ff8ef)
+- Closest prior work: TopoPID-VQA (arXiv 2609.05880; synthetic sheets, stateless undirected graph, isolation/counterfactual routing; image-only 36.7–41.3%), PIDQA (MAKE 2025; image not given to the LLM), ChatP&ID, PID2Graph/SynthPID, TraversalBench, "VLMs Trace Without Tracking", NaturalBench/MMVP (paired-image group accuracy).
+- Not found in the sources reviewed (absence of evidence, not proof): valve open/closed state drawn in pixels changing the answer; check-valve direction; LOTO rule that check valves do not isolate; single-valve cut sets; single-symbol minimal-pair twins; pixel re-derivation of every answer.
+- Originality risk: medium. Claim only the combination above; never "first P&ID benchmark". Skip multi-sheet off-page connectors (plantgraph claims it).
+- Planned, not yet built: double block-and-bleed, locked-open/closed tags, legend-flip twins, scan-noise variant (needs a degradation-robust verifier — see docs/SELF_EVALUATION.md).

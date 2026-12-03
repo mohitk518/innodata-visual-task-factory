@@ -60,6 +60,9 @@ def main():
         keep = [t for t in tasks if t["plant_seed"] in seeds]
         base = os.path.dirname(os.path.abspath(a.tasks))
         os.makedirs(os.path.join(a.out, "images"), exist_ok=True)
+        os.makedirs(os.path.join(a.out, "plants"), exist_ok=True)
+        for sd in seeds:                      # reports need the ground-truth plants for misreading attribution
+            shutil.copy(os.path.join(base, "plants", f"plant_{sd:05d}.json"), os.path.join(a.out, "plants"))
         for t in keep:
             shutil.copy(os.path.join(base, t["image"]), os.path.join(a.out, t["image"]))
         with open(os.path.join(a.out, "tasks.jsonl"), "w") as f:

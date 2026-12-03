@@ -6,5 +6,5 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 ENV PYTHONPATH=/app PYTHONHASHSEED=0
-# Default: full reproducible smoke run (tests, then generate + independently verify a small dataset)
-CMD ["sh", "-c", "python -m pytest -q && python -m isofactory generate --help"]
+# Default: key-free end-to-end demo. Tests: docker run --rm isofactory python -m pytest -q
+CMD ["sh", "scripts/demo.sh"]
