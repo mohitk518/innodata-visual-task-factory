@@ -1,0 +1,38 @@
+{
+ "gauss25": {
+  "plain": "10/21",
+  "robust": "15/21"
+ },
+ "blur1": {
+  "plain": "11/21",
+  "robust": "10/21"
+ },
+ "jpeg75": {
+  "plain": "15/21",
+  "robust": "21/21"
+ },
+ "jpeg40": {
+  "plain": "10/21",
+  "robust": "12/21"
+ },
+ "rot1": {
+  "plain": "21/21",
+  "robust": "16/21"
+ },
+ "rot2": {
+  "plain": "19/21",
+  "robust": "21/21"
+ },
+ "gauss12": {
+  "plain": "21/21",
+  "robust": "21/21"
+ },
+ "saltpepper": {
+  "plain": "10/21",
+  "robust": "10/21"
+ },
+ "scan": {
+  "plain": "10/21",
+  "robust": "9/21"
+ }
+}

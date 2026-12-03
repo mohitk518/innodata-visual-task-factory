@@ -41,3 +41,20 @@ No agreement figure may be quoted anywhere until this table is filled from the s
 
 ## 7. Known limits
 Renderer and verifier share one public drawing standard (`spec.py`); only a human check can test that standard itself. Synthetic diagrams, one domain, three palettes. Verifier not robust to JPEG or scaling.
+
+## Robustness to scan-like degradations (small sample, honest)
+Sample: first 2 plants of samples/v2 = 21 tasks (tools/verifier_robustness2.py; raw: results/v2/verifier_robustness2.json). Clean images: 67/67 plain and robust on a 6-plant sample. "plain" = default verifier, "robust" = optional `robust=True` (3x3 median + palette snap for geometry, OCR from original pixels).
+
+| degradation | plain | robust |
+|---|---|---|
+| gaussian noise sigma 12 | 21/21 | 21/21 |
+| gaussian noise sigma 25 | 10/21 | 15/21 |
+| blur 1.0 px | 11/21 | 10/21 |
+| JPEG q75 | 15/21 | 21/21 |
+| JPEG q40 | 10/21 | 12/21 |
+| rotation 1 deg | 21/21 | 16/21 |
+| rotation 2 deg | 19/21 | 21/21 |
+| salt-and-pepper 1% | 10/21 | 10/21 |
+| combined scan (rot+noise+blur+JPEG75) | 10/21 | 9/21 |
+
+Reading: the verifier is exact on clean renders, tolerates mild noise, and the robust mode helps on JPEG and strong noise. It is NOT a scan-grade reader: blur, salt-and-pepper and the combined scan fail about half the tasks, and robust mode is worse on rot1 (16 vs 21) and slightly worse on blur and scan. Small n (21 tasks, 2 plants), one noise seed, no CIs; rotation only small angles, no rescaling. Dataset answer keys come from the solver, which does not depend on this; the verifier is for clean task images. Robust mode is off by default.
