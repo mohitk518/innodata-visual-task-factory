@@ -1,0 +1,196 @@
+import copy
+from pptx import Presentation
+from pptx.util import Emu, Pt
+from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.shapes import MSO_SHAPE
+M=1000000
+INK=RGBColor(0x0F,0x10,0x16); BLUE=RGBColor(0x1F,0x6F,0xB5); ORG=RGBColor(0xD9,0x82,0x2B); GREY=RGBColor(0x55,0x5F,0x6A); CARD=RGBColor(0xF3,0xF5,0xF8)
+HF="League Spartan Medium"; BF="League Spartan"
+p=Presentation('TEMPLATE_PATH.pptx  # organiser template, not stored in repo'); S=list(p.slides)
+
+def drop(slide, ids):
+    for sh in list(slide.shapes):
+        if sh.shape_id in ids: sh._element.getparent().remove(sh._element)
+
+def tb(slide,x,y,w,h,paras,anchor=MSO_ANCHOR.TOP,fill=None,line=None,align=None,margin=0.06):
+    shp=slide.shapes.add_textbox(Emu(int(x*M)),Emu(int(y*M)),Emu(int(w*M)),Emu(int(h*M)))
+    if fill is not None or line is not None:
+        shp.fill.solid() if fill is not None else None
+        if fill is not None: shp.fill.fore_color.rgb=fill
+        if line is not None: shp.line.color.rgb=line; shp.line.width=Pt(1.25)
+    tf=shp.text_frame; tf.word_wrap=True; tf.vertical_anchor=anchor
+    for a in ('margin_left','margin_right','margin_top','margin_bottom'): setattr(tf,a,Emu(int(margin*M)))
+    first=True
+    for item in paras:
+        text,size=item[0],item[1]; opt=item[2] if len(item)>2 else {}
+        para=tf.paragraphs[0] if first else tf.add_paragraph(); first=False
+        r=para.add_run(); r.text=text; f=r.font; f.size=Pt(size); f.bold=opt.get('bold',False)
+        f.name=opt.get('font',HF if opt.get('head') else BF); f.color.rgb=opt.get('color',INK)
+        if align or opt.get('align'): para.alignment=opt.get('align',align)
+        para.space_before=Pt(opt.get('before',0)); para.line_spacing=opt.get('ls',1.05)
+    return shp
+
+def heading(slide,text,y=0.70):
+    return tb(slide,0.31,y,8.5,0.5,[(text,18,{'head':True})])
+
+def pic(slide,path,x,y,w=None,h=None):
+    kw={}
+    if w: kw['width']=Emu(int(w*M))
+    if h: kw['height']=Emu(int(h*M))
+    return slide.shapes.add_picture(path,Emu(int(x*M)),Emu(int(y*M)),**kw)
+
+def box(slide,x,y,w,h,fill=CARD,line=BLUE,shape=MSO_SHAPE.ROUNDED_RECTANGLE):
+    s=slide.shapes.add_shape(shape,Emu(int(x*M)),Emu(int(y*M)),Emu(int(w*M)),Emu(int(h*M)))
+    s.fill.solid(); s.fill.fore_color.rgb=fill
+    if line is None: s.line.fill.background()
+    else: s.line.color.rgb=line; s.line.width=Pt(1.25)
+    s.shadow.inherit=False
+    if shape==MSO_SHAPE.ROUNDED_RECTANGLE: s.adjustments[0]=0.08
+    return s
+
+def arrow(slide,x,y,w,h,kind=MSO_SHAPE.RIGHT_ARROW):
+    s=slide.shapes.add_shape(kind,Emu(int(x*M)),Emu(int(y*M)),Emu(int(w*M)),Emu(int(h*M)))
+    s.fill.solid(); s.fill.fore_color.rgb=ORG; s.line.fill.background(); s.shadow.inherit=False; return s
+
+def card(slide,x,y,w,h,title,body,tsize=13,bsize=11.5):
+    box(slide,x,y,w,h)
+    tb(slide,x+0.05,y+0.04,w-0.1,h-0.08,[(title,tsize,{'head':True,'color':BLUE}),(body,bsize,{'before':3})],anchor=MSO_ANCHOR.MIDDLE)
+
+# ---- slide 1
+s=S[0]
+for sh in s.shapes:
+    if sh.shape_id in (56,59,57):
+        sh.width=Emu(int(6.0*M))
+def settext(sh,label,val,size=16,vsize=None):
+    tf=sh.text_frame; para=tf.paragraphs[0]
+    for r in list(para.runs)[1:]: r._r.getparent().remove(r._r)
+    r0=para.runs[0]; r0.text=label+" "; r0.font.size=Pt(size)
+    r=para.add_run(); r=copy.deepcopy(r0._r); para._p.append(r); 
+    from pptx.text.text import _Run
+    rr=_Run(r,para); rr.text=val; rr.font.bold=True; rr.font.size=Pt(vsize or size)
+for sh in s.shapes:
+    if sh.shape_id==56: settext(sh,"Team Name :","IsoFactory (solo team)")
+    if sh.shape_id==59: settext(sh,"Team Leader Name :","Mohit Katara")
+    if sh.shape_id==57:
+        sh.top=Emu(int(4.12*M)); sh.height=Emu(int(0.85*M)); settext(sh,"Problem Statement :","Can a model read which valves isolate what? No trusted test checks this on diagrams.",12.5,12.5)
+pic(s,'classic.png',6.5,3.05,w=2.4)
+tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GREY})],margin=0.02)
+
+# ---- slide 2 Brief
+s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
+bul=["Generates P&ID-style diagrams in 3 visual styles","Asks lock-out / isolation questions in 11 families","Twin images flip the answer with one symbol","Every answer re-derived from the pixels alone","One command, no API key, no manual fixes"]
+tb(s,0.31,1.35,4.9,3.4,[("• "+b,15,{'before':9}) for b in bul])
+for i,(n,l) in enumerate([("1131/1131","verifier = answer key"),("176/176","classic mutations tracked"),("85/85","per new visual style")]):
+    y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
+    tb(s,5.5,y,3.3,1.0,[(n,26,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'color':GREY,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
+
+# ---- slide 3 Opportunity
+s=S[2]; drop(s,{73}); heading(s,"Opportunity")
+qa=[("How different is it from other existing ideas?","Work we reviewed (TopoPID-VQA, PIDQA) asks topology questions on a stateless graph. Here valve state, check-valve direction and the legend change the answer, and every key is re-derived from the pixels."),
+("How will it solve the problem?","It generates unlimited diagrams, asks balanced isolation questions, verifies each answer independently, and reports twin metrics and named misreadings for any model."),
+("USP of the proposed solution","A checked answer key, one-symbol and legend-flip twins, and a mutation-tested verifier. One command, no API key, no manual fixes.")]
+y=1.3
+for q,a in qa:
+    tb(s,0.31,y,8.5,1.15,[(q,14,{'head':True,'color':BLUE}),(a,12.5,{'before':3})]); y+=1.18
+tb(s,0.31,4.72,8.5,0.25,[("Prior work read via poster and abstract only (docs/ORIGINALITY_RESEARCH.md). No “first benchmark” claim.",9.5,{'color':GREY})],margin=0.02)
+
+# ---- slide 4 Features
+s=S[3]; drop(s,{80}); heading(s,"List of features offered by the solution")
+cw,gap,x0=2.72,0.17,0.31
+def ftile(i,row,h,y):
+    x=x0+i*(cw+gap); box(s,x,y,cw,h); return x
+y1,h1=1.25,2.0
+x=ftile(0,0,h1,y1); 
+for k,im in enumerate(['classic.png','blueprint.png','warm.png']): pic(s,im,x+0.08+k*0.88,y1+0.1,w=0.84)
+tb(s,x,y1+0.75,cw,1.2,[("3 visual styles",13,{'head':True,'color':BLUE}),("classic, blueprint, warm; one drawing standard",11,{'before':2})])
+x=ftile(1,0,h1,y1); pic(s,'classic.png',x+0.1,y1+0.1,w=1.25); pic(s,'twin.png',x+1.37,y1+0.1,w=1.25)
+tb(s,x,y1+1.0,cw,1.0,[("One-symbol twins",13,{'head':True,'color':BLUE}),("one valve differs, the answer flips",11,{'before':2})])
+x=ftile(2,0,h1,y1); pic(s,'classic.png',x+0.1,y1+0.1,w=1.4)
+tb(s,x+1.55,y1+0.25,1.1,0.9,[("hollow = CLOSED",11.5,{'bold':True,'color':ORG})])
+tb(s,x,y1+1.1,cw,0.9,[("Legend-flip twins",13,{'head':True,'color':BLUE}),("same image, opposite legend",11,{'before':2})])
+y2,h2=y1+h1+0.17,1.4
+for i,(big,lab) in enumerate([("11","question families"),("1131/1131","answers re-derived from pixels"),("3 modes","harness: image, blind, step-by-step")]):
+    x=ftile(i,1,h2,y2); tb(s,x,y2,cw,h2,[(big,24,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(lab,12,{'color':INK,'align':PP_ALIGN.CENTER,'before':3})],anchor=MSO_ANCHOR.MIDDLE)
+
+# ---- slide 5 Flow
+s=S[4]; drop(s,{87}); heading(s,"Process flow diagram or Use-case diagram")
+steps=[("1 Generate","seeded plant graph"),("2 Render","pixels, twins"),("3 Ask","balanced questions"),("4 Solve","graph answer"),("5 Verify","pixels + question only"),("6 Evaluate","any model, image and blind"),("7 Report","CIs, twins, misreadings")]
+bw,bh,ag=1.78,1.0,0.5
+for i in range(4):
+    x=0.31+i*(bw+ag); card(s,x,1.45,bw,bh,steps[i][0],steps[i][1],13,11)
+    if i<3: arrow(s,x+bw+0.08,1.8,ag-0.16,0.3)
+arrow(s,0.31+3*(bw+ag)+bw/2-0.15,2.55,0.3,0.4,MSO_SHAPE.DOWN_ARROW)
+for j,i in enumerate([4,5,6]):
+    x=0.31+(3-j)*(bw+ag); card(s,x,3.0,bw,bh,steps[i][0],steps[i][1],13,11)
+    if j<2: arrow(s,x-ag+0.08,3.35,ag-0.16,0.3,MSO_SHAPE.LEFT_ARROW)
+tb(s,0.31,4.2,8.5,0.7,[("Use case: a model team runs the harness on the task package and reads the report. Deterministic from the seed; no manual fixes. Demo: sh scripts/demo.sh",12,{'color':GREY})])
+
+# ---- slide 6 Wireframes
+s=S[5]; drop(s,{94}); heading(s,"Wireframes/Mock diagrams of the proposed solution (optional)")
+pic(s,'classic.png',0.31,1.35,w=3.3)
+tb(s,0.31,3.7,3.3,0.3,[("1  Task image (PNG)",12,{'bold':True})])
+card(s,3.85,1.35,2.45,2.35,"2  Task card","Legend text, then the question, then “Reply with JSON only: yes / no”.",13,12)
+card(s,6.45,1.35,2.4,2.35,"3  Report","Macro accuracy, per-family accuracy with 95% CI, twin metrics, misreading causes.",13,12)
+tb(s,0.31,4.2,8.5,0.6,[("No web UI: the product is the generator, harness and reports. The human-check form is a single HTML page.",12,{'color':GREY})])
+
+# ---- slide 7 Architecture
+s=S[6]; drop(s,{101}); heading(s,"Architecture diagram of the proposed solution")
+cols=[("Factory","spec.py (drawing standard), generator, render, questions, solver, pipeline"),("Independent check","verify_raster.py: SciPy pixel analysis + Tesseract OCR. Never reads the graph, metadata or gold answer"),("Evaluation","evaluate.py (Anthropic / OpenAI / Gemini adapters), scoring, analysis: CIs, twins, misreading attribution")]
+for i,(t,b) in enumerate(cols):
+    x=0.31+i*2.95; card(s,x,1.5,2.5,1.9,t,b,14,11.5)
+    if i<2: arrow(s,x+2.55,2.3,0.35,0.3)
+tb(s,0.31,3.7,8.5,1.0,[("Tools: mutation_sweep, leakage_baseline, revalidate, human_check, make_gallery.   Tests: 49 pass, 2 skipped.",12,{}),("Repo layout: docs/TECHNICAL_ARCHITECTURE.md",11,{'color':GREY,'before':4})])
+
+# ---- slide 8 Technologies
+s=S[7]; drop(s,{108}); heading(s,"Technologies to be used in the solution")
+rows=[("Language","Python 3"),("Rendering","Pillow"),("Verifier","NumPy, SciPy, Tesseract OCR"),("Model access","stdlib urllib; keys from environment only"),("Tests","pytest: 49 pass, 2 skipped"),("Packaging","Dockerfile; CI build pending")]
+for i,(a,b) in enumerate(rows):
+    y=1.35+i*0.55; box(s,0.31,y,2.2,0.46,fill=CARD,line=None); tb(s,0.31,y,2.2,0.46,[(a,13,{'head':True,'color':BLUE})],anchor=MSO_ANCHOR.MIDDLE,margin=0.12)
+    tb(s,2.7,y,6.0,0.46,[(b,14,{})],anchor=MSO_ANCHOR.MIDDLE)
+
+# ---- slide 9 Cost
+s=S[8]; drop(s,{115}); heading(s,"Estimated implementation cost (optional)")
+for i,(n,l) in enumerate([("$0","spent on model APIs: Gemini free tier only"),("~12 min","to generate and verify 100 diagrams (1131 tasks) on a 2-core CPU (696 s measured)"),("~30 min","for one 238-task model run at 10 requests/minute")]):
+    x=0.31+i*2.95; box(s,x,1.4,2.7,1.9)
+    tb(s,x,1.4,2.7,1.9,[(n,26,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,11.5,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
+tb(s,0.31,3.55,8.5,1.2,[("Paid-API cost per run was not measured (free tier only). Free-tier quotas capped the stronger-model runs: flash-lite 500 requests/day, gemini-3.5-flash about 20/day.",12.5,{})])
+
+# ---- slide 10 requirements + demo
+s=S[9]; drop(s,{122}); heading(s,"Add as per the requirements of the hackathon:")
+rows=[("Runnable source code","GitHub repo (private until submission)"),("Sample task packages","samples/v1 (740 tasks), samples/v2 (1131)"),("Validation test logs","docs/VALIDATION.md"),("Technical documentation","README, docs/TECHNICAL_EXPLANATION.md"),("Live working prototype demonstration","real runs, right")]
+for i,(a,b) in enumerate(rows):
+    y=1.3+i*0.62; box(s,0.31,y,3.95,0.56,fill=CARD,line=None)
+    tb(s,0.31,y,3.95,0.56,[(a,11.5,{'head':True,'color':BLUE}),(b,10.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.1)
+pic(s,'demo_terminal.png',4.45,1.3,w=4.4)
+tb(s,4.45,2.84,4.4,0.4,[("demo.sh, 25 tasks, no key: verifier 25/25, always-yes 10/25, random 9/25",10,{'color':GREY})],margin=0.02)
+pic(s,'gallery_crop.png',4.45,3.3,w=3.0)
+tb(s,7.5,3.35,1.4,1.4,[("Gallery: same question, one symbol changed, answer flips",10,{'color':GREY})],margin=0.02)
+tb(s,0.31,4.45,4.0,0.5,[("Docker, walkthrough video and human check: pending",10.5,{'bold':True,'color':ORG})],margin=0.02)
+
+# ---- appendix slides (after closing)
+bg=S[1].shapes[0]  # picture shape on slide 2 (white page with header band)
+import io
+blob=bg.image.blob
+layout=S[1].slide_layout
+def new_slide():
+    ns=p.slides.add_slide(layout)
+    for ph in list(ns.placeholders): ph._element.getparent().remove(ph._element)
+    ns.shapes.add_picture(io.BytesIO(blob),Emu(-6150),Emu(0),Emu(9144003),Emu(5143493))
+    return ns
+a=new_slide(); heading(a,"Appendix A. Finding: the factory caught a real weakness")
+for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-by-step, same 21 tasks"),("9/9","stronger model, step-by-step (CI 0.70–1.00)")]):
+    x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
+tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
+b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
+rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("0.634 vs 0.624","whatif text-only signal marginally above null; other 10 families not")]
+for i,(n,l) in enumerate(rows):
+    y=1.3+i*0.78; box(b,0.31,y,2.5,0.68,fill=CARD,line=None); tb(b,0.31,y,2.5,0.68,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
+    tb(b,3.0,y,5.8,0.68,[(l,13,{})],anchor=MSO_ANCHOR.MIDDLE)
+tb(b,0.31,4.5,8.5,0.5,[("Human check of 28 tasks: not done yet. All numbers: docs/VALIDATION.md",11,{'color':GREY})])
+c=new_slide(); heading(c,"Appendix C. Variation: three styles, same drawing standard")
+for k,(im,lab) in enumerate([('classic.png','classic'),('blueprint.png','blueprint'),('warm.png','warm')]):
+    pic(c,im,0.31+k*2.95,1.4,w=2.75); tb(c,0.31+k*2.95,3.35,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)
+tb(c,0.31,3.8,8.5,1.0,[("Also varied: 100 distinct topologies, locked valves, check valves, crossings, flipped legend, double-block isolation. Not varied: one domain (process plants), synthetic diagrams only.",12.5,{})])
+p.save('/home/claude/pptx_build/IsoFactory_Innodata_IDEA_SUBMISSION.pptx')
+print('saved')
