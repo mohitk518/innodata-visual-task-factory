@@ -58,3 +58,15 @@ Minimal pairs: **"both twins correct" = 0.0 for all four pair families**; the mo
 Misreading attribution (93 wrong yes/no answers): reverses_check_valves 19, ignores_flipped_legend 13, ignores_valve_state 9, ignores_check_direction 2, crossings_as_junctions 2.
 
 Honest reading: this small model is **at chance on the benchmark** (image-mode is not above blind or random; with n=238 the differences between 0.41/0.47/0.48 are within noise). It mostly answers "no" and ignores valve state, check direction and the flipped legend. The finding supports "the tasks cannot be solved from the text, and a weak VLM does not read the diagram", but one flash-lite model **does not yet show a strengths/weaknesses profile** — a floor effect. A stronger model (and ≥2 repeats) is needed to show a gradient; not run (free-tier daily limits).
+
+## Harness sanity check and stronger-model check (2026-12-04)
+**Is the harness the reason for the chance-level result? No bug found.** (1) The image is sent as an inline PNG part (~16 KB) before the text; (2) asked to describe the diagram, gemini-3.5-flash-lite listed all 8 equipment tags correctly on the two diagrams tried (so it sees the image) but misjudged valve states; (3) raw replies parse cleanly (parse rate 1.0); (4) image-mode and blind predictions differ on 97 of 238 tasks, so the two runs are not the same call. The "no" bias comes from the prompt: "Reply with JSON only" makes the model answer without reasoning (141/238 replies are "no").
+New flag `evaluate --think` lets the model reason step by step before a final JSON line (cache key differs, so earlier results are untouched).
+
+Small subset (`results/v2/subset3`, first 3 diagrams, 34 tasks). Free-tier quotas stopped every run early, so only the tasks that were actually answered count (n is tiny; 95% Wilson intervals are very wide):
+| Model / prompt | Correct on the first 9 tasks | Correct on 21 answered tasks |
+|---|---|---|
+| gemini-3.5-flash-lite, JSON only | 3/9 | 9/21 |
+| gemini-3.5-flash-lite, step by step | 6/9 | 14/21 |
+| gemini-3.5-flash, step by step | **9/9** (CI 0.70–1.00) | not reached (daily quota) |
+Reading, stated with its limits: the same tasks that a small model gets at chance with a direct answer are answered correctly (9/9, including both twins of one pair_state pair) by a stronger model that reasons. That is evidence the pipeline's answers are solvable from the image and the harness is sound; it is NOT a benchmark ranking (n=9, one run, 3 diagrams). gemini-3.1-pro / 2.5-pro are not available on this key's free tier (429/404); gemini-3.8-flash returned 503. A full-subset run of 3.5-flash needs more daily quota. Raw files: `results/v2/s3_*`.
