@@ -12,7 +12,7 @@ Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · status: v2 protot
 | ![example plant](docs/img/example_plant.png) | ![twin](docs/img/example_twin.png) |
 | Q: *With every valve in the position shown, can fluid flow from C-337 to D-380?* **Verified answer: yes** | Same question. **Verified answer: no** |
 
-"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Evidence in one place: [docs/VALIDATION.md](docs/VALIDATION.md). Model runs: [docs/MODEL_EXPERIMENTS.md](docs/MODEL_EXPERIMENTS.md). Honest self-rating and gaps: [docs/SELF_EVALUATION.md](docs/SELF_EVALUATION.md).
+"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. One-command self-check (exits non-zero on any failure, ~5 min): `sh scripts/verify_all.sh`. Who uses it and how: [docs/USE_CASES.md](docs/USE_CASES.md). Evidence in one place: [docs/VALIDATION.md](docs/VALIDATION.md). Model runs: [docs/MODEL_EXPERIMENTS.md](docs/MODEL_EXPERIMENTS.md). Honest self-rating and gaps: [docs/SELF_EVALUATION.md](docs/SELF_EVALUATION.md).
 
 IsoFactory procedurally generates piping diagrams (equipment, junctions, pipes that cross without connecting,
 isolation valves that are visibly open or closed, one-way check valves, instrument distractors) and asks the questions a

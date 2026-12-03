@@ -115,3 +115,26 @@ New honest finding while writing VALIDATION.md: re-running the text-only leakage
 | **Total** | 80.1 | **≈ 81.3** | | |
 
 What would move Accuracy most, in order: (1) the human check filled from the scorer (+2.0 if ≥ 95% agreement; also settles whether the shared drawing standard is right); (2) fixing the whatif leakage and re-running the leakage test (+0.5); (3) re-running the classic mutation sweep after the OCR change (+0.5). What would move Impact most: a recorded walkthrough video (+2.0), a stronger-model profile with repeats (+1.8), the deck PDF export checked by eye (+0.7).
+
+
+## SCORECARD 2026-12-04 (after the template deck, leakage re-check, TopoPID-VQA full-text read, verify_all.sh, USE_CASES.md)
+Corrections made today: the whatif "leakage" was an artefact of the probe that adds plant-structure counts; with question text only, 0 of 11 families are above the null (whatif 0.516). Task interface link on the dashboard is https://www.harborframework.com/ (Harbor = Track 1 tool; reference only for us). Deck PDF = 1,014,075 bytes (≈ 1.0 MB, limit 5 MB).
+
+Jury points are my allocation of one estimate (21.6 / 20.3 / 17.0 / 12.5 / 11.3 = **82.7**) across the artefacts; the split is approximate. "Own" = my score out of 10 for the artefact itself.
+
+| Artefact | Own /10 | Working /25 | Accuracy /25 | Variation /20 | Originality /15 | Impact /15 | Jury total | Report-doc rubric (Impl. & Repeat. / Validity / Task Quality) |
+|---|---|---|---|---|---|---|---|---|
+| Code (generator, renderer, solver, verifier, harness, tests, scripts) | 8.3 | 17.5 | 12.0 | 15.0 | 7.0 | 1.0 | 52.5 | 8.5 / 8.0 / 8.0 |
+| Docs (README, TECHNICAL_EXPLANATION, VALIDATION, MODEL_EXPERIMENTS, ORIGINALITY, USE_CASES, MUTATION_EVIDENCE) | 8.2 | 3.5 | 8.0 | 1.5 | 5.5 | 4.8 | 23.3 | 8.0 / 8.0 / 8.0 |
+| Template deck (PPTX + PDF, 11 slides + 3 appendix) | 7.8 | 0.6 | 0.3 | 0.5 | 0.0 | 5.5 | 6.9 | n/a / n/a / n/a |
+| Video | **pending** (not made) | 0 | 0 | 0 | 0 | 0 | 0 | not scored |
+| **All** | | **21.6** | **20.3** | **17.0** | **12.5** | **11.3** | **82.7** | **8.5 / 8.0 / 8.0** |
+| Target | 9+ each | 24.4 | 24.8 | 19.5 | 15 | 15 | ≈ 99 | 9+ each |
+| Gap | | −2.8 | −4.5 | −2.5 | −2.5 | −3.7 | −16.3 | −0.5 / −1.0 / −1.0 |
+
+What is left to the target, per artefact (points are my estimates):
+- **Code** (own 8.3 → 9): Docker build + run proven (+1.2 Working, Mohit); classic mutation sweep after the OCR change (running, +0.3 Accuracy); noise-robust verifier and a second domain (+2.0 Variation); a full-subset strong-model run (+0.3 Working).
+- **Docs** (8.2 → 9): human-check table filled (+2.0 Accuracy, Mohit); a second annotator (+1.0); MODEL_EXPERIMENTS rows with ≥ 2 models and repeats (+1.0 Accuracy, +1.0 Impact; needs quota or a paid key); read TopoPID-VQA appendices A.10/A.11 to firm up the difference table (+0.3 Originality); public repo release tag (+0.5, Mohit's approval).
+- **Template deck** (7.8 → 9): export from PowerPoint with the template fonts and check by eye (+0.5 Impact, Mohit); replace the demo slide's captured terminal text with a real screen recording still (+0.3); add model-profile numbers once more runs exist (+1.0).
+- **Video**: record the walkthrough from `docs/DEMO_VIDEO_SCRIPT.md` (+2.0 Impact, Mohit; no Docker/video asked for now).
+Unreachable from the sandbox alone: Docker build, human check, video, strong-model quota. Reaching every target is not possible without those.
