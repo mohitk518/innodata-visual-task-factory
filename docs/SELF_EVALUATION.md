@@ -99,3 +99,19 @@ Current own estimate ≈ 80/100 (21.3 / 20.0 / 17.0 / 12.0 / 9.8 on the weights 
 | One concrete use-case page (how a plant-safety team or model vendor would use the pair metrics) | +0.7 | me |
 
 Honest summary: items marked "me" add roughly +5 points in total; the rest depend on Mohit, a Docker host, a second annotator or model quota. Reaching every target is not possible from here.
+
+
+## Update 2026-12-04 (night): README hook, VALIDATION.md, deck in the organiser order
+Done: README opens with a 30-second what/why/how-to-run block, an example diagram with its twin and verified answers; `docs/VALIDATION.md` collects the evidence in one place (1131/1131, 740/740, mutation 176/176 + 85/85 + 85/85, twins, text-only baseline, perturbations, human-check table left EMPTY); deck is now 11 main slides in the organiser's order (Team/Problem/Leader, Brief, Opportunity/USP, Features, Process flow, Wireframes, Architecture, Technologies, Cost, Live prototype demo with the first finding, Requirements/links; exact title of the 11th to be confirmed from the dashboard) plus a 6-slide appendix.
+New honest finding while writing VALIDATION.md: re-running the text-only leakage test on the regenerated samples/v2 (200 permutations) shows **whatif marginally above the null (0.634 vs 0.624, n=93)**; 10 of 11 families are not. It is reported in VALIDATION.md and on the requirements slide, not hidden. Not yet fixed: next step is to inspect which text/structure features carry it and rebalance.
+
+| Criterion (weight) | before | now | change | Why |
+|---|---|---|---|---|
+| Working Implementation (25) | 21.3 | 21.3 | 0 | no new run/Docker |
+| Accuracy & Validation (25) | 20.0 | 20.0 | 0 | evidence is easier to audit (+), but whatif leakage found (−) and the human check is still empty |
+| Variation (20) | 17.0 | 17.0 | 0 | — |
+| Originality & Engineering (15) | 12.0 | 12.0 | 0 | — |
+| Practical Impact & Clarity (15) | 9.8 | 11.0 | +1.2 | README hook with diagram and verified Q/A, deck in template order with hook, users, demo and finding |
+| **Total** | 80.1 | **≈ 81.3** | | |
+
+What would move Accuracy most, in order: (1) the human check filled from the scorer (+2.0 if ≥ 95% agreement; also settles whether the shared drawing standard is right); (2) fixing the whatif leakage and re-running the leakage test (+0.5); (3) re-running the classic mutation sweep after the OCR change (+0.5). What would move Impact most: a recorded walkthrough video (+2.0), a stronger-model profile with repeats (+1.8), the deck PDF export checked by eye (+0.7).

@@ -1,0 +1,43 @@
+# Validation evidence — in one place (updated 2026-12-04)
+Every number below comes from a file in this repo; the command or file is given next to it. Nothing here is a human-validation result yet.
+
+## 1. Solver vs independent pixel verifier
+The reference answer comes from the graph solver. A second answer is re-derived by `isofactory/verify_raster.py` from **the PNG, the question text and the public drawing legend only** (never the graph, metadata or gold answer). Agreement is recorded per task.
+| Set | Tasks | Agree | Where |
+|---|---|---|---|
+| samples/v1 (classic profile) | 740 | **740 / 740** | `samples/v1/validation_report.json` |
+| samples/v2 (11 families, 3 palettes) | 1131 | **1131 / 1131** (re-verified 2026-12-04 with `python tools/revalidate.py samples/v2`) | `samples/v2/validation_report.json` |
+History: the first v2 generation had 4 disagreements, all on one warm-palette diagram (OCR read `P-309B` as `P-308B`); fixed by OCR voting, then re-verified (see section 2).
+
+## 2. Mutation testing (is the verifier tracking the picture, or echoing the generator?)
+Pixels are edited so the drawn topology changes; the same change is applied independently to a copy of the graph; the verifier's all-pairs reachability must match. `docs/MUTATION_EVIDENCE.md` has the method and the bug history.
+| Palette | erase pipe | paint valve closed | join crossing | Total tracked |
+|---|---|---|---|---|
+| classic (seeds 1000–1059) | 60/60 | 60/60 | 56/56 | **176/176** |
+| warm (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
+| blueprint (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
+Non-vacuous: mutations changed an answer in 23 / 29 / 10 of the classic cases (erase / close / join) and 11 / 8 / 4 in each new palette. Bugs the sweeps found and we fixed: the verifier bridged any vertical gap (9/60 failures first), and an OCR single-threshold misread (warm). Not re-run since the OCR change: the classic sweep (the palette check on 84 classic pairs matched).
+Also tested: lock add/remove pixel mutations, brute-force check of the double-block solver, cross-process determinism (`pytest`: 49 passed, 2 skipped).
+
+## 3. Twins (the answer must depend on the picture)
+`pair_state`, `pair_check`, `pair_dbb`: images differ in exactly one symbol and the answer flips. `pair_legend`: the image is byte-identical and only the legend text changes (hollow = CLOSED), so the answer flips. In samples/v2: 190 + 104 + 90 + 176 = 560 pair tasks (twin answers always one yes and one no).
+
+## 4. Text-only baseline (leakage)
+A classifier on question text (tags reduced to their type prefix, plus plant-structure features when metadata is on), grouped cross-validation by diagram, against a permutation null (200 permutations). `results/v2/leakage_baseline.json`.
+- 10 of 11 families are **not** above the null (e.g. flow 0.51, isolated 0.477, all twin families 0.50).
+- **whatif is marginally above it: 0.634 vs the null's 95th percentile 0.624 (n = 93).** This is a weak non-visual signal and is reported as such. With 11 families tested, one marginal exceedance is also what chance alone produces roughly 4 times in 10 (1 - 0.95^11). Cross-check: a real model given the question without the image (blind) scored 0.50 on whatif (n = 18, so weak evidence either way).
+- Real-model blind run on all 238 tasks: 0.472, about the random baseline 0.483 (`docs/BENCHMARK_RESULTS.md`).
+
+## 5. Perturbation robustness (stress test only)
+The verifier is valid on lossless PNG. On 134 tasks: clean 134/134, JPEG quality 40 or half-size 60/134 (`results/v1/verifier_robustness.json`). Perturbed model runs are stress tests, not accuracy.
+
+## 6. Human check — NOT DONE YET
+Kit: `human_check_v2.html` (28 tasks, at least 2 per family). Scoring: `python tools/human_check.py score samples/v2/tasks.jsonl human_answers.json`.
+| Annotator | Tasks answered | Agreement with reference | Disagreements and cause |
+|---|---|---|---|
+| Mohit | [to be filled — not yet answered] | [to be filled] | [to be filled] |
+| second person (optional) | [to be filled] | [to be filled] | [to be filled] |
+No agreement figure may be quoted anywhere until this table is filled from the scorer's output.
+
+## 7. Known limits
+Renderer and verifier share one public drawing standard (`spec.py`); only a human check can test that standard itself. Synthetic diagrams, one domain, three palettes. Verifier not robust to JPEG or scaling.

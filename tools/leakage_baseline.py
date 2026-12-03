@@ -53,4 +53,4 @@ def main(path, perms=20):
     print(json.dumps(out, indent=1)); return out
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], *(int(x) for x in sys.argv[2:3]))

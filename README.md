@@ -1,6 +1,18 @@
 # IsoFactory — a visual task factory for P&ID isolation reasoning
 
-Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · status: v1 prototype
+Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · status: v2 prototype
+
+## In 30 seconds
+**What it is.** A factory that draws piping diagrams (P&ID style), asks the questions a lock-out / isolation check depends on, and checks every answer *from the pixels*, not only from the generator.
+**Why it matters.** Before maintenance, someone must show that equipment is isolated. One symbol decides it: a hollow or solid valve, a one-way check valve, a line that crosses another without connecting. We test whether models read those symbols.
+**How to run it** (no API key, about 2 minutes): `pip install -r requirements.txt` (plus the `tesseract-ocr` binary), then `sh scripts/demo.sh`.
+
+| Diagram | Same diagram, one valve changed |
+|---|---|
+| ![example plant](docs/img/example_plant.png) | ![twin](docs/img/example_twin.png) |
+| Q: *With every valve in the position shown, can fluid flow from C-337 to D-380?* **Verified answer: yes** | Same question. **Verified answer: no** |
+
+"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Evidence in one place: [docs/VALIDATION.md](docs/VALIDATION.md). Model runs: [docs/MODEL_EXPERIMENTS.md](docs/MODEL_EXPERIMENTS.md). Honest self-rating and gaps: [docs/SELF_EVALUATION.md](docs/SELF_EVALUATION.md).
 
 IsoFactory procedurally generates piping diagrams (equipment, junctions, pipes that cross without connecting,
 isolation valves that are visibly open or closed, one-way check valves, instrument distractors) and asks the questions a

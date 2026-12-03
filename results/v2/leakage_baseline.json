@@ -3,19 +3,19 @@
   "n": 54,
   "text_only_cv_acc": 0.611,
   "majority": 0.519,
-  "permutation_null_95th": 0.63,
+  "permutation_null_95th": 0.667,
   "beats_null": false
  },
  "flow": {
   "n": 100,
-  "text_only_cv_acc": 0.54,
+  "text_only_cv_acc": 0.51,
   "majority": 0.5,
-  "permutation_null_95th": 0.6,
+  "permutation_null_95th": 0.62,
   "beats_null": false
  },
  "isolate_ops": {
   "n": 36,
-  "text_only_cv_acc": 0.444,
+  "text_only_cv_acc": 0.389,
   "majority": 0.583,
   "permutation_null_95th": 0.556,
   "beats_null": false
@@ -24,35 +24,35 @@
   "n": 100,
   "text_only_cv_acc": 0.55,
   "majority": 0.64,
-  "permutation_null_95th": 0.65,
+  "permutation_null_95th": 0.64,
   "beats_null": false
  },
  "isolated": {
   "n": 88,
   "text_only_cv_acc": 0.477,
   "majority": 0.511,
-  "permutation_null_95th": 0.625,
+  "permutation_null_95th": 0.636,
   "beats_null": false
  },
  "pair_check": {
   "n": 104,
   "text_only_cv_acc": 0.5,
   "majority": 0.5,
-  "permutation_null_95th": 0.635,
+  "permutation_null_95th": 0.615,
   "beats_null": false
  },
  "pair_dbb": {
   "n": 90,
   "text_only_cv_acc": 0.5,
   "majority": 0.5,
-  "permutation_null_95th": 0.611,
+  "permutation_null_95th": 0.633,
   "beats_null": false
  },
  "pair_legend": {
   "n": 176,
   "text_only_cv_acc": 0.5,
   "majority": 0.5,
-  "permutation_null_95th": 0.591,
+  "permutation_null_95th": 0.614,
   "beats_null": false
  },
  "pair_state": {
@@ -64,16 +64,16 @@
  },
  "reach_set": {
   "n": 100,
-  "text_only_cv_acc": 0.51,
+  "text_only_cv_acc": 0.49,
   "majority": 0.7,
-  "permutation_null_95th": 0.7,
+  "permutation_null_95th": 0.68,
   "beats_null": false
  },
  "whatif": {
   "n": 93,
-  "text_only_cv_acc": 0.516,
+  "text_only_cv_acc": 0.634,
   "majority": 0.505,
   "permutation_null_95th": 0.624,
-  "beats_null": false
+  "beats_null": true
  }
 }
