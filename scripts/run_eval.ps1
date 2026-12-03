@@ -2,9 +2,9 @@
 # The API key is typed in a hidden prompt and lives only in this window's memory. It is never written to a file.
 param(
   [string]$Model = "gemini:gemini-3.5-flash-lite",
-  [int]$Plants = 20,
+  [int]$Plants = 15,
   [int]$Rpm = 5,
-  [string]$Tasks = "samples/v1/tasks.jsonl"
+  [string]$Tasks = "samples/v2/tasks.jsonl"
 )
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -22,8 +22,8 @@ if (-not $env:GEMINI_API_KEY) {
 }
 
 $tag = ($Model -replace '[:/]', '_')
-$sub = "results/v1/subset$Plants"
-$out = "results/v1/$tag"
+$sub = "results/v2/subset$Plants"
+$out = "results/v2/$tag"
 
 & $py -m isofactory preflight --model $Model
 if ($LASTEXITCODE -ne 0) { throw "Key/model check failed. Fix that first (see message above)." }
@@ -35,10 +35,10 @@ if (-not (Test-Path $sub)) { & $py -m isofactory subset --tasks $Tasks --plants 
 foreach ($b in "random","always-yes","always-no") {
   & $py -m isofactory evaluate --tasks "$sub/tasks.jsonl" --model "baseline:$b" --out "$out-base-$b" | Out-Null
 }
-& $py -m isofactory report --tasks "$sub/tasks.jsonl" $out "$out-blind" "$out-base-random" "$out-base-always-yes" "$out-base-always-no" --md "results/v1/REPORT_$tag.md" | Out-Null
+& $py -m isofactory report --tasks "$sub/tasks.jsonl" $out "$out-blind" "$out-base-random" "$out-base-always-yes" "$out-base-always-no" --md "results/v2/REPORT_$tag.md" | Out-Null
 
 $zip = "results_for_claude_$tag.zip"
 if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path $out, "$out-blind", "results/v1/REPORT_$tag.md" -DestinationPath $zip
+Compress-Archive -Path $out, "$out-blind", "results/v2/REPORT_$tag.md" -DestinationPath $zip
 Write-Host ""
 Write-Host "DONE. Send this file to Claude in the chat: $((Resolve-Path $zip).Path)"

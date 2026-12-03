@@ -25,6 +25,8 @@ TAG = r"([A-Z]{1,3}-\d+[A-Z]?)"
 
 # question text -> family (parsed from the public question wording, not from metadata)
 _Q = [
+    ("isolate_ops", re.compile(rf"^{TAG} must be isolated from {TAG}.*orange lock square")),
+    ("double_block", re.compile(rf"does every connection between {TAG} and {TAG} contain at least two closed")),
     ("whatif", re.compile(rf"Suppose valve {TAG} is closed.*flow from {TAG} to {TAG}\?")),
     ("isolate_set", re.compile(rf"^{TAG} must be isolated from {TAG}")),
     ("isolated", re.compile(rf"is {TAG} currently positively isolated from {TAG}")),
@@ -64,6 +66,7 @@ class RasterPlant:
                 self._edge(("h", hv), ("v", vv))
 
         self._parse_valves(red)
+        self._parse_locks((r > 200) & (g > 100) & (g < 180) & (b < 70))
         self._parse_valve_tags(gray)
         self._parse_equipment(blue)
 
@@ -120,7 +123,26 @@ class RasterPlant:
                                 for px, py in pts])
                 kind, closed, flow = "isolation", bool(fill > 0.5), 0
             self._symbols.append({"c": (cx, cy), "kind": kind, "closed": closed, "flow": flow,
-                                  "sides": (sideA, sideB)})
+                                  "sides": (sideA, sideB), "locked": False})
+
+    def _parse_locks(self, orange):
+        """An orange marker belongs to the nearest valve symbol (they are attached by a short stem)."""
+        lab, n = ndi.label(orange, EIGHT)
+        for k, sl in enumerate(ndi.find_objects(lab), start=1):
+            m = lab[sl] == k
+            if m.sum() < 30:
+                continue
+            ys, xs = np.nonzero(m)
+            cy, cx = ys.mean() + sl[0].start, xs.mean() + sl[1].start
+            best = None
+            for s in self._symbols:
+                d = np.hypot(s["c"][0] - cx, s["c"][1] - cy)
+                if d < 40 and (best is None or d < best[0]):
+                    best = (d, s)
+            if best:
+                best[1]["locked"] = True
+            else:
+                self.warnings.append(f"orange marker at ({cx:.0f},{cy:.0f}) not attached to a valve")
 
     def _parse_valve_tags(self, gray):
         wl, _ = ndi.label(ndi.binary_dilation(gray, structure=np.ones((5, 9), bool)))
@@ -182,7 +204,7 @@ class RasterPlant:
                     continue
                 if w[0] == "valve":
                     s = self.valves[w[1]]
-                    closed = (closed_override or {}).get(w[1], s["closed"])
+                    closed = (closed_override or {}).get(w[1], self._closed(s))
                     if s["kind"] == "isolation" and closed:
                         continue
                     others = s["sides"][0] | s["sides"][1]
@@ -199,14 +221,39 @@ class RasterPlant:
                 seen.add(w); q.append(w)
         return {n[1] for n in seen if n[0] == "eq"}
 
+    invert = False   # legend variant: True when the prompt's legend reads hollow = CLOSED
+
+    def _closed(self, s):
+        return (not s["closed"]) if (self.invert and s["kind"] == "isolation") else s["closed"]
+
+    def min_closed(self, a, b):
+        """0-1 BFS: fewest closed isolation valves on any a-b connection (check valves are free). None if unreachable."""
+        start, goal = ("eq", a), ("eq", b)
+        dist, dq = {start: 0}, deque([start])
+        while dq:
+            u = dq.popleft()
+            if u == goal:
+                return dist[u]
+            for w in self.adj[u]:
+                c = 0
+                if w[0] == "valve":
+                    s = self.valves[w[1]]
+                    c = 1 if (s["kind"] == "isolation" and self._closed(s)) else 0
+                nd = dist[u] + c
+                if nd < dist.get(w, 1e9):
+                    dist[w] = nd
+                    (dq.appendleft if c == 0 else dq.append)(w)
+        return None
+
     def can_flow(self, a, b, override=None):
         return b in self._reach(a, override, "flow")
 
     def isolated(self, a, b, override=None):
         return b not in self._reach(a, override, "isolation")
 
-    def answer_question(self, text: str):
-        """Answer from the question wording alone."""
+    def answer_question(self, text: str, legend: str = "standard"):
+        """Answer from the question wording and the (public) legend variant shown with it."""
+        self.invert = legend == "flipped"
         for fam, rx in _Q:
             m = rx.search(text)
             if not m:
@@ -220,12 +267,22 @@ class RasterPlant:
                 return "yes" if self.can_flow(g[1], g[2], {g[0]: True}) else "no"
             if fam == "isolated":
                 return "yes" if self.isolated(g[0], g[1]) else "no"
+            if fam == "double_block":
+                m2 = self.min_closed(g[0], g[1])
+                return "yes" if (m2 is None or m2 >= 2) else "no"
+            if fam == "isolate_ops":
+                a, b = g
+                if self.isolated(a, b):
+                    return []
+                out = [t for t, s in self.valves.items() if s["kind"] == "isolation" and not self._closed(s)
+                       and not s["locked"] and self.isolated(a, b, {t: True})]
+                return sorted(out, key=lambda t: (t.rsplit("-", 1)[0], int(t.rsplit("-", 1)[1])))
             if fam == "isolate_set":
                 a, b = g
                 if self.isolated(a, b):
                     return []
                 out = [t for t, s in self.valves.items()
-                       if s["kind"] == "isolation" and not s["closed"] and self.isolated(a, b, {t: True})]
+                       if s["kind"] == "isolation" and not self._closed(s) and self.isolated(a, b, {t: True})]
                 return sorted(out, key=lambda t: (t.rsplit("-", 1)[0], int(t.rsplit("-", 1)[1])))
         raise ValueError(f"unrecognised question: {text}")
 

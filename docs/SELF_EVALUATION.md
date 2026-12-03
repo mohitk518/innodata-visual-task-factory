@@ -27,3 +27,13 @@ Rule: nothing is submitted while any criterion is < 9/10. Scores below are the a
 1. Impact & clarity 6.0 — blocked on API key (results) → deck/video.
 2. Variation 7.0 — not blocked; ~1 day of work.
 3. Task quality 7.5, Implementation 8, Validation 8, Originality 8 — partly blocked on key / Docker build / a person.
+
+
+## Update 2026-12-03 (late): v2 profile built without any API key
+Added locked valves (orange lock square; locked valves excluded from operable cut sets), double block isolation (min-cost path), legend-flip twins (byte-identical image, inverted legend, answer flips), pair_dbb. Evidence: samples/v2 = 100 diagrams / 292 images / 1131 tasks, 1131/1131 pixel-verifier agreement; 49 tests pass (brute-force DBB check, lock add/remove pixel mutations, v1 layouts unchanged); text-only leakage not above chance.
+| Criterion | before | now | still missing |
+|---|---|---|---|
+| Meaningful Variation (20) | 7.0 | 8.0 | still ONE drawing style and ONE domain; no scan-noise/second visual style |
+| Task Quality & Novelty | 7.5 | 8.0 | same |
+| Originality & Engineering (15) | 8.0 | 8.0 | legend-flip twins and double-block are not found in the prior art reviewed (absence of evidence only) |
+Everything else unchanged. Nothing is at 9 yet.

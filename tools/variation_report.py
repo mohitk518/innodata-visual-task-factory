@@ -31,6 +31,6 @@ def main(d):
            "route_pipes_per_flow_question": stat([x["route_pipes"] for x in m]) if m else None,
            "route_crossings_per_flow_question": stat([x["route_crossings"] for x in m]) if m else None,
            "families": dict(collections.Counter(t["family"] for t in tasks))}
-    print(json.dumps(out, indent=1)); json.dump(out, open("results/v1/variation_report.json", "w"), indent=1)
+    print(json.dumps(out, indent=1)); json.dump(out, open(os.path.join(d, "variation_report.json"), "w"), indent=1)
 
 main(sys.argv[1])

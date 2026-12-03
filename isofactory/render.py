@@ -136,6 +136,11 @@ def render(plant: Plant, path: str | None = None, return_meta: bool = False):
             if v.kind == "ball":
                 draw.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=fill, outline=spec.VALVE, width=2)
 
+    # ---- lock markers: orange square on a short stem, off the pipe axis (tags are placed afterwards) ----
+    for v in plant.valves:
+        if getattr(v, "locked", False):
+            draw_lock(draw, *R.center(v.cell), v.orient)
+
     # ---- instrument bubbles + dashed signal lines (distractors) ----
     for ins in plant.instruments:
         bx, by = R.center(ins.cell)
@@ -181,6 +186,20 @@ def render(plant: Plant, path: str | None = None, return_meta: bool = False):
     if return_meta:
         return img, {"valve_label_boxes": label_boxes}
     return img
+
+
+def draw_lock(draw, cx, cy, orient, fill=spec.LOCK):
+    """Orange lock square on a short stem, off the pipe axis: above an H valve, left of a V valve."""
+    if orient == "H":
+        draw.line([(cx, cy - 5), (cx, cy - 14)], fill=fill, width=2)
+        draw.rectangle([cx - 5, cy - 24, cx + 5, cy - 14], fill=fill)
+    else:
+        draw.line([(cx - 5, cy), (cx - 14, cy)], fill=fill, width=2)
+        draw.rectangle([cx - 24, cy - 5, cx - 14, cy + 5], fill=fill)
+
+
+def lock_box(cx, cy, orient):
+    return (cx - 6, cy - 26, cx + 6, cy - 7) if orient == "H" else (cx - 26, cy - 6, cx - 7, cy + 6)
 
 
 def _center_of(R, e):

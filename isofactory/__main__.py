@@ -15,6 +15,7 @@ def main():
     g.add_argument("--n", type=int, default=10, help="number of plants (diagrams)")
     g.add_argument("--seed", type=int, default=0)
     g.add_argument("--no-verify", action="store_true")
+    g.add_argument("--profile", default="v1", choices=["v1", "v2"], help="v2 adds locked valves, double block, legend-flip twins")
 
     e = sub.add_parser("evaluate", help="run a model (or baseline) on a task set")
     e.add_argument("--tasks", required=True)
@@ -44,7 +45,7 @@ def main():
 
     a = ap.parse_args()
     if a.cmd == "generate":
-        _, report = build(a.out, a.n, a.seed, GenConfig(), verify=not a.no_verify)
+        _, report = build(a.out, a.n, a.seed, None, verify=not a.no_verify, profile=a.profile)
         report.pop("config", None)
         print(json.dumps(report, indent=2, default=str))
     elif a.cmd == "preflight":

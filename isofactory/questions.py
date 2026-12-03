@@ -23,8 +23,13 @@ TEMPLATES = {
     "whatif": "Suppose valve {v} is closed and every other valve stays in the position shown. Could fluid still flow from {a} to {b}?",
     "isolated": "For maintenance, is {a} currently positively isolated from {b}, i.e. is every connection between them blocked by a closed isolation valve? Check valves do not count as isolation.",
     "isolate_set": "{a} must be isolated from {b} for maintenance. Check valves do not count as isolation. List every currently open isolation valve that, if it alone were closed, would leave no connection between {a} and {b} in either direction.",
+    "double_block": "For maintenance, does every connection between {a} and {b} contain at least two closed isolation valves in series (double block isolation)? Check valves do not count as isolation.",
+    "isolate_ops": "{a} must be isolated from {b} for maintenance. Check valves do not count as isolation, and a valve marked with an orange lock square must not be operated. List every currently open, unlocked isolation valve that, if it alone were closed, would leave no connection between {a} and {b} in either direction.",
 }
-FORMAT = {"flow": "yesno", "reach_set": "set", "whatif": "yesno", "isolated": "yesno", "isolate_set": "set"}
+PAIR_TEMPLATE = {"pair_state": "flow", "pair_check": "flow", "pair_legend": "flow", "pair_dbb": "double_block"}
+V2_FAMILIES = ("flow", "reach_set", "whatif", "isolated", "isolate_set", "double_block", "isolate_ops")
+FORMAT = {"flow": "yesno", "reach_set": "set", "whatif": "yesno", "isolated": "yesno", "isolate_set": "set",
+          "double_block": "yesno", "isolate_ops": "set"}
 ANSWER_INSTRUCTIONS = {
     "yesno": 'Reply with JSON only: {"answer": "yes"} or {"answer": "no"}.',
     "set": 'Reply with JSON only: {"answer": ["TAG", ...]} (use [] if there are none).',
@@ -101,7 +106,7 @@ def _candidates(plant: Plant, family: str):
             if not solver.can_flow(plant, a, b):
                 continue
             for v in plant.isolation_valves():
-                if not v.closed:
+                if not v.closed and not v.locked:
                     out.append(({"a": a, "b": b, "v": v.tag},
                                 "yes" if solver.can_flow(plant, a, b, {v.tag: True}) else "no"))
     elif family == "isolated":
@@ -109,12 +114,20 @@ def _candidates(plant: Plant, family: str):
     elif family == "isolate_set":
         out = [({"a": a, "b": b}, solver.single_isolation_valves(plant, a, b))
                for a, b in unordered if not solver.isolated(plant, a, b)]
+    elif family == "double_block":
+        out = [({"a": a, "b": b}, "yes" if solver.double_block(plant, a, b) else "no") for a, b in unordered]
+    elif family == "isolate_ops":
+        for a, b in unordered:
+            full = solver.single_isolation_valves(plant, a, b)
+            ops = solver.single_isolation_valves_operable(plant, a, b)
+            if ops != full:          # the lock must matter, otherwise the question is just isolate_set
+                out.append(({"a": a, "b": b}, ops))
     return out
 
 
 def _task(plant, image, family, slots, answer, fmt=None):
     fmt = fmt or FORMAT[family]
-    q = TEMPLATES["flow" if family.startswith("pair") else family].format(**slots)
+    q = TEMPLATES[PAIR_TEMPLATE.get(family, family)].format(**slots)
     meta = {**slots, "n_equipment": len(plant.equipment), "n_valves": len(plant.valves),
             "n_check": len(plant.check_valves()), "n_pipes": len(plant.pipes),
             "n_crossings": len(plant.crossings), "n_junctions": len(plant.junctions),
@@ -145,18 +158,50 @@ def make_tasks(plant: Plant, rng: random.Random, image: str, balancer: Balancer,
     return tasks
 
 
-def minimal_pairs(plant: Plant, rng: random.Random, balancer: Balancer):
-    """Return up to two pair specs: (kind, a, b, valve_tag). Balanced on the base answer."""
+PAIR_KINDS_V1 = ("pair_state", "pair_check")
+PAIR_KINDS_V2 = ("pair_state", "pair_check", "pair_dbb")
+
+
+def pair_answer(kind, plant, a, b):
+    if kind == "pair_dbb":
+        return "yes" if solver.double_block(plant, a, b) else "no"
+    return "yes" if solver.can_flow(plant, a, b) else "no"
+
+
+def legend_pair(plant: Plant, rng: random.Random, balancer: Balancer):
+    """Same pixels, flipped legend: pick a flow question whose answer differs between the two legends.
+    Returns (a, b, answer_standard, answer_flipped) or None."""
+    inv = solver.legend_inverted(plant)
+    eq = plant.equipment_tags()
+    by = {}
+    for a in eq:
+        for b in eq:
+            if a != b:
+                s, f = solver.can_flow(plant, a, b), solver.can_flow(inv, a, b)
+                if s != f:
+                    by.setdefault("yes" if s else "no", []).append((a, b))
+    if not by:
+        return None
+    cls = balancer.want("pair_legend", "yesno", set(by))
+    balancer.add("pair_legend", cls)
+    a, b = rng.choice(by[cls])
+    return a, b, cls, "no" if cls == "yes" else "yes"
+
+
+def minimal_pairs(plant: Plant, rng: random.Random, balancer: Balancer, kinds=PAIR_KINDS_V1):
+    """Return up to len(kinds) pair specs: (kind, a, b, valve_tag). Balanced on the base answer."""
     eq = plant.equipment_tags()
     ordered = [(a, b) for a in eq for b in eq if a != b]
     rng.shuffle(ordered)
     out = []
-    for kind, fn in (("pair_state", solver.state_flips), ("pair_check", solver.check_flips)):
+    fns = {"pair_state": solver.state_flips, "pair_check": solver.check_flips, "pair_dbb": solver.dbb_flips}
+    for kind in kinds:
+        fn = fns[kind]
         by = {}
         for a, b in ordered:
             flips = fn(plant, a, b)
             if flips:
-                by.setdefault("yes" if solver.can_flow(plant, a, b) else "no", []).append((a, b, rng.choice(flips)))
+                by.setdefault(pair_answer(kind, plant, a, b), []).append((a, b, rng.choice(flips)))
         if not by:
             continue
         cls = balancer.want(kind, "yesno", set(by))

@@ -73,6 +73,49 @@ def single_isolation_valves(plant, a, b):
     return sorted(out, key=_tag_key)
 
 
+def single_isolation_valves_operable(plant, a, b):
+    """Like single_isolation_valves but locked valves must not be operated, so they are not candidates."""
+    return [t for t in single_isolation_valves(plant, a, b) if not plant.valve(t).locked]
+
+
+def min_closed_valves(plant, a, b):
+    """Fewest closed isolation valves on any a-b connection (check valves are passable and do not count)."""
+    import heapq
+    vmap = {v.tag: v for v in plant.valves}
+    w = defaultdict(list)
+    for p in plant.pipes:
+        c = sum(1 for t in p.valves if vmap[t].kind != "check" and vmap[t].closed)
+        w[p.a].append((p.b, c)); w[p.b].append((p.a, c))
+    dist, pq = {a: 0}, [(0, a)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist.get(u, 1e9):
+            continue
+        if u == b:
+            return d
+        for x, c in w[u]:
+            if d + c < dist.get(x, 1e9):
+                dist[x] = d + c; heapq.heappush(pq, (d + c, x))
+    return None   # unreachable
+
+
+def double_block(plant, a, b):
+    """True iff EVERY connection between a and b contains at least two closed isolation valves in series."""
+    m = min_closed_valves(plant, a, b)
+    return m is None or m >= 2
+
+
+def dbb_flips(plant, a, b):
+    base = double_block(plant, a, b)
+    return [v.tag for v in plant.valves if v.kind != "check"
+            and double_block(plant.with_valve_states({v.tag: not v.closed}), a, b) != base]
+
+
+def legend_inverted(plant):
+    """The plant as it must be READ under the flipped legend (hollow = CLOSED): every gate/ball state inverted."""
+    return plant.with_valve_states({v.tag: not v.closed for v in plant.valves if v.kind != "check"})
+
+
 def _tag_key(t):
     pre, num = t.rsplit("-", 1)
     return (pre, int(num))

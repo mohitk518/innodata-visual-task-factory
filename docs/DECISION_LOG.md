@@ -19,3 +19,6 @@
 ## D-014 (2026-12-03) Bridge vertical gaps only at crossings
 Mutation sweep found the verifier bridged any <17 px vertical gap. Now bridges only where a horizontal stroke passes through. 740/740 agreement and 26 tests unchanged; sweep 176/176.
 ## D-015 (2026-12-03) Team: solo (user-confirmed); models: free-tier API keys via env vars only.
+
+## D-016 (2026-12-03) v2 profile: locked valves, double block, legend-flip twins
+Variation was the weakest criterion (7.0). Added as an opt-in profile so samples/v1 stays reproducible byte-for-byte (test: v1 layouts unchanged by lock support). Locks use a separate RNG stream. Legend-flip twins share pixels; the verifier receives only the public legend variant, never gold. DBB = 0-1 shortest path over closed-valve count (brute-force checked in tests). Pixel mutation tests for adding/removing a lock marker.

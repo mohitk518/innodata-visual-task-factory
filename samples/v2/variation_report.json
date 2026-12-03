@@ -1,0 +1,87 @@
+{
+ "plants": 100,
+ "images": 292,
+ "tasks": 1131,
+ "distinct_topology_signatures": 100,
+ "equipment": {
+  "min": 4,
+  "median": 6.0,
+  "max": 9,
+  "distinct": 6
+ },
+ "valves": {
+  "min": 3,
+  "median": 9.0,
+  "max": 16,
+  "distinct": 14
+ },
+ "check_valves": {
+  "min": 0,
+  "median": 2.0,
+  "max": 5,
+  "distinct": 6
+ },
+ "crossings": {
+  "min": 0,
+  "median": 5.0,
+  "max": 21,
+  "distinct": 17
+ },
+ "junctions": {
+  "min": 0,
+  "median": 1.0,
+  "max": 4,
+  "distinct": 5
+ },
+ "closed_valve_share": 0.417,
+ "equipment_type_counts": {
+  "C": 90,
+  "D": 83,
+  "P": 104,
+  "TK": 96,
+  "E": 72,
+  "F": 86,
+  "R": 84
+ },
+ "valve_kind_counts": {
+  "check": 175,
+  "gate": 415,
+  "ball": 263
+ },
+ "image_sizes": {
+  "1120x760": 13,
+  "764x548": 8,
+  "1016x692": 8,
+  "1180x740": 7,
+  "980x692": 7,
+  "980x548": 7,
+  "1004x696": 7,
+  "944x692": 7
+ },
+ "distinct_image_sizes": 76,
+ "route_pipes_per_flow_question": {
+  "min": 1,
+  "median": 2.0,
+  "max": 5,
+  "distinct": 5
+ },
+ "route_crossings_per_flow_question": {
+  "min": 0,
+  "median": 2.0,
+  "max": 12,
+  "distinct": 11
+ },
+ "families": {
+  "flow": 100,
+  "reach_set": 100,
+  "whatif": 93,
+  "isolated": 88,
+  "isolate_set": 100,
+  "double_block": 54,
+  "isolate_ops": 36,
+  "pair_state": 190,
+  "pair_check": 104,
+  "pair_legend": 176,
+  "pair_dbb": 90
+ }
+}

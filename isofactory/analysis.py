@@ -117,7 +117,7 @@ def load_plant_for_image(tasks_dir, task, cache={}):
         return cache[key]
     p = Plant.from_dict(json.load(open(os.path.join(tasks_dir, "plants", f"plant_{seed:05d}.json"))))
     m = task["meta"]
-    if m.get("pair_role") == "twin":
+    if m.get("pair_role") == "twin" and task["family"] != "pair_legend":   # legend twins share the SAME pixels
         vt = m["changed_valve"]
         p = p.with_check_flipped(vt) if task["family"] == "pair_check" else p.with_valve_states({vt: not p.valve(vt).closed})
     cache[key] = p
@@ -158,7 +158,7 @@ def metrics(preds, tasks_by_id, tasks_dir=None):
         if "pair_id" in m and p["repeat"] == 0:
             pairs[(p["family"], m["pair_id"])][m["pair_role"]] = p
     pr = {}
-    for kind in ("pair_state", "pair_check"):
+    for kind in ("pair_state", "pair_check", "pair_dbb", "pair_legend"):
         full = [v for (k, _), v in pairs.items() if k == kind and len(v) == 2]
         if full:
             both = sum(v["base"]["correct"] and v["twin"]["correct"] for v in full)
@@ -204,6 +204,10 @@ def metrics(preds, tasks_by_id, tasks_dir=None):
             if p["correct"] or not p["parsed"] or t["answer_format"] != "yesno":
                 continue
             wrong_yesno += 1
+            if t["family"] == "pair_legend":      # image-only attribution does not apply: the legend is the variable
+                if t["meta"]["pair_role"] == "twin":
+                    attr["ignores_flipped_legend"] += 1      # answered as under the standard legend
+                continue
             for name in attribute(t, p["pred"], load_plant_for_image(tasks_dir, t)):
                 attr[name] += 1
         rep["misreading_attribution"] = {"wrong_yesno": wrong_yesno, "explained_by": dict(attr.most_common())}

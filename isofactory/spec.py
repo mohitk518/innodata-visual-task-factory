@@ -19,6 +19,7 @@ PIPE = (0, 0, 0)               # process lines and junction dots
 EQUIP = (20, 60, 200)          # equipment outline + tag text
 VALVE = (190, 0, 0)            # valve symbols (gate/ball: filled = CLOSED; check: always filled)
 VALVE_TAG = (110, 110, 110)    # valve tag text
+LOCK = (255, 140, 0)            # lock marker: valve is locked in its current position
 INSTR = (0, 120, 60)           # instrument bubbles + dashed signal lines (not process connections)
 
 FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -46,3 +47,18 @@ LEGEND_TEXT = (
     "the triangle points (towards the bar). Blue shapes are equipment. Green circles with dashed "
     "lines are instruments and signal lines; they carry no process fluid."
 )
+
+
+LOCK_TEXT = (" A small orange square attached to a valve marks it as LOCKED in its current position: "
+             "it must not be operated.")
+
+
+def legend_text(flipped: bool = False, locks: bool = False) -> str:
+    """The public legend as shown to a model. `flipped` inverts the fill convention for gate/ball valves
+    (hollow = CLOSED, solid = OPEN); check valves and everything else are unchanged."""
+    t = LEGEND_TEXT
+    if flipped:
+        old = "hollow = OPEN, solid red = CLOSED"
+        assert old in t
+        t = t.replace(old, "hollow = CLOSED, solid red = OPEN")
+    return t + (LOCK_TEXT if locks else "")

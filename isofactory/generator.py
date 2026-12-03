@@ -44,6 +44,7 @@ class Valve:
     kind: str = "gate"     # gate | ball | check
     ab_dir: str = "R"      # travel direction at this cell when walking the pipe from a to b
     flow_dir: Optional[str] = None  # check valves: direction fluid may pass
+    locked: bool = False   # locked in its current position (orange square): must not be operated
 
 
 @dataclass
@@ -140,6 +141,7 @@ class GenConfig:
     turn_cost: float = 1.0
     cells: tuple = (36, 40, 44)
     line_w: tuple = (2, 3, 4)
+    p_locked: float = 0.0               # share of gate/ball valves drawn locked (v2 profile only)
 
 
 class RoutingError(Exception):
@@ -410,6 +412,11 @@ def _generate_once(rng: random.Random, cfg: GenConfig, seed: int) -> Optional[Pl
                                               pipe_cell=c, d=OPP[d]))
                 break
 
+    if cfg.p_locked > 0:   # separate RNG stream: enabling locks never changes the v1 layouts
+        lr = random.Random(seed * 7919 + 13)
+        for v in valves:
+            if v.kind != "check" and lr.random() < cfg.p_locked:
+                v.locked = True
     return Plant(seed=seed, grid_w=gw, grid_h=gh, equipment=equipment, junctions=junctions, pipes=pipes,
                  valves=valves, crossings=crossings, instruments=instruments, style=style)
 

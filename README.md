@@ -17,6 +17,11 @@ minimal-pair twins** (one valve's state or one check valve's direction changed �
 | isolated | LOTO judgement — check valves do **not** count as isolation | yes/no |
 | isolate_set | cut sets: which single open valves would isolate two units | set |
 | pair_state / pair_check | minimal pairs; scored per pair | yes/no ×2 |
+| **v2 profile** (`generate --profile v2`) | | |
+| double_block | does EVERY connection contain ≥2 closed isolation valves in series? (min-cost path; check valves do not count) | yes/no |
+| isolate_ops | cut-set question where valves with an orange **lock square** must not be operated (the lock changes the answer) | set |
+| pair_dbb | minimal pair: one valve toggled flips the double-block answer | yes/no ×2 |
+| pair_legend | **legend-flip twin: byte-identical image, legend text inverted (hollow = CLOSED)**; answer flips — tests reading the legend, not a memorised convention | yes/no ×2 |
 
 ## Quick start
 ```bash
@@ -39,7 +44,12 @@ docker build -t isofactory .
 docker run --rm isofactory          # tests + CLI check (Dockerfile not yet built in CI: no Docker daemon in my sandbox)
 ```
 
-## Evidence so far
+## Evidence so far (v2 profile, samples/v2)
+- 100 diagrams, 292 images, 1131 tasks, 11 families — **1131/1131** agree with the independent pixel verifier (`samples/v2/validation_report.json`).
+- Text-only classifier on question text does not beat a permutation null in any family (`results/v2/leakage_baseline.json`).
+- Always-yes / always-no / random baselines: 533 / 536 / 533 of 1131 correct (≈0.47-0.47-0.47).
+
+## Evidence for the v1 profile (samples/v1)
 - samples/v1: 100 diagrams, 232 images, 740 tasks — **740/740** agree with the independent pixel verifier.
 - yes/no families balanced (always-yes scores 0.50 on each); always-yes gets 0.0 minimal-pair accuracy.
 - 26 tests incl. pixel-mutation tests (erase a pipe / paint a valve closed / join a crossing → verifier follows).

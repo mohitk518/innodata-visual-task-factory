@@ -14,7 +14,7 @@ Time: pehli baar ~15 min setup + ~40-60 min chalna (computer on rakho). Key kisi
    `.\scripts\run_eval.ps1 -Model gemini:gemini-3.5-flash-lite`
 6. Pehli baar environment banega. Phir poochega **"Paste your Gemini API key"**: key paste karo (screen par kuch nahi dikhega, normal hai) -> Enter.
 7. Pehle ek chhota key-check chalta hai. Fail hua to message padh ke mujhe copy-paste kar do (key mat bhejna).
-8. Fir ~300 requests jaate hain (20 diagrams x image + blind). Beech mein band ho jaye (limit/network) to **wahi command dobara chalao** - jahan ruka wahi se aage badhega.
+8. Fir ~340 requests jaate hain (15 diagrams x image + blind). Beech mein band ho jaye (limit/network) to **wahi command dobara chalao** - jahan ruka wahi se aage badhega.
 9. Aakhir mein likh ke aayega: `DONE. Send this file to Claude...` -> `results_for_claude_gemini_gemini-3.5-flash-lite.zip`. Ye zip is chat mein attach karke bhej do. Is zip mein key nahi hoti.
 
 ## Kaunsa model

@@ -1,0 +1,112 @@
+{
+  "n_tasks": 1131,
+  "n_images": 292,
+  "family_counts": {
+    "flow": 100,
+    "reach_set": 100,
+    "whatif": 93,
+    "isolated": 88,
+    "isolate_set": 100,
+    "double_block": 54,
+    "isolate_ops": 36,
+    "pair_state": 190,
+    "pair_check": 104,
+    "pair_legend": 176,
+    "pair_dbb": 90
+  },
+  "answer_balance": {
+    "double_block:no": 28,
+    "double_block:yes": 26,
+    "flow:no": 50,
+    "flow:yes": 50,
+    "isolate_ops:empty": 21,
+    "isolate_ops:nonempty": 15,
+    "isolate_set:empty": 36,
+    "isolate_set:nonempty": 64,
+    "isolated:no": 45,
+    "isolated:yes": 43,
+    "pair_check:no": 52,
+    "pair_check:yes": 52,
+    "pair_dbb:no": 45,
+    "pair_dbb:yes": 45,
+    "pair_legend:no": 88,
+    "pair_legend:yes": 88,
+    "pair_state:no": 95,
+    "pair_state:yes": 95,
+    "reach_set:empty": 30,
+    "reach_set:nonempty": 70,
+    "whatif:no": 46,
+    "whatif:yes": 47
+  },
+  "verification": {
+    "agree": 1131,
+    "total": 1131,
+    "rate": 1.0,
+    "by_family": {
+      "flow": "100/100",
+      "reach_set": "100/100",
+      "whatif": "93/93",
+      "isolated": "88/88",
+      "isolate_set": "100/100",
+      "double_block": "54/54",
+      "isolate_ops": "36/36",
+      "pair_state": "190/190",
+      "pair_check": "104/104",
+      "pair_legend": "176/176",
+      "pair_dbb": "90/90"
+    },
+    "disagreements": []
+  },
+  "n_plants": 100,
+  "seed0": 2000,
+  "elapsed_s": 632.7,
+  "config": {
+    "grid_w": [
+      18,
+      26
+    ],
+    "grid_h": [
+      12,
+      17
+    ],
+    "n_equipment": [
+      4,
+      9
+    ],
+    "n_junctions": [
+      0,
+      4
+    ],
+    "extra_edges": [
+      0,
+      4
+    ],
+    "valves_per_pipe": [
+      0,
+      2
+    ],
+    "p_closed": 0.5,
+    "p_check": 0.18,
+    "p_ball": 0.3,
+    "n_instruments": [
+      0,
+      4
+    ],
+    "crossing_cost": [
+      0.2,
+      2.0
+    ],
+    "turn_cost": 1.0,
+    "cells": [
+      36,
+      40,
+      44
+    ],
+    "line_w": [
+      2,
+      3,
+      4
+    ],
+    "p_locked": 0.4
+  }
+}
