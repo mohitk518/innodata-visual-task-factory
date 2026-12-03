@@ -23,10 +23,10 @@ Also tested: lock add/remove pixel mutations, brute-force check of the double-bl
 `pair_state`, `pair_check`, `pair_dbb`: images differ in exactly one symbol and the answer flips. `pair_legend`: the image is byte-identical and only the legend text changes (hollow = CLOSED), so the answer flips. In samples/v2: 190 + 104 + 90 + 176 = 560 pair tasks (twin answers always one yes and one no).
 
 ## 4. Text-only baseline (leakage)
-A classifier on question text (tags reduced to their type prefix, plus plant-structure features when metadata is on), grouped cross-validation by diagram, against a permutation null (200 permutations). `results/v2/leakage_baseline.json`.
-- 10 of 11 families are **not** above the null (e.g. flow 0.51, isolated 0.477, all twin families 0.50).
-- **whatif is marginally above it: 0.634 vs the null's 95th percentile 0.624 (n = 93).** This is a weak non-visual signal and is reported as such. With 11 families tested, one marginal exceedance is also what chance alone produces roughly 4 times in 10 (1 - 0.95^11). Cross-check: a real model given the question without the image (blind) scored 0.50 on whatif (n = 18, so weak evidence either way).
-- Real-model blind run on all 238 tasks: 0.472, about the random baseline 0.483 (`docs/BENCHMARK_RESULTS.md`).
+Two tests, both grouped cross-validation by diagram against a permutation null (200 permutations).
+- **Question text only** (`--no-meta`; tags reduced to their type prefix): **0 of 11 families above the null** (e.g. whatif 0.516 vs null 0.634, flow 0.54, isolated 0.477, twin families 0.50). `results/v2/leakage_baseline_text_only.json`.
+- **Question text plus plant-structure counts** (number of valves, equipment, crossings: an upper-bound probe, because a blind model is not given these numbers): 10 of 11 families not above the null; **whatif is marginally above it, 0.634 vs 0.624 (n = 93)**. So in whatif the answer correlates weakly with plant size, not with anything in the question wording. `results/v2/leakage_baseline.json`. With 11 families tested, one marginal exceedance is also what chance alone produces roughly 4 times in 10 (1 - 0.95^11).
+- Cross-check with a real model: given the question without the image (blind), gemini-3.5-flash-lite scored 0.50 on whatif (n = 18, weak evidence) and 0.472 over all 238 tasks, about the random baseline 0.483 (`docs/BENCHMARK_RESULTS.md`).
 
 ## 5. Perturbation robustness (stress test only)
 The verifier is valid on lossless PNG. On 134 tasks: clean 134/134, JPEG quality 40 or half-size 60/134 (`results/v1/verifier_robustness.json`). Perturbed model runs are stress tests, not accuracy.
