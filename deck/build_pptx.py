@@ -80,7 +80,7 @@ tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GR
 
 # ---- slide 2 Brief
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
-bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1270/1270 on fresh plants (same author, public legend)","One command, no API key, no manual fixes"]
+bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1270/1270 and 1604/1621 on fresh plants (same author, public legend)","One command, no API key, no manual fixes"]
 tb(s,0.31,1.35,4.9,3.4,[("• "+b,13,{'before':7}) for b in bul])
 for i,(n,l) in enumerate([("1131 + 1346 + 90","tasks, pixel verifier = key (3 domains)"),("176 + 2792 + 1260","pixel-edit mutation checks (3 domains)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
     y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
@@ -183,7 +183,7 @@ j_=new_slide(); heading(j_,"60-second summary for judges")
 rows=[("What","A factory that draws diagrams, asks isolation (LOTO-type) questions, and checks every answer from the pixels"),
 ("Domains","P&ID (11 question families, 3 styles), electrical single-line (5) and relay ladder logic (5)"),
 ("Working","one command, no key: sh scripts/demo.sh; CI green: Docker build, fresh clone, tests"),
-("Accuracy","pixel verifier = key on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; second independent checker 1131/1131 (1270/1270 on fresh plants); leakage test 0 of 11 families above null"),
+("Accuracy","pixel verifier = key on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; second independent checker 1131/1131 (fresh plants: 1270/1270 and 1604/1621); leakage test 0 of 11 families above null"),
 ("Variation","3 palettes, seeded generator, twins; robust mode for scans is experimental and mixed"),
 ("Original","legend-flip twins (identical image), checked key, mutation-tested benchmark"),
 ("Impact","screening set for model evaluation and drawing-reading practice; not a certified safety tool"),

@@ -7,7 +7,7 @@ Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · solo team IsoFact
 **What is new / Kya naya hai.**
 1. **Legend-flip twins:** two tasks use a byte-identical image and only the legend is inverted, so the answer flips; a model that guesses from the picture alone gets exactly one of the two wrong.
 2. **Mutation testing of the checkers:** edit one symbol in the drawing, the pixel checker's answer must follow (P&ID 176, single-line 2792, ladder 1260 checks, all followed).
-3. **Two independent checkers** for P&ID: checker B is separate code that shares only the public legend (1270 / 1270 on 120 fresh plants). Limit: same author, same public legend.
+3. **Two independent checkers** for P&ID: checker B is separate code that shares only the public legend (fresh plants: 1270 / 1270 on 120, 1604 / 1621 on 150 more). Limit: same author, same public legend.
 
 **Real model run, as saved** (screenshots of [results/gemini_report.html](results/gemini_report.html); 12 curated examples plus all 238 tasks; fields the run did not save say "not recorded"):
 
@@ -66,7 +66,7 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 | Main pixel checker vs stored answers, P&ID | 1131 / 1131 (v2), 740 / 740 (v1) | docs/VALIDATION.md |
 | Main pixel checker, single-line diagrams | 506 + 458 + 382 = 1346 / 1346 (v1 single bus, v2 bus chain, v3 ring) | docs/SLD_DOMAIN.md |
 | Third domain: relay ladder logic (Boolean reasoning) | 90 / 90 tasks; mutation 1260 / 1260 | docs/LADDER_DOMAIN.md |
-| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1131 / 1131 after two rounds of fixes on its own misses (so not held-out); **1270 / 1270 on 120 fresh plants** (and 270 / 270 on 25 earlier ones), each run once without changes | docs/VALIDATION.md |
+| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1131 / 1131 after two rounds of fixes on its own misses (so not held-out); **1270 / 1270 on 120 fresh plants, 270 / 270 on 25 earlier ones, but 1604 / 1621 on 150 further fresh plants (17 misses, all B's)**, each run once without changes | docs/VALIDATION.md |
 | Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792; ladder 1260 / 1260 | docs/MUTATION_EVIDENCE.md, results/v2/ |
 | Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper (3 seeds) 30-36 -> 56-61 of 67; combined scan (3 seeds) 24-33 -> 29-30 of 67, mixed | docs/VALIDATION.md |
 
