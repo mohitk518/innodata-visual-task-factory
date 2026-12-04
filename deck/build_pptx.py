@@ -88,12 +88,11 @@ for i,(n,l) in enumerate([("1131 + 1346","tasks, pixel verifier = key (P&ID + si
 
 # ---- slide 3 Opportunity
 s=S[2]; drop(s,{73}); heading(s,"Opportunity")
-qa=[("How different is it from other existing ideas?","Work we reviewed (TopoPID-VQA, PIDQA) asks topology questions on a stateless graph. Here valve state, check-valve direction and the legend change the answer, and every key is re-derived from the pixels."),
-("How will it solve the problem?","It generates unlimited diagrams, asks balanced isolation questions, verifies each answer independently, and reports twin metrics and named misreadings for any model."),
-("USP of the proposed solution","A checked answer key (1131 P&ID + 1346 single-line tasks, all agree), one-symbol and legend-flip twins, mutation-tested verifier (176 + 2792 checks). In the real run, the small model gave the same answer to both twins on 90-100% of pairs. One command, no API key.")]
-y=1.3
-for q,a in qa:
-    tb(s,0.31,y,8.5,1.15,[(q,14,{'head':True,'color':BLUE}),(a,12,{'before':3})]); y+=1.18
+tb(s,0.31,1.3,8.5,1.1,[("Valve state, check-valve direction and the legend change the answer, and every key is re-derived from the pixels. Earlier work we read asks topology questions on a stateless graph.",18,{'head':True,'color':BLUE})])
+bul=[("Unlimited seeded diagrams","P&ID and single-line, 3 palettes"),("Checked answer key","1131 + 1346 tasks, mutation-tested"),("Twins show who reads the picture","small model: same answer to both twins on 90-100% of pairs")]
+for i,(h,t) in enumerate(bul):
+    y=2.6+i*0.72; box(s,0.31,y,8.5,0.62,fill=CARD,line=None)
+    tb(s,0.31,y,8.5,0.62,[(h,13,{'head':True,'color':ORG}),(t,12,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.15)
 tb(s,0.31,4.72,8.5,0.25,[("Prior work read via poster and abstract only (docs/ORIGINALITY_RESEARCH.md). No “first benchmark” claim.",9.5,{'color':GREY})],margin=0.02)
 
 # ---- slide 4 Features
@@ -159,12 +158,13 @@ tb(s,0.31,3.55,8.5,1.2,[("Paid-API cost per run was not measured (free tier only
 
 # ---- slide 10 requirements + demo
 s=S[9]; drop(s,{122}); heading(s,"Add as per the requirements of the hackathon:")
-rows=[("Runnable source code","GitHub repo with setup instructions"),("Sample task packages","samples/v1 (740 tasks), samples/v2 (1131)"),("Validation test logs","docs/VALIDATION.md"),("Technical documentation","README, docs/TECHNICAL_EXPLANATION.md"),("Live working prototype demonstration","real runs, right")]
+rows=[("Runnable source code","GitHub repo with setup instructions"),("Sample task packages","samples/v1 (740 tasks), samples/v2 (1131)"),("Validation test logs","docs/VALIDATION.md"),("Technical documentation","README, docs/TECHNICAL_EXPLANATION.md"),("Live working prototype demonstration","real runs: report at right, demo.sh")]
 for i,(a,b) in enumerate(rows):
     y=1.3+i*0.62; box(s,0.31,y,3.95,0.56,fill=CARD,line=None)
     tb(s,0.31,y,3.95,0.56,[(a,11.5,{'head':True,'color':BLUE}),(b,10.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.1)
-pic(s,'report_still.png',4.45,1.3,w=4.4)
-tb(s,4.45,4.45,4.4,0.5,[("Real run: Gemini flash-lite on 238 tasks, report as generated (macro 0.407, parse rate 1.0). demo.sh, no key: verifier 25/25",9.5,{'color':GREY})],margin=0.02)
+pic(s,'report_crop.png',4.55,1.3,w=2.95)
+tb(s,7.6,1.3,1.3,2.9,[("Twins, same report: both correct 0.0 on all four twin types; image-insensitive 0.90 to 1.00.",10.5,{'bold':True,'color':ORG})],margin=0.02)
+tb(s,4.55,4.45,4.3,0.5,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, parse rate 1.0. demo.sh, no key: verifier 25/25",9.5,{'color':GREY})],margin=0.02)
 tb(s,0.31,4.45,4.0,0.5,[("Pending: walkthrough video, human check, multi-model runs",10.5,{'bold':True,'color':ORG})],margin=0.02)
 
 # ---- appendix slides (after closing)

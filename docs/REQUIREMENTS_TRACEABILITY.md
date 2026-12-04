@@ -1,10 +1,10 @@
 # Track 2 (Visual Task Factory): requirement -> where it is in this project
 
 **Sources actually held (nothing below is from memory):**
-- S1 `docs/REQUIREMENTS.md`: Track 2 problem statement as PARAPHRASED R1-R6, from https://hack2skill.com/event/innodata, public page, verified 2026-11-13 23:40 IST. The verbatim official wording is NOT stored in the repo; `monitoring/snapshots/2026-11-13_event.json` keeps structured summaries (track2_eval, track2_submit, rules). A re-fetch on 2026-12-04 returned only an empty JavaScript shell, so verbatim text could not be re-checked today: **"source nahi mila" for verbatim wording.**
+- S1 `docs/REQUIREMENTS.md`: Track 2 problem statement as PARAPHRASED R1-R6, from https://hack2skill.com/event/innodata, public page, verified 2026-11-13 23:40 IST. The verbatim wording is stored below ('Official Track 2 text', read by Mohit 2026-12-04); this paraphrase predates it; `monitoring/snapshots/2026-11-13_event.json` keeps structured summaries (track2_eval, track2_submit, rules). My own re-fetch on 2026-12-04 returned only an empty JavaScript shell; the verbatim text comes from Mohit's reading of the page.
 - S2 snapshots `2026-11-14_dashboard.json` (submission form fields) and `2026-12-03_event_dashboard.json`.
 - S3 organiser e-mail clarifications of 2026-11-14 (Hack2skill support), recorded in S1.
-- S5 **Official page read live by Mohit in Chrome, 2026-12-04 20:58 IST** (https://hack2skill.com/event/innodata), relayed to me in chat, not fetched by me (my own fetch returned an empty shell). It states: Team Size 1-4, "solo or teams of up to 4"; deadline 6 December 2026 11:59 PM IST. Track 2 text as relayed: pipeline for synthetic images and visual questions with verified answers, plus a testing framework showing strengths and weaknesses of multimodal AI. Submit: working solution, source code, setup instructions, sample outputs, validation evidence, brief technical explanation. This confirms R1-R6 and C1-C4 in substance; verbatim wording is still not stored in the repo.
+- S5 **Official page read live by Mohit in Chrome, 2026-12-04 20:58 IST** (https://hack2skill.com/event/innodata), relayed to me in chat, not fetched by me (my own fetch returned an empty shell). It states: Team Size 1-4, "solo or teams of up to 4"; deadline 6 December 2026 11:59 PM IST. Track 2 text as relayed: pipeline for synthetic images and visual questions with verified answers, plus a testing framework showing strengths and weaknesses of multimodal AI. Submit: working solution, source code, setup instructions, sample outputs, validation evidence, brief technical explanation. This confirms R1-R6 and C1-C4 in substance; verbatim wording is now stored in the section 'Official Track 2 text' below.
 - S4 organiser deck template "Innodata | IDEA SUBMISSION" (uploaded file) and the user's list of its 11 slide headings.
 
 | # | Requirement (source) | Where in the project | Status | Notes |
@@ -37,6 +37,36 @@
 | X2 | 100-200 tasks per model is acceptable (S3) | 238 tasks on flash-lite, subsets elsewhere | done | |
 | X3 | Template deck, 11 slides (S4) | deck (11 main + 6 appendix) | done | exact 11th heading unconfirmed |
 
-**Outside the problem statement?** Nothing we built contradicts it. Additions beyond what it asks: a second image family (single-line diagrams), the optional robust reader, mutation tests, Docker/CI. They do not replace any requirement; the main story stays one family (P&ID) with SLD as evidence of reuse.
+## Official Track 2 text (verbatim, as read by Mohit on the event page)
+
+**Source: event page https://hack2skill.com/event/innodata, read 2026-12-04 (Chrome, by Mohit; pasted into the chat and copied here as given. I did not fetch it myself: my own fetch returned an empty page shell).**
+
+> AI models can describe pictures, read charts, and answer visual questions — but how accurately do they understand what they're seeing? Create a system that generates visual tasks and uses independently verified answers to evaluate AI models.
+
+**What You'll Build**
+- A pipeline that generates synthetic images and visual questions.
+- Verified answers to evaluate model responses.
+- A testing framework that reveals where multimodal AI succeeds or struggles.
+
+**Submit:** "Submit a working AI solution for your chosen challenge, along with source code, setup instructions, sample outputs, validation evidence, and a brief technical explanation via your Participant Dashboard."
+
+**Criteria:** Working Implementation 25 %, Accuracy & Validation 25 %, Meaningful Variation 20 %, Originality & Engineering 15 %, Practical Impact & Clarity 15 %.
+
+**Team size:** 1-4. **Deadline:** 6 Dec 2026, 11:59 PM IST.
+
+### Where each official line lives in the project
+| Official line | Project location | Status |
+|---|---|---|
+| Pipeline that generates synthetic images and visual questions | `python -m isofactory generate`, `isofactory/{generator,render,questions}.py`, `tools/sld_build.py` | done |
+| Verified answers to evaluate model responses | graph solver + pixel checker (`verify_raster.py`, `verify_sld.py`), second checker `verify_b.py`; docs/VALIDATION.md | done; human check pending |
+| Testing framework that reveals where multimodal AI succeeds or struggles | `isofactory/evaluate.py`, report with twins and misreading attribution; docs/MODEL_EXPERIMENTS.md | done; one small-model run only |
+| Source code | GitHub repo | done |
+| Setup instructions | README (3 commands), Dockerfile | done |
+| Sample outputs | samples/v1, v2, sld, sld2, sld3; results/ | done |
+| Validation evidence | docs/VALIDATION.md, MUTATION_EVIDENCE.md, tests, CI | done |
+| Brief technical explanation | docs/TECHNICAL_EXPLANATION.md | done |
+| Participant Dashboard submission, deck, video | deck PDF done; video and final submit pending (Mohit) | open |
+
+**Outside the problem statement?** Nothing we built contradicts it. Additions beyond what it asks: a second image family (single-line diagrams), the optional robust reader, mutation tests, Docker/CI. They do not replace any requirement; the main story is P&ID, with single-line diagrams as evidence of reuse.
 
 **Project problem statement ke andar hai: haan**, because R1-R6 are each addressed (R1-R3 done, R4-R6 partly or half). The gaps that remain are evidence gaps (human check, multi-model runs, video), verbatim-text storage (the team-size rule is not a risk: solo is allowed), not scope problems.

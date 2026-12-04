@@ -1,7 +1,35 @@
-# Honest self-evaluation — 2026-12-03 (before real-model results)
+# Self-evaluation: current scorecard (2026-12-04, late night)
+
+Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & Validation 25, Meaningful Variation 20, Originality & Engineering 15, Practical Impact & Clarity 15. Older scorecards are kept unchanged under **History** at the bottom.
+
+## Jury criteria (my estimate; the jury decides)
+| Criterion | Max | Now | Target | Missing |
+|---|---|---|---|---|
+| Working Implementation | 25 | 23.0 | 24.4 | demo video; nothing else runs-wise (CI green: Docker build, fresh clone, 54 tests) |
+| Accuracy & Validation | 25 | 22.5 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1122/1131, not 100 %; both checkers share an author and the public legend |
+| Meaningful Variation | 20 | 19.3 | 19.5 | a third domain (not built); parallel trains and nested isolation topologies |
+| Originality & Engineering | 15 | 13.6 | 15 | prior work read only in part; no real scans |
+| Practical Impact & Clarity | 15 | 12.1 | 15 | video; no real user; no human-check result on the slides |
+| **Total** | 100 | **90.5** | | |
+
+## Own scores per artifact (out of 10)
+| Artifact | Score | Why not 9+ / what holds it |
+|---|---|---|
+| Code | 9.0 | at 9; 10 would need the third domain, a 100 % second checker, and a model run on the single-line domain |
+| Docs | 9.1 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
+| Deck | 8.9 | numbers current and slides 3 and 10 fixed; held back by no video, no human-check or user evidence slide, a sparse wireframe slide (6) and small pictures on a few slides |
+
+## What only Mohit can do
+Demo video, the 28-task human check (`human_check_v2.html`), the Gemini key decision (no key in any file), making the repository public if wanted, final submission on the Participant Dashboard.
+
+---
+
+# History
+
+## Honest self-evaluation — 2026-12-03 (before real-model results)
 Rule: nothing is submitted while any criterion is < 9/10. Scores below are the author's own estimate, not a prediction of jury scores.
 
-## A. Public-page rubric
+### A. Public-page rubric
 | Criterion (weight) | Score | Why not higher | Fix path |
 |---|---|---|---|
 | Working Implementation (25) | 8.0 | No live API run yet; Dockerfile written but never built (no Docker daemon in my sandbox; clean-venv install + 34 tests pass, harness tested against a local fake API server) | Mohit runs `docker build`/`docker run`; one real model run |
@@ -10,26 +38,26 @@ Rule: nothing is submitted while any criterion is < 9/10. Scores below are the a
 | Originality & Engineering (15) | 8.0 | Prior art exists (TopoPID-VQA); novelty is the combination, claimed narrowly | land at least two planned additions |
 | Practical Impact & Clarity (15) | 6.0 | No deck, no demo video, no real findings on model strengths/weaknesses | needs real model results, then deck (11-slide template) + walkthrough video |
 
-## B. Report-doc rubric
+### B. Report-doc rubric
 | Criterion | Score | Note |
 |---|---|---|
 | Implementation & Repeatability | 8.0 | deterministic (cross-process test), key-free `scripts/demo.sh` (1 min), pipeline is automated; Docker untested |
 | Validity & Validation Evidence | 8.0 | 740/740 pixel agreement; 176/176 mutations (found and fixed a real bug); text-only leakage ≈ chance (permutation test); failure cases + manual fix documented |
 | Task Quality & Novelty | 7.5 | tasks are solvable only from the image per the verifier; single style limits variation |
 
-## Track 2 checklist
+### Track 2 checklist
 - Needs vision: text-only classifier on question text is not above a permutation null (results/v1/leakage_baseline.json). Blind-model check needs a key.
 - Image has sufficient evidence: pixel verifier answers 740/740 from pixels + question only (clean PNG).
 - Reference answer independent of evaluated model: yes (graph solver + pixel verifier; no model involved). Independent of the drawing convention: no — human check pending.
 - Strengths/weaknesses of frontier models: harness, attribution and pair metrics ready; **zero real findings**.
 
-## Below 9 (all of them) and what blocks each
+### Below 9 (all of them) and what blocks each
 1. Impact & clarity 6.0 — blocked on API key (results) → deck/video.
 2. Variation 7.0 — not blocked; ~1 day of work.
 3. Task quality 7.5, Implementation 8, Validation 8, Originality 8 — partly blocked on key / Docker build / a person.
 
 
-## Update 2026-12-03 (late): v2 profile built without any API key
+### Update 2026-12-03 (late): v2 profile built without any API key
 Added locked valves (orange lock square; locked valves excluded from operable cut sets), double block isolation (min-cost path), legend-flip twins (byte-identical image, inverted legend, answer flips), pair_dbb. Evidence: samples/v2 = 100 diagrams / 292 images / 1131 tasks, 1131/1131 pixel-verifier agreement; 49 tests pass (brute-force DBB check, lock add/remove pixel mutations, v1 layouts unchanged); text-only leakage not above chance.
 | Criterion | before | now | still missing |
 |---|---|---|---|
@@ -39,7 +67,7 @@ Added locked valves (orange lock square; locked valves excluded from operable cu
 Everything else unchanged. Nothing is at 9 yet.
 
 
-## Update 2026-12-04: real Gemini run, palettes, deck — scores against the 9/10 rule and the target points
+### Update 2026-12-04: real Gemini run, palettes, deck — scores against the 9/10 rule and the target points
 Evidence added: real run gemini-3.5-flash-lite on 238 tasks (0 API errors; image 0.407 / blind 0.472 / random 0.483); harness sanity check passed (image reaches the model as inline PNG; model reads all 8 equipment tags on 2 diagrams; parsing correct; image vs blind predictions differ on 97/238 tasks); second and third visual style (warm, blueprint) verified: samples/v2 **1131/1131**, mutation sweeps 85/85 per new palette; OCR voting fix found by the warm sweep; 49 tests pass, 2 skipped; 11-slide deck draft; video script + shot list; ORIGINALITY addendum (b).
 
 | Criterion (weight) | Own score /10 | Jury points (own estimate) | Target | What exactly is left |
@@ -56,7 +84,7 @@ Report-doc rubric: Implementation & Repeatability 8.5 (deterministic, automated,
 Honest status vs the rule "no criterion below 9": **nothing is at 9 yet**. The targets (24.4 / 24.8 / 19.5 / 15 / 15) are not reachable from here without the items in the last column: they need things I cannot do in this sandbox (Docker build, a human annotator, video recording) plus a stronger-model result. They are stated as targets, not as claims.
 
 
-## Gap table 2026-12-04: what exactly is needed per criterion, and how many points each item is worth (my estimates, not jury scores)
+### Gap table 2026-12-04: what exactly is needed per criterion, and how many points each item is worth (my estimates, not jury scores)
 Current own estimate ≈ 80/100 (21.3 / 20.0 / 17.0 / 12.0 / 9.8 on the weights 25/25/20/15/15).
 
 **Working Implementation (25) — now 21.3, target 24.4 (+3.1)**
@@ -101,7 +129,7 @@ Current own estimate ≈ 80/100 (21.3 / 20.0 / 17.0 / 12.0 / 9.8 on the weights 
 Honest summary: items marked "me" add roughly +5 points in total; the rest depend on Mohit, a Docker host, a second annotator or model quota. Reaching every target is not possible from here.
 
 
-## Update 2026-12-04 (night): README hook, VALIDATION.md, deck in the organiser order
+### Update 2026-12-04 (night): README hook, VALIDATION.md, deck in the organiser order
 Done: README opens with a 30-second what/why/how-to-run block, an example diagram with its twin and verified answers; `docs/VALIDATION.md` collects the evidence in one place (1131/1131, 740/740, mutation 176/176 + 85/85 + 85/85, twins, text-only baseline, perturbations, human-check table left EMPTY); deck is now 11 main slides in the organiser's order (Team/Problem/Leader, Brief, Opportunity/USP, Features, Process flow, Wireframes, Architecture, Technologies, Cost, Live prototype demo with the first finding, Requirements/links; exact title of the 11th to be confirmed from the dashboard) plus a 6-slide appendix.
 New honest finding while writing VALIDATION.md: re-running the text-only leakage test on the regenerated samples/v2 (200 permutations) shows **whatif marginally above the null (0.634 vs 0.624, n=93)**; 10 of 11 families are not. It is reported in VALIDATION.md and on the requirements slide, not hidden. Not yet fixed: next step is to inspect which text/structure features carry it and rebalance.
 
@@ -117,7 +145,7 @@ New honest finding while writing VALIDATION.md: re-running the text-only leakage
 What would move Accuracy most, in order: (1) the human check filled from the scorer (+2.0 if ≥ 95% agreement; also settles whether the shared drawing standard is right); (2) fixing the whatif leakage and re-running the leakage test (+0.5); (3) re-running the classic mutation sweep after the OCR change (+0.5). What would move Impact most: a recorded walkthrough video (+2.0), a stronger-model profile with repeats (+1.8), the deck PDF export checked by eye (+0.7).
 
 
-## SCORECARD 2026-12-04 (after the template deck, leakage re-check, TopoPID-VQA full-text read, verify_all.sh, USE_CASES.md)
+### SCORECARD 2026-12-04 (after the template deck, leakage re-check, TopoPID-VQA full-text read, verify_all.sh, USE_CASES.md)
 Corrections made today: the whatif "leakage" was an artefact of the probe that adds plant-structure counts; with question text only, 0 of 11 families are above the null (whatif 0.516). Task interface link on the dashboard is https://www.harborframework.com/ (Harbor = Track 1 tool; reference only for us). Deck PDF = 1,014,075 bytes (≈ 1.0 MB, limit 5 MB).
 
 Jury points are my allocation of one estimate (21.6 / 20.3 / 17.0 / 12.5 / 11.3 = **82.7**) across the artefacts; the split is approximate. "Own" = my score out of 10 for the artefact itself.
@@ -139,7 +167,7 @@ What is left to the target, per artefact (points are my estimates):
 - **Video**: record the walkthrough from `docs/DEMO_VIDEO_SCRIPT.md` (+2.0 Impact, Mohit; no Docker/video asked for now).
 Unreachable from the sandbox alone: Docker build, human check, video, strong-model quota. Reaching every target is not possible without those.
 
-## SCORECARD 2026-12-04 (evening): after Docker CI, second domain (SLD), robustness work, deck appendices D/E
+### SCORECARD 2026-12-04 (evening): after Docker CI, second domain (SLD), robustness work, deck appendices D/E
 Supersedes the short "Update 4 Dec" note that stood here before (its jury numbers did not follow from the table above; this one does). All points are my estimates, not jury scores.
 
 What changed since 82.7: Docker CI is green on GitHub Actions (build + key-free demo with network off + pytest; it caught a real bug, a missing font in the image); classic mutation sweep re-run 176/176 after the OCR change; second domain (electrical single-line, different semantics) with 506 tasks, independent checker 506/506, pixel-edit mutation tests 1051/1051 (169 flipped an answer); robustness work is only partly positive (see below); deck gained Appendix D (SLD) and E (why it is new); README gained "who uses it and why".
@@ -164,7 +192,7 @@ Why not 9+ (what is left, and who can do it):
 - **Impact (-3.4):** no user evidence (no practitioner has used it), model results are small and one model family, no video, public release not decided.
 Own-score 9+ is reached for none of the artefacts; the remaining gaps are mostly outside what the sandbox alone can do.
 
-## Per criterion: exactly what is missing to the target, and who can do it (2026-12-04, evening)
+### Per criterion: exactly what is missing to the target, and who can do it (2026-12-04, evening)
 "Sandbox" = I can do it here; "Mohit" = needs a human decision, a key, or a recording.
 
 | Criterion | Now -> target | Missing item | Sandbox | Mohit / video |
@@ -176,7 +204,7 @@ Own-score 9+ is reached for none of the artefacts; the remaining gaps are mostly
 | Impact | 11.6 -> 15 | video (+2.0); one practitioner or reviewer who used it; two or more models with repeats; public release | model runs need a key; release needs approval | video, user evidence, release |
 Not reachable from the sandbox alone: human check, video, key, user evidence. I do not expect every target to be reached.
 
-## SCORECARD 2026-12-04 (late evening, after fresh-clone CI, both-domain validation summary, 60-second judge slide, demo GIF)
+### SCORECARD 2026-12-04 (late evening, after fresh-clone CI, both-domain validation summary, 60-second judge slide, demo GIF)
 Changes since 86.9: CI now also clones fresh, installs, runs the one-command demo + report and the SLD domain end to end (green); README quickstart is 3 commands; no hardcoded paths outside the deck builder's template argument; VALIDATION.md has both domains in one table and states robust mode is default-off; deck gained a 60-second summary slide and real numbers on Brief/Opportunity; docs/img/pipeline_demo.gif made from real files (raw material for the video, not a video).
 
 | | Own /10 | Working /25 | Accuracy /25 | Variation /20 | Originality /15 | Impact /15 | Jury total |
@@ -190,7 +218,7 @@ Changes since 86.9: CI now also clones fresh, installs, runs the one-command dem
 
 Robust mode: partial 67-task table in VALIDATION.md (noise rows still arriving): it helps on gaussian noise (about 31 vs 19 tasks), hurts on 1-degree rotation and non-classic blur; still off by default, no Variation credit. The per-criterion table above lists what is missing and who can do it. All numbers are my estimates.
 
-## SCORECARD 2026-12-04 (night): SLD v2 topologies, checker bug found by mutation, robust mode v3 (rows partly pending)
+### SCORECARD 2026-12-04 (night): SLD v2 topologies, checker bug found by mutation, robust mode v3 (rows partly pending)
 What changed since 87.8: samples/sld2 (458 tasks, 3-bus chain with two ties, bypass isolators): checker 458/458, mutation 953/953; the mutation run found a real checker bug (forced-open vs toggle) and a mutation-tool bug, both fixed; v1 SLD re-verified 506/506; robust verifier v3 fixes blur (plain 34 of 67, robust 56) and tilt regressions, still mixed (JPEG no gain, small rotation slightly worse, noise partly better; salt-and-pepper and scan rows pending). Not done: third domain (HVAC/fire-water), ring/cross-tie and parallel-train topologies.
 
 | Criterion | Before (87.8 card) | Now | Target | Missing (kami) |
