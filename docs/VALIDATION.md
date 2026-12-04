@@ -84,3 +84,18 @@ Sources: results/v2/*, results/v1/mutation_sweep_*.json, samples/sld/validation_
 
 ## Default behaviour of the robust mode
 `robust=False` is the default everywhere (verify_all.sh, evaluate, demo, CI); the numbers in the tables above for clean images are from the default mode. Robust mode is opt-in, and per the tables it hurts on small rotations and non-classic blur, so it is documented as experimental, not as a feature of the answer key.
+
+## Robustness, final configuration ("v3": gated sharpening/median, no deskew below 1.5 degrees) — rows that have finished
+67 tasks, 6 plants, 3 palettes. Raw: results/v2/verifier_robustness4.json and verifier_robustness4b.json (the run continues in the background; rows not listed as numbers are pending, nothing is estimated). Earlier configuration (table above) is kept for the record: it was worse on blur and 1-degree rotation.
+
+| degradation | plain | robust v3 | note |
+|---|---|---|---|
+| none (clean) | 67/67 | 67/67 | no harm |
+| blur 1.0 px | 34/67 | **56/67** | fixed by detecting blur and sharpening; was 30/67 before |
+| JPEG q40 | 30/67 | 30/67 | no gain |
+| rotation 1 deg | 65/67 | 62/67 | slightly worse than plain (was 41/67 before) |
+| gaussian noise 25, seed 0 | 20/67 | **31/67** | gain; seeds 1 and 2 pending in this configuration |
+| salt-and-pepper 1% (3 seeds) | pending | pending | |
+| combined scan (3 seeds) | pending | pending | |
+
+Reading so far: robust v3 helps on blur and on gaussian noise, ties on JPEG, and is a little worse than plain on small rotation. Even where it helps it is far from clean accuracy (56/67 on blur, 31/67 on noise). It stays default-off; the answer key never depends on it.
