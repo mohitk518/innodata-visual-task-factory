@@ -17,7 +17,7 @@ Pixels are edited so the drawn topology changes; the same change is applied inde
 | warm (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
 | blueprint (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
 Non-vacuous: mutations changed an answer in 23 / 29 / 10 of the classic cases (erase / close / join) and 11 / 8 / 4 in each new palette. Bugs the sweeps found and we fixed: the verifier bridged any vertical gap (9/60 failures first), and an OCR single-threshold misread (warm). The classic sweep was re-run after the OCR-voting change: erase 60/60, close 60/60, join 56/56 (176/176 verifier flips as predicted; results/v1/mutation_sweep_classic_rerun.json).
-Also tested: lock add/remove pixel mutations, brute-force check of the double-block solver, cross-process determinism (`pytest`: 49 passed, 2 skipped).
+Also tested: lock add/remove pixel mutations, brute-force check of the double-block solver, cross-process determinism (`pytest`: 54 passed, 2 skipped).
 
 ## 3. Twins (the answer must depend on the picture)
 `pair_state`, `pair_check`, `pair_dbb`: images differ in exactly one symbol and the answer flips. `pair_legend`: the image is byte-identical and only the legend text changes (hollow = CLOSED), so the answer flips. In samples/v2: 190 + 104 + 90 + 176 = 560 pair tasks (twin answers always one yes and one no).
@@ -40,7 +40,7 @@ Kit: `human_check_v2.html` (28 tasks, at least 2 per family). Scoring: `python t
 No agreement figure may be quoted anywhere until this table is filled from the scorer's output.
 
 ## 7. Known limits
-Renderer and verifier share one public drawing standard (`spec.py`); only a human check can test that standard itself. Synthetic diagrams, one domain, three palettes. Verifier not robust to JPEG or scaling.
+Renderer and verifier share one public drawing standard (`spec.py`); only a human check can test that standard itself. Synthetic diagrams, two domains (P&ID, single-line), three palettes. Verifier not robust to JPEG or scaling.
 
 ## Robustness to scan-like degradations (small sample, honest)
 Sample: first 2 plants of samples/v2 = 21 tasks (tools/verifier_robustness2.py; raw: results/v2/verifier_robustness2.json). Clean images: 67/67 plain and robust on a 6-plant sample. "plain" = default verifier, "robust" = optional `robust=True` (3x3 median + palette snap for geometry, OCR from original pixels).
@@ -80,6 +80,8 @@ Reading: the optional robust mode currently helps only in narrow cases and hurts
 | P&ID (samples/v2, 11 families, 3 palettes) | 1131 | 1131/1131 | classic 176/176, warm 85/85, blueprint 85/85 |
 | Electrical single-line v1 (samples/sld, 5 families + 2 twin types) | 506 | 506/506 (re-verified after the checker fix) | 1051/1051 (repaint 358, cut 339, short 354; 169 checks changed the answer) |
 | Electrical single-line v2 (samples/sld2: 3-bus chain with two ties, bypass isolators) | 458 | 458/458 | 953/953 (repaint 323, cut 308, short 322; 164 changed the answer); the first run was 945/953 and exposed a real checker bug and a mutation-tool bug, both fixed (docs/SLD_DOMAIN.md) |
+| Electrical single-line v3 (samples/sld3: ring main, polyline geometry) | 382 | 382/382 (first run 379/382, tag-crop bug fixed) | 788 / 788 (repaint, cut, short; 127 changed the answer) |
+| **Single-line total** | **1346** | **1346/1346** | **2792/2792** (1051 + 953 + 788) |
 Sources: results/v2/*, results/v1/mutation_sweep_*.json, samples/sld/validation_report.json, results/v2/sld_mutation.json; reproduce with scripts/verify_all.sh and tools/sld_verify.py / tools/sld_mutation.py. The checker and the key were written by the same author (shared misreading of the rules is possible); the human check (28 P&ID tasks) is still to be done and does not cover SLD.
 
 ## Default behaviour of the robust mode
