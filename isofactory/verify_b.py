@@ -194,14 +194,23 @@ class CheckerB:
             cy, cx = (sl[0].start + sl[0].stop) / 2, (sl[1].start + sl[1].stop) / 2
             for vi, v in enumerate(self.valves):
                 cand.append((np.hypot(cy - v["c"][0], cx - v["c"][1]), i, vi, sl))
-        for dist, i, vi, sl in sorted(cand, key=lambda t: t[0]):
-            if i in taken or self.valves[vi]["tag"] is not None or dist > 70:
-                continue
-            taken.add(i)
-            tag = _read(self.rgb, self.bg, (sl[0].start - 2, sl[0].stop + 2, sl[1].start - 2, sl[1].stop + 2), r"(XV|HV|V|NRV)-\d+")
-            self.valves[vi]["tag"] = tag or None
-            if not tag:
-                self.warn.append("valve tag OCR failed")
+        # globally optimal word-to-valve assignment (a label can sit nearer to the neighbouring valve)
+        from scipy.optimize import linear_sum_assignment
+        wid = sorted({c[1] for c in cand})
+        if wid and self.valves:
+            slc = {c[1]: c[3] for c in cand}
+            cost = np.full((len(wid), len(self.valves)), 1e6)
+            for dist, i, vi, sl in cand:
+                if dist <= 70:
+                    cost[wid.index(i), vi] = dist
+            for r, c in zip(*linear_sum_assignment(cost)):
+                if cost[r, c] >= 1e6:
+                    continue
+                sl = slc[wid[r]]
+                tag = _read(self.rgb, self.bg, (sl[0].start - 2, sl[0].stop + 2, sl[1].start - 2, sl[1].stop + 2), r"(XV|HV|V|NRV)-\d+")
+                self.valves[c]["tag"] = tag or None
+                if not tag:
+                    self.warn.append("valve tag OCR failed")
         L = self.cls == CLASSES.index("lock")
         ll, ln = ndi.label(L, structure=np.ones((3, 3)))
         for i, sl in enumerate(ndi.find_objects(ll), 1):

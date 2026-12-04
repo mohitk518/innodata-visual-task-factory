@@ -130,3 +130,14 @@ The 10 remaining disagreements are all errors of B (A matches the stored answer 
 - **Comparison artefact, 1 task:** 02010-04 has the same valves as the stored answer but in a different order; as sets it agrees (1122 / 1131 set-level; the strict figure above is what the script reports).
 
 B is not tuned further. It reproduces 99.1 % of stored answers from a separate implementation; both checkers share one author and the public legend.
+
+### Checker B, second fix: tag assignment (same day)
+
+Plant 02017: B had swapped the tags of two neighbouring valves (HV-104, HV-109), so the lock square landed on the wrong one. Cause: greedy nearest-label matching, while the renderer can place a label nearer the neighbouring valve. Fix: one global assignment (Hungarian, scipy) of tag words to valves, distance <= 70 px. Full 1131 rerun (`results/v2/checker_b_agreement.json`; the run before this fix is kept as `checker_b_agreement_after_bridge_fix.json`):
+
+| Pair | Bridge fix only | + tag assignment |
+|---|---|---|
+| B vs stored answers | 1121 / 1131 | **1122 / 1131 (99.2 %)** |
+| A vs B | 1121 / 1131 | 1122 / 1131 |
+
+Remaining 9, all errors of B (A is right each time): OCR failures of equipment or valve tags 7 (plants 02038 x3, 02067 x3, 02068 x1); 02066-05 where B does not detect one open ball valve (XV-6; 11 of 12 valves found), so its valve list lacks it, cause of the miss not investigated; 02010-04 has the right valves in a different order (set-equal, so 1123 / 1131 as sets). No further tuning: honest number stays 1122 / 1131.

@@ -75,7 +75,7 @@ Electrical single-line diagrams (breakers, isolators, earth switches; `docs/SLD_
 |---|---|---|
 | Main pixel checker vs stored answers, P&ID | 1131 / 1131 (v2), 740 / 740 (v1) | docs/VALIDATION.md |
 | Main pixel checker, single-line diagrams | v1 506 / 506, v2 458 / 458, v3 (ring) 382 / 382 | docs/SLD_DOMAIN.md |
-| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1121 / 1131 on the last full run (99.1 %); all misses are B's own errors; rerun after a tag-assignment fix is noted in VALIDATION.md | docs/VALIDATION.md |
+| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1122 / 1131 (99.2 %); all 9 misses are B's own errors (OCR 7, one missed valve, one ordering) | docs/VALIDATION.md |
 | Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD v1 1051 / 1051, v2 953 / 953, v3 788 / 788 | docs/MUTATION_EVIDENCE.md, results/v2/ |
 | Robustness to scans (optional robust mode, default off) | clean images exact; blur, salt-and-pepper, full scan are only partly recovered | docs/VALIDATION.md, section on robustness |
 
