@@ -46,6 +46,9 @@ def _mutate(plant, img, kind, rng):
     if kind == "cut":
         e = rng.choice(plant["edges"]); g = e["geom"]; h = sld.DEV // 2
         pos = sld._positions(e)
+        if g["o"] == "poly":      # the ring: cut only on the straight run that carries the devices
+            (qx0, qy0), (qx1, qy1) = g["pts"][g["dev_on"]], g["pts"][g["dev_on"] + 1]
+            g = {"o": "v", "x": qx0, "y0": min(qy0, qy1), "y1": max(qy0, qy1)}
         if g["o"] == "v":
             anchors = [g["y0"]] + [v for _, v in pos for v in (v - h, v + h)] + [g["y1"]]
         else:

@@ -1,0 +1,40 @@
+# Track 2 (Visual Task Factory): requirement -> where it is in this project
+
+**Sources actually held (nothing below is from memory):**
+- S1 `docs/REQUIREMENTS.md`: Track 2 problem statement as PARAPHRASED R1-R6, from https://hack2skill.com/event/innodata, public page, verified 2026-11-13 23:40 IST. The verbatim official wording is NOT stored in the repo; `monitoring/snapshots/2026-11-13_event.json` keeps structured summaries (track2_eval, track2_submit, rules). A re-fetch on 2026-12-04 returned only an empty JavaScript shell, so verbatim text could not be re-checked today: **"source nahi mila" for verbatim wording.**
+- S2 snapshots `2026-11-14_dashboard.json` (submission form fields) and `2026-12-03_event_dashboard.json`.
+- S3 organiser e-mail clarifications of 2026-11-14 (Hack2skill support), recorded in S1.
+- S4 organiser deck template "Innodata | IDEA SUBMISSION" (uploaded file) and the user's list of its 11 slide headings.
+
+| # | Requirement (source) | Where in the project | Status | Notes |
+|---|---|---|---|---|
+| R1 | Choose an image family and a visual-understanding problem with practical impact (S1) | P&ID isolation / LOTO (docs/USE_CASES.md, deck slides 2-3); second family: electrical single-line (docs/SLD_DOMAIN.md, deck App. D) | done | no real-plant evidence; synthetic only |
+| R2 | Automated pipeline: synthetic images, questions, verifiable reference answers (S1) | `python -m isofactory generate`, isofactory/{generator,render,questions,solver}.py, tools/sld_build.py, `sh scripts/demo.sh`; CI green | done | |
+| R3 | Explain application, why errors matter, how synthetic examples represent the visual challenges (S1) | docs/TECHNICAL_EXPLANATION.md, docs/USE_CASES.md, deck slides 2-4 | done | claims limited to synthetic drawings |
+| R4 | Every task needs visual understanding; image has sufficient evidence (S1) | state/legend-flip twins; text-only leakage test (0 of 11 families above null); blind baseline in docs/MODEL_EXPERIMENTS.md | partly | the real blind run (0.472) was not below the image run (0.407): reported, not hidden |
+| R5 | Reliable checking; reference answers validated independently of the evaluated model (S1) | solver + pixel checker A: 1131/1131 (P&ID), 506/506 + 458/458 (SLD); mutation 176/176, 1051/1051, 953/953; strict JSON scoring; docs/VALIDATION.md | partly | human check of 28 tasks pending (Mohit); checker B (second implementation) running; checkers and keys share one author |
+| R6 | Evaluate frontier multimodal models; investigate strengths and weaknesses (S1) | scripts/run_eval.sh, docs/MODEL_EXPERIMENTS.md, results/v2/REPORT_*.md | half | one small model (Gemini flash-lite, 238 tasks), a few think/strong-model subsets; no multi-model frontier comparison (no quota/key) |
+| E1 | Implementation 25%: runs end to end, reusable beyond one example (S1/S2) | as R2; Docker + fresh-clone CI | done | |
+| E2 | Validity 25%: visual dependence, sufficient evidence, independent verification (S1/S2) | as R4, R5 | partly | |
+| E3 | Variation 20%: vary visual relationships / reasoning (S1/S2) | 11 P&ID families, 3 palettes, SLD v1-v3 topologies, twins | done (more possible) | robust-to-scan reading is mixed, not a requirement |
+| E4 | Originality 15%: design choices, scope, resources, honest limitations, quality of findings (S1/S2) | docs/ORIGINALITY_RESEARCH.md, VALIDATION.md limits, SELF_EVALUATION.md | partly | TopoPID-VQA read only in part |
+| E5 | Impact 15%: application, why errors matter, scoring separates right from wrong, demo clarity (S1/S2) | docs/USE_CASES.md, deck slide 10, docs/img/pipeline_demo.gif | partly | no video yet; no real user |
+| C1 | Runnable code with setup/run instructions (S1) | README quick start (3 commands), Dockerfile | done | |
+| C2 | Sample outputs judges can inspect (S1) | samples/v1, v2, sld, sld2 (sld3 in progress), results/ | done | |
+| C3 | Validation evidence: tests and results (S1) | tests/ (pytest, CI), docs/VALIDATION.md, MUTATION_EVIDENCE.md | done | |
+| C4 | Technical explanation incl. reused components, manual steps, limitations (S1) | docs/TECHNICAL_EXPLANATION.md | done | refresh when checker B and SLD v3 are final |
+| C5 | Demo where scoring separates right from wrong (S1) | `sh scripts/demo.sh` (always-yes 0.38 vs pixel-verifier 1.0), pipeline_demo.gif | half | demo VIDEO not made (planned for tomorrow) |
+| C6 | No API keys or secrets in the submission (S1) | docs/SECURITY_AUDIT.md; key only via env var | done | the Gemini key was pasted in chat once; rotate it |
+| F1 | Form: prototype brief <= 1024 chars (S2) | docs/SUBMISSION_DRAFT.md | half | draft; re-count characters before submitting |
+| F2 | Form: technology stack <= 1024 chars (S2) | docs/SUBMISSION_DRAFT.md | half | draft |
+| F3 | Form: GitHub PUBLIC repository link (S2) | repo mohitk518/innodata-visual-task-factory | to confirm | an unauthenticated clone worked on 2026-12-04, so it is currently readable by anyone; Mohit decides if that is intended |
+| F4 | Form: demo video link (S2) | none | nahi | tomorrow, with Mohit |
+| F5 | Form: solution deck PDF <= 5 MB (S2) | deck/IsoFactory_Innodata_IDEA_SUBMISSION.pdf, ~1.07 MB, 17 pages | done | |
+| T1 | Team of 3-4 members, 18+, solo not accepted; team formation closes Sun 6 Dec 4:06 PM IST (S1) | we are a solo team "IsoFactory" (leader Mohit Katara) | **risk** | outside the code; Mohit must confirm eligibility with the organiser |
+| X1 | Own API keys / free tiers / open-source models allowed; document every model/library/tool (S3) | docs/MODEL_EXPERIMENTS.md, TECHNICAL_EXPLANATION.md | done | |
+| X2 | 100-200 tasks per model is acceptable (S3) | 238 tasks on flash-lite, subsets elsewhere | done | |
+| X3 | Template deck, 11 slides (S4) | deck (11 main + 6 appendix) | done | exact 11th heading unconfirmed |
+
+**Outside the problem statement?** Nothing we built contradicts it. Additions beyond what it asks: a second image family (single-line diagrams), the optional robust reader, mutation tests, Docker/CI. They do not replace any requirement; the main story stays one family (P&ID) with SLD as evidence of reuse.
+
+**Project problem statement ke andar hai: haan**, because R1-R6 are each addressed (R1-R3 done, R4-R6 partly or half). The gaps that remain are evidence gaps (human check, multi-model runs, video), the team-size rule, and verbatim-text re-verification, not scope problems.

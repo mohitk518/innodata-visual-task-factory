@@ -52,10 +52,12 @@ ANSWER_INSTRUCTIONS = {
 def generate(seed: int, profile: str = "v1") -> dict:
     """profile v1: 1 or 2 buses (+dual-fed load). profile v2 adds a 3-bus chain with two bus ties and bypass isolators
     that run in parallel to a feeder's breaker chain (single-bus plants)."""
-    rng = random.Random(seed * 7919 + 13 + (1000003 if profile == "v2" else 0))
-    if profile == "v2":
+    rng = random.Random(seed * 7919 + 13 + {"v1": 0, "v2": 1000003, "v3": 2000003}[profile])
+    if profile in ("v2", "v3"):
         r = rng.random()
         nb = 1 if r < 0.25 else (2 if r < 0.55 else 3)
+        if profile == "v3" and r >= 0.3:
+            nb = 3 if r < 0.8 else 2
     else:
         nb = 2 if rng.random() < 0.7 else 1
     if nb == 3:
@@ -119,7 +121,10 @@ def generate(seed: int, profile: str = "v1") -> dict:
     if nb == 3:
         for (a_, b_), (x0, x1) in ((("BUS-A", "BUS-B"), (280, 350)), (("BUS-B", "BUS-C"), (550, 620))):
             edges.append({"a": a_, "b": b_, "devs": chain([[BR], [DS]]), "geom": {"o": "h", "y": BUS_Y, "x0": x0, "x1": x1}})
-    if profile == "v2" and nb == 1 and rng.random() < 0.7:
+    if profile == "v3" and nb == 3 and rng.random() < 0.8:      # ring main: BUS-C closes back onto BUS-A over the top
+        edges.append({"a": "BUS-C", "b": "BUS-A", "devs": chain([[BR], [DS, BR], [BR, DS]]), "tag_left": True,
+                      "geom": {"o": "poly", "pts": [[840, BUS_Y], [872, BUS_Y], [872, 12], [22, 12], [22, BUS_Y], [40, BUS_Y]], "dev_on": 1}})
+    if profile in ("v2", "v3") and nb == 1 and rng.random() < 0.7:
         feeders = [e for e in edges if e["b"].startswith("L-") and e["a"] == "BUS-A" and e["geom"]["x"] >= 140]
         for e in rng.sample(feeders, k=min(len(feeders), rng.choice([1, 2]))):
             x = e["geom"]["x"] - 26
@@ -206,6 +211,9 @@ def answer(plant, family, load, dev=None):
 def _positions(e):
     g, k = e["geom"], len(e["devs"])
     out = []
+    if g["o"] == "poly":
+        (x0, y0), (x1, y1) = g["pts"][g["dev_on"]], g["pts"][g["dev_on"] + 1]
+        return [(int(x0 + (x1 - x0) * (i + 1) / (k + 1)), int(y0 + (y1 - y0) * (i + 1) / (k + 1))) for i in range(k)]
     for i in range(k):
         f = (i + 1) / (k + 1)
         if g["o"] == "v":
@@ -238,6 +246,9 @@ def render(plant, path, legend="standard"):
             d.line([(cx - w // 2, l["box"][3] + 70 + 6 * k), (cx + w // 2, l["box"][3] + 70 + 6 * k)], fill=BLACK, width=3)
     for e in plant["edges"]:
         g = e["geom"]
+        if g["o"] == "poly":
+            d.line([tuple(q) for q in g["pts"]], fill=BLACK, width=3, joint="curve")
+            continue
         d.line([(g["x"], g["y0"]), (g["x"], g["y1"])] if g["o"] == "v" else [(g["x0"], g["y"]), (g["x1"], g["y"])], fill=BLACK, width=3)
 
     def device(x, y, dv, below=False, left=False):
