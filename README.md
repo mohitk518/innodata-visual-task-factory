@@ -22,7 +22,9 @@ pip install -r requirements.txt           # plus the tesseract binary (apt insta
 sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report
 ```
 
-**Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line + 90 ladder-logic tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1131 / 1131 (tuned on its own misses) and 1270 / 1270 on 120 fresh plants. **Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
+**Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line + 90 ladder-logic tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1131 / 1131 (tuned on its own misses) and 1270 / 1270 on 120 fresh plants. **Fresh-clone check (2026-12-05):** `pytest` 57 passed, 2 skipped; GitHub Actions Docker build + key-free run + pytest green on main (the Docker daemon is not available in my workspace, so the Docker run is evidenced by CI only).
+
+**Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
 
 | Diagram | Same diagram, one valve changed |
 |---|---|
@@ -42,7 +44,7 @@ sh scripts/demo.sh                        # generate -> pixel-verify -> baseline
 | Third domain: relay ladder logic (Boolean reasoning) | 90 / 90 tasks; mutation 1260 / 1260 | docs/LADDER_DOMAIN.md |
 | Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1131 / 1131 after two rounds of fixes on its own misses (so not held-out); **1270 / 1270 on 120 fresh plants** (and 270 / 270 on 25 earlier ones), each run once without changes | docs/VALIDATION.md |
 | Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792; ladder 1260 / 1260 | docs/MUTATION_EVIDENCE.md, results/v2/ |
-| Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper (3 seeds) 30-36 -> 56-61 of 67; combined-scan run still pending | docs/VALIDATION.md |
+| Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper (3 seeds) 30-36 -> 56-61 of 67; combined scan (3 seeds) 24-33 -> 29-30 of 67, mixed | docs/VALIDATION.md |
 
 **Pending, not done:** human check of 28 tasks (by a person, not by us); multi-model evaluation (one small model run only, 238 tasks); demo video. Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.
 

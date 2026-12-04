@@ -1,4 +1,4 @@
-# Self-evaluation: current scorecard (2026-12-05, after third domain and checker B round 3)
+# Self-evaluation: current scorecard (2026-12-05 ~03:00 IST, after Gemini report, robustness rows, submission text, video script)
 
 Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & Validation 25, Meaningful Variation 20, Originality & Engineering 15, Practical Impact & Clarity 15. Older scorecards are kept unchanged under **History** at the bottom.
 
@@ -6,18 +6,20 @@ Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & V
 | Criterion | Max | Now | Target | Missing |
 |---|---|---|---|---|
 | Working Implementation | 25 | 23.0 | 24.4 | demo video; nothing else runs-wise (CI green: Docker build, fresh clone, 57 tests) |
-| Accuracy & Validation | 25 | 23.1 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
-| Meaningful Variation | 20 | 19.5 | 19.5 | third domain (ladder logic) is small: 10 plants, 90 tasks, no model run; parallel trains and nested isolation not built |
-| Originality & Engineering | 15 | 14.0 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
-| Practical Impact & Clarity | 15 | 12.2 | 15 | video; no real user; no human-check result on the slides |
-| **Total** | 100 | **91.8** | | |
+| Accuracy & Validation | 25 | 23.2 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
+| Meaningful Variation | 20 | 19.6 | 19.5 | third domain (ladder logic) is small: 10 plants, 90 tasks, no model run; parallel trains and nested isolation not built |
+| Originality & Engineering | 15 | 14.1 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
+| Practical Impact & Clarity | 15 | 12.3 | 15 | video; no real user; no human-check result on the slides |
+| **Total** | 100 | **92.2** | | |
 
 ## Own scores per artifact (out of 10)
 | Artifact | Score | Why not 9+ / what holds it |
 |---|---|---|
 | Code | 9.1 | three domains, 57 tests, CI green; 10 would need model runs on the new domains and a larger held-out check of checker B |
-| Docs | 9.2 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
-| Deck | 9.0 (appendix E added for ladder logic) | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
+| Docs | 9.3 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
+| Deck | 9.0 (appendix G scan table added; appendix E added for ladder logic) | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
+
+Changes since the last scorecard: Gemini results are now inspectable in one HTML report (all 238 replies tied to prompt and image by cache key; call time, API model version and run commit were never recorded); robustness table is complete (combined scan is mixed: 24-33 plain vs 29-30 robust of 67); counted submission text and a video script exist; fresh-clone pytest passes and CI Docker is green. Nothing here adds model evidence beyond the one small run, so Accuracy and Impact move only a little.
 
 ## What only Mohit can do
 Demo video, the 28-task human check (`human_check_v2.html`), the Gemini key decision (no key in any file), making the repository public if wanted, final submission on the Participant Dashboard.

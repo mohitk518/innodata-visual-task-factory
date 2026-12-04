@@ -80,8 +80,8 @@ tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GR
 
 # ---- slide 2 Brief
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
-bul=["Two domains: P&ID and electrical single-line diagrams","Asks lock-out / isolation questions in 11 families","Twin images flip the answer with one symbol","Every answer re-derived from the pixels alone","One command, no API key, no manual fixes"]
-tb(s,0.31,1.35,4.9,3.4,[("• "+b,15,{'before':9}) for b in bul])
+bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1270/1270 on fresh plants (same author, public legend)","One command, no API key, no manual fixes"]
+tb(s,0.31,1.35,4.9,3.4,[("• "+b,13,{'before':7}) for b in bul])
 for i,(n,l) in enumerate([("1131 + 1346 + 90","tasks, pixel verifier = key (3 domains)"),("176 + 2792 + 1260","pixel-edit mutation checks (3 domains)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
     y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
     tb(s,5.5,y,3.3,1.0,[(n,26,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'color':GREY,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
@@ -200,7 +200,7 @@ rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("74
 for i,(n,l) in enumerate(rows):
     y=1.25+i*0.66; box(b,0.31,y,2.5,0.58,fill=CARD,line=None); tb(b,0.31,y,2.5,0.58,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.58,[(l,12,{})],anchor=MSO_ANCHOR.MIDDLE)
-tb(b,0.31,4.7,8.5,0.6,[("Robustness, optional mode (default off), 67 tasks, plain vs robust: clean 67/67 both; blur 34 vs 56; JPEG q40 30 vs 30; rotation 1 deg 65 vs 62; Gaussian noise (1 seed) 20 vs 31. Salt-and-pepper and scan runs pending. Human check of 28 tasks not done yet. docs/VALIDATION.md",9.5,{'color':GREY})],margin=0.02)
+tb(b,0.31,4.7,8.5,0.6,[("Robustness, optional mode (default off), 67 tasks, plain vs robust: clean 67/67 both; blur 34 vs 56; JPEG q40 30 vs 30; rotation 1 deg 65 vs 62; Gaussian noise (1 seed) 20 vs 31. Salt-and-pepper (3 seeds) 32/30/36 vs 57/56/61; combined scan 33/24/25 vs 30/30/29. Human check of 28 tasks not done yet. docs/VALIDATION.md",9.5,{'color':GREY})],margin=0.02)
 c=new_slide(); heading(c,"Appendix C. Variation: three styles, same drawing standard")
 for k,(im,lab) in enumerate([('classic.png','classic'),('blueprint.png','blueprint'),('warm.png','warm')]):
     pic(c,im,0.31+k*2.95,1.4,w=2.75); tb(c,0.31+k*2.95,3.35,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)
@@ -233,5 +233,16 @@ for r,row in enumerate(rows):
             for run in para.runs: run.font.size=Pt(10.5); run.font.bold=(r==0 or c_==0)
 tbl.columns[0].width=Emu(int(3.1*914400)); tbl.columns[1].width=Emu(int(2.4*914400)); tbl.columns[2].width=Emu(int(3.0*914400))
 tb(e_,0.31,4.4,8.5,0.6,[("Read only the TopoPID-VQA poster page and the first part of its arXiv text: 'not described' means not seen there, not proven absent. Not claimed: first P&ID benchmark, real scans. docs/ORIGINALITY_RESEARCH.md",9.5,{'color':GREY})],margin=0.02)
+g_=new_slide(); heading(g_,"Appendix G. Scan-like damage: what the checker does")
+pic(g_,'example_degraded.png',0.31,1.25,w=4.6)
+rows=[("degradation (67 tasks)","plain","robust"),("clean","67","67"),("blur 1 px","34","56"),("JPEG q40","30","30"),("rotation 1 deg","65","62"),("Gaussian noise, 1 seed","20","31"),("salt-and-pepper, 3 seeds","32 / 30 / 36","57 / 56 / 61"),("combined scan, 3 seeds","33 / 24 / 25","30 / 30 / 29")]
+tbl=g_.shapes.add_table(len(rows),3,Emu(int(5.05*914400)),Emu(int(1.25*914400)),Emu(int(3.8*914400)),Emu(int(2.6*914400))).table
+for r,row in enumerate(rows):
+    for c_,txt in enumerate(row):
+        cell=tbl.cell(r,c_); cell.text=txt
+        for para in cell.text_frame.paragraphs:
+            for run in para.runs: run.font.size=Pt(10); run.font.bold=(r==0)
+tbl.columns[0].width=Emu(int(1.7*914400)); tbl.columns[1].width=Emu(int(1.0*914400)); tbl.columns[2].width=Emu(int(1.1*914400))
+tb(g_,0.31,3.7,4.6,1.2,[("Crop of plant 02002: clean, blur, JPEG, scan-like. Robust mode is optional and off by default; it hurts a little on small rotation. Raw: results/v2/verifier_robustness*.json",10,{'color':GREY})],margin=0.02)
 p.save(os.environ.get('IDEA_OUT','IsoFactory_Innodata_IDEA_SUBMISSION.pptx'))
 print('saved')
