@@ -68,7 +68,7 @@ Tool: tools/verifier_robustness2.py (raw: results/v2/verifier_robustness3.json).
 | blur 1.0 px | 34/67 | 30/67 | robust is WORSE overall here; on classic-palette images alone it fixed blur (12/12 on 2 images), so the sharpening/detector does not carry over to the blueprint and warm palettes |
 | JPEG q40 | 30/67 | 30/67 | no change |
 | rotation 1 deg | 65/67 | 41/67 | robust is clearly WORSE: the deskew step hurts for small angles that plain mode already tolerates; to fix: skip deskew below ~1.5 deg |
-| gaussian noise 25, seed 0 / seed 1 | 20/67, 18/67 | 31/67, 32/67 | robust helps here (about +11 to +14 tasks); seed 2 pending |
+| gaussian noise 25, seed 0 / seed 1 | 20/67, 18/67 | 31/67, 32/67 | robust helps here (about +11 to +14 tasks); seed 2 not run |
 | salt-and-pepper 1% (seeds 0/1/2) | 32 / 30 / 36 of 67 | **57 / 56 / 61 of 67** | gain on all 3 seeds; raw: results/v2/verifier_robustness5.json |
 | combined scan: rotation + noise + blur + JPEG q75 (seeds 0/1/2) | 33 / 24 / 25 of 67 | 30 / 30 / 29 of 67 | mixed: worse on seed 0, better on 1 and 2; far below clean either way |
 
@@ -90,7 +90,7 @@ Sources: results/v2/*, results/v1/mutation_sweep_*.json, samples/sld/validation_
 Example of the degradations (same crop, plant 02002): ![degraded](img/example_degraded.png)
 
 ## Robustness, final configuration ("v3": gated sharpening/median, no deskew below 1.5 degrees) — rows that have finished
-67 tasks, 6 plants, 3 palettes. Raw: results/v2/verifier_robustness4.json and verifier_robustness4b.json (the run continues in the background; rows not listed as numbers are pending, nothing is estimated). Earlier configuration (table above) is kept for the record: it was worse on blur and 1-degree rotation.
+67 tasks, 6 plants, 3 palettes. Raw: results/v2/verifier_robustness4.json and verifier_robustness4b.json (all rows below are finished; nothing is estimated). Earlier configuration (table above) is kept for the record: it was worse on blur and 1-degree rotation.
 
 | degradation | plain | robust v3 | note |
 |---|---|---|---|
@@ -98,7 +98,7 @@ Example of the degradations (same crop, plant 02002): ![degraded](img/example_de
 | blur 1.0 px | 34/67 | **56/67** | fixed by detecting blur and sharpening; was 30/67 before |
 | JPEG q40 | 30/67 | 30/67 | no gain |
 | rotation 1 deg | 65/67 | 62/67 | slightly worse than plain (was 41/67 before) |
-| gaussian noise 25, seed 0 | 20/67 | **31/67** | gain; seeds 1 and 2 pending in this configuration |
+| gaussian noise 25, seed 0 | 20/67 | **31/67** | gain; seeds 1 and 2 were not run in this final configuration |
 | salt-and-pepper 1% (seeds 0/1/2) | 32 / 30 / 36 of 67 | **57 / 56 / 61 of 67** | gain on all 3 seeds; raw: results/v2/verifier_robustness5.json |
 | combined scan: rotation + noise + blur + JPEG q75 (seeds 0/1/2) | 33 / 24 / 25 of 67 | 30 / 30 / 29 of 67 | mixed: worse on seed 0, better on 1 and 2; far below clean either way |
 
