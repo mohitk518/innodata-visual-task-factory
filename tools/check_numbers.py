@@ -2,13 +2,13 @@
 Usage: python tools/check_numbers.py   (exit 1 on any miss; deck PDF checked if pdftotext exists)"""
 import subprocess, sys
 NEED = {
-    "README.md": ["1131 / 1131", "1346 / 1346", "2792 / 2792", "1122 / 1131", "176 / 176"],
-    "docs/VALIDATION.md": ["1122 / 1131", "54 passed", "2792", "788 / 788", "953", "1051"],
+    "README.md": ["1131 / 1131", "1346 / 1346", "2792 / 2792", "270 / 270", "1260 / 1260", "176 / 176"],
+    "docs/VALIDATION.md": ["1131 / 1131", "270 / 270", "1260 / 1260", "2792", "788 / 788", "953", "1051"],
     "docs/SLD_DOMAIN.md": ["382 / 382", "788 / 788", "458"],
     "docs/REQUIREMENTS_TRACEABILITY.md": ["1-4", "11:59 PM"],
 }
 DECK = "deck/IsoFactory_Innodata_IDEA_SUBMISSION.pdf"
-DECK_NEED = ["1131", "1346", "2792", "1122/1131", "54 pass"]
+DECK_NEED = ["1131", "1346", "2792", "1260", "1131/1131", "57 pass"]
 DECK_BAN = ["49 pass", "CI build pending", "private until", "90.4"]
 bad = 0
 for f, keys in NEED.items():

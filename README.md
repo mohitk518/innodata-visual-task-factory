@@ -2,7 +2,7 @@
 
 Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · solo team IsoFactory
 
-**What it is.** A factory that draws piping diagrams (P&ID style) and electrical single-line diagrams, asks the questions a lock-out / isolation check depends on, and checks every answer *from the pixels*, not only from the generator. Each diagram gets one-symbol twins (flip one valve, the answer flips) and legend-flip twins (identical image, inverted legend).
+**What it is.** A factory that draws piping diagrams (P&ID style), electrical single-line diagrams and relay ladder logic, asks the questions a lock-out / isolation check depends on, and checks every answer *from the pixels*, not only from the generator. Each diagram gets one-symbol twins (flip one valve, the answer flips) and legend-flip twins (identical image, inverted legend).
 
 **Run it** (no API key, about 2 minutes):
 ```bash
@@ -11,7 +11,7 @@ pip install -r requirements.txt           # plus the tesseract binary (apt insta
 sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report
 ```
 
-**Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1122 / 1131. **Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
+**Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line + 90 ladder-logic tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1131 / 1131 (tuned on its own misses) and 270 / 270 on fresh seeds. **Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
 
 | Diagram | Same diagram, one valve changed |
 |---|---|
@@ -28,8 +28,9 @@ sh scripts/demo.sh                        # generate -> pixel-verify -> baseline
 |---|---|---|
 | Main pixel checker vs stored answers, P&ID | 1131 / 1131 (v2), 740 / 740 (v1) | docs/VALIDATION.md |
 | Main pixel checker, single-line diagrams | 506 + 458 + 382 = 1346 / 1346 (v1 single bus, v2 bus chain, v3 ring) | docs/SLD_DOMAIN.md |
-| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1122 / 1131 (99.2 %); all 9 misses are B's own errors (OCR 7, one missed valve, one ordering) | docs/VALIDATION.md |
-| Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792 | docs/MUTATION_EVIDENCE.md, results/v2/ |
+| Third domain: relay ladder logic (Boolean reasoning) | 90 / 90 tasks; mutation 1260 / 1260 | docs/LADDER_DOMAIN.md |
+| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1131 / 1131 after two rounds of fixes on its own misses (so not held-out); **270 / 270 on 25 fresh plants** run once without changes | docs/VALIDATION.md |
+| Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792; ladder 1260 / 1260 | docs/MUTATION_EVIDENCE.md, results/v2/ |
 | Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper and scan runs pending | docs/VALIDATION.md |
 
 **Pending, not done:** human check of 28 tasks (by a person, not by us); multi-model evaluation (one small model run only, 238 tasks); demo video. Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.

@@ -17,7 +17,7 @@ Pixels are edited so the drawn topology changes; the same change is applied inde
 | warm (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
 | blueprint (seeds 5000–5029) | 30/30 | 30/30 | 25/25 | **85/85** |
 Non-vacuous: mutations changed an answer in 23 / 29 / 10 of the classic cases (erase / close / join) and 11 / 8 / 4 in each new palette. Bugs the sweeps found and we fixed: the verifier bridged any vertical gap (9/60 failures first), and an OCR single-threshold misread (warm). The classic sweep was re-run after the OCR-voting change: erase 60/60, close 60/60, join 56/56 (176/176 verifier flips as predicted; results/v1/mutation_sweep_classic_rerun.json).
-Also tested: lock add/remove pixel mutations, brute-force check of the double-block solver, cross-process determinism (`pytest`: 54 passed, 2 skipped).
+Also tested: lock add/remove pixel mutations, brute-force check of the double-block solver, cross-process determinism (`pytest`: 57 passed, 2 skipped).
 
 ## 3. Twins (the answer must depend on the picture)
 `pair_state`, `pair_check`, `pair_dbb`: images differ in exactly one symbol and the answer flips. `pair_legend`: the image is byte-identical and only the legend text changes (hollow = CLOSED), so the answer flips. In samples/v2: 190 + 104 + 90 + 176 = 560 pair tasks (twin answers always one yes and one no).
@@ -156,7 +156,7 @@ Two more fixes, both in B's reading of text and tags:
 | B vs stored answers | 1122 / 1131 | **1131 / 1131** (set comparison; 1129 with strict list order) |
 | A vs B | 1122 / 1131 | 1131 / 1131 |
 
-**Caveat, stated plainly:** B was debugged on exactly these 1131 tasks, using the mismatches as feedback. 1131 / 1131 is therefore not a held-out agreement figure. It shows that a second reader, after repair, reproduces every stored answer; it does not show that B would score 100 % on a new sample. The held-out check is to generate a fresh set (new seeds) and run B once without touching it: not yet done. Run files: `results/v2/checker_b_agreement.json` (final), `..._after_tag_assignment.json`, `..._after_bridge_fix.json`, `..._first_run.json`.
+**Caveat, stated plainly:** B was debugged on exactly these 1131 tasks, using the mismatches as feedback. 1131 / 1131 is therefore not a held-out agreement figure. It shows that a second reader, after repair, reproduces every stored answer; it does not show that B would score 100 % on a new sample. **Held-out check, done afterwards:** a fresh set (`python -m isofactory generate --out DIR --n 25 --seed 91000 --profile v2 --no-verify`, 25 plants, 270 tasks), B run once with no further change: **270 / 270** against the stored answers (main checker A also 270 / 270; `results/v2/checker_b_heldout.json`). That is a small sample (25 plants), so it supports, but does not prove, that B generalises; larger held-out sets would narrow it. Run files: `results/v2/checker_b_agreement.json` (final), `..._after_tag_assignment.json`, `..._after_bridge_fix.json`, `..._first_run.json`.
 
 ## Third domain: relay ladder logic (2026-12-05)
 

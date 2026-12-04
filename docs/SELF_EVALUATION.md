@@ -1,23 +1,23 @@
-# Self-evaluation: current scorecard (2026-12-04, 23:50 IST)
+# Self-evaluation: current scorecard (2026-12-05, after third domain and checker B round 3)
 
 Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & Validation 25, Meaningful Variation 20, Originality & Engineering 15, Practical Impact & Clarity 15. Older scorecards are kept unchanged under **History** at the bottom.
 
 ## Jury criteria (my estimate; the jury decides)
 | Criterion | Max | Now | Target | Missing |
 |---|---|---|---|---|
-| Working Implementation | 25 | 23.0 | 24.4 | demo video; nothing else runs-wise (CI green: Docker build, fresh clone, 54 tests) |
-| Accuracy & Validation | 25 | 22.5 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1122/1131, not 100 %; both checkers share an author and the public legend |
-| Meaningful Variation | 20 | 19.3 | 19.5 | a third domain (not built); parallel trains and nested isolation topologies |
-| Originality & Engineering | 15 | 13.8 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
+| Working Implementation | 25 | 23.0 | 24.4 | demo video; nothing else runs-wise (CI green: Docker build, fresh clone, 57 tests) |
+| Accuracy & Validation | 25 | 22.8 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, fresh-seed check is 270/270 on only 25 plants; both checkers share an author and the public legend |
+| Meaningful Variation | 20 | 19.5 | 19.5 | third domain (ladder logic) is small: 10 plants, 90 tasks, no model run; parallel trains and nested isolation not built |
+| Originality & Engineering | 15 | 14.0 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
 | Practical Impact & Clarity | 15 | 12.2 | 15 | video; no real user; no human-check result on the slides |
-| **Total** | 100 | **90.8** | | |
+| **Total** | 100 | **91.5** | | |
 
 ## Own scores per artifact (out of 10)
 | Artifact | Score | Why not 9+ / what holds it |
 |---|---|---|
-| Code | 9.0 | at 9; 10 would need the third domain, a 100 % second checker, and a model run on the single-line domain |
+| Code | 9.1 | three domains, 57 tests, CI green; 10 would need model runs on the new domains and a larger held-out check of checker B |
 | Docs | 9.2 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
-| Deck | 9.0 | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
+| Deck | 9.0 (appendix E added for ladder logic) | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
 
 ## What only Mohit can do
 Demo video, the 28-task human check (`human_check_v2.html`), the Gemini key decision (no key in any file), making the repository public if wanted, final submission on the Participant Dashboard.

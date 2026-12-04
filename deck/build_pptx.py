@@ -82,7 +82,7 @@ tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GR
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
 bul=["Two domains: P&ID and electrical single-line diagrams","Asks lock-out / isolation questions in 11 families","Twin images flip the answer with one symbol","Every answer re-derived from the pixels alone","One command, no API key, no manual fixes"]
 tb(s,0.31,1.35,4.9,3.4,[("• "+b,15,{'before':9}) for b in bul])
-for i,(n,l) in enumerate([("1131 + 1346","tasks, pixel verifier = key (P&ID + single-line)"),("176 + 2792","pixel-edit mutation checks (P&ID + single-line)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
+for i,(n,l) in enumerate([("1131 + 1346 + 90","tasks, pixel verifier = key (3 domains)"),("176 + 2792 + 1260","pixel-edit mutation checks (3 domains)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
     y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
     tb(s,5.5,y,3.3,1.0,[(n,26,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'color':GREY,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
 
@@ -141,11 +141,11 @@ cols=[("Factory","spec.py (drawing standard), generator, render, questions, solv
 for i,(t,b) in enumerate(cols):
     x=0.31+i*2.95; card(s,x,1.5,2.5,1.9,t,b,14,11.5)
     if i<2: arrow(s,x+2.55,2.3,0.35,0.3)
-tb(s,0.31,3.7,8.5,1.0,[("Tools: mutation_sweep, leakage_baseline, revalidate, human_check, make_gallery.   Tests: 54 pass, 2 skipped.",12,{}),("Repo layout: docs/TECHNICAL_ARCHITECTURE.md",11,{'color':GREY,'before':4})])
+tb(s,0.31,3.7,8.5,1.0,[("Tools: mutation_sweep, leakage_baseline, revalidate, human_check, make_gallery.   Tests: 57 pass, 2 skipped.",12,{}),("Repo layout: docs/TECHNICAL_ARCHITECTURE.md",11,{'color':GREY,'before':4})])
 
 # ---- slide 8 Technologies
 s=S[7]; drop(s,{108}); heading(s,"Technologies to be used in the solution")
-rows=[("Language","Python 3"),("Rendering","Pillow"),("Verifier","NumPy, SciPy, Tesseract OCR"),("Model access","stdlib urllib; keys from environment only"),("Tests","pytest: 54 pass, 2 skipped (CI)"),("Packaging","Dockerfile; GitHub Actions: Docker build, fresh clone, tests")]
+rows=[("Language","Python 3"),("Rendering","Pillow"),("Verifier","NumPy, SciPy, Tesseract OCR"),("Model access","stdlib urllib; keys from environment only"),("Tests","pytest: 57 pass, 2 skipped (CI)"),("Packaging","Dockerfile; GitHub Actions: Docker build, fresh clone, tests")]
 for i,(a,b) in enumerate(rows):
     y=1.35+i*0.55; box(s,0.31,y,2.2,0.46,fill=CARD,line=None); tb(s,0.31,y,2.2,0.46,[(a,13,{'head':True,'color':BLUE})],anchor=MSO_ANCHOR.MIDDLE,margin=0.12)
     tb(s,2.7,y,6.0,0.46,[(b,14,{})],anchor=MSO_ANCHOR.MIDDLE)
@@ -180,9 +180,9 @@ def new_slide():
     return ns
 j_=new_slide(); heading(j_,"60-second summary for judges")
 rows=[("What","A factory that draws diagrams, asks isolation (LOTO-type) questions, and checks every answer from the pixels"),
-("Domains","P&ID (11 question families, 3 styles) and electrical single-line (5 families)"),
+("Domains","P&ID (11 question families, 3 styles), electrical single-line (5) and relay ladder logic (5)"),
 ("Working","one command, no key: sh scripts/demo.sh; CI green: Docker build, fresh clone, tests"),
-("Accuracy","pixel verifier = key on 1131 + 1346 tasks; mutation checks 176 + 2792; second independent checker agrees on 1122/1131; leakage test 0 of 11 families above null"),
+("Accuracy","pixel verifier = key on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; second independent checker 1131/1131 (270/270 on fresh seeds); leakage test 0 of 11 families above null"),
 ("Variation","3 palettes, seeded generator, twins; robust mode for scans is experimental and mixed"),
 ("Original","legend-flip twins (identical image), checked key, mutation-tested benchmark"),
 ("Impact","screening set for model evaluation and drawing-reading practice; not a certified safety tool"),
@@ -195,7 +195,7 @@ for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
 tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
 b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
-rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("1122/1131","second, independent P&ID checker (own code): agrees with the key; all 9 misses are its own OCR/probe errors"),("0 of 11","families above null with question text only; whatif 0.634 vs 0.624 only when plant-size counts are added")]
+rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("1131/1131","second, independent P&ID checker (own code), tuned on its own misses; 270/270 on 25 fresh plants"),("0 of 11","families above null with question text only; whatif 0.634 vs 0.624 only when plant-size counts are added")]
 for i,(n,l) in enumerate(rows):
     y=1.25+i*0.66; box(b,0.31,y,2.5,0.58,fill=CARD,line=None); tb(b,0.31,y,2.5,0.58,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.58,[(l,12,{})],anchor=MSO_ANCHOR.MIDDLE)
@@ -210,14 +210,20 @@ for i,(n,l) in enumerate([("1346 / 1346","pixel checker = answer key: 506 + 458 
     y=1.3+i*1.05; box(d_,5.1,y,3.7,0.95,fill=CARD,line=None); tb(d_,5.1,y,3.7,0.95,[(n,20,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,10.5,{'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
 tb(d_,5.1,3.45,3.7,1.3,[("Open breakers do NOT isolate; only open isolators do (like check valves in the P&ID domain). Legend-flip twin: same pixels, opposite legend.",11,{})])
 tb(d_,0.31,4.1,4.6,0.8,[("Three profiles: v1 single bus, v2 bus chain with ties and bypass isolators, v3 ring main. Clean renders only, no model run yet on this domain. docs/SLD_DOMAIN.md",10,{'color':GREY})],margin=0.02)
-e_=new_slide(); heading(e_,"Appendix E. Why it is new (what we could read of prior work)")
+l_=new_slide(); heading(l_,"Appendix E. Third domain: relay ladder logic")
+pic(l_,'ladder.png',0.31,1.25,w=4.6)
+for i,(n,l) in enumerate([("90 / 90","pixel checker = answer key (energized, whatif, flipset, 2 twin types)"),("1260 / 1260","mutation checks: repaint input, slash, short, cut (192 changed the answer)")]):
+    y=1.3+i*1.05; box(l_,5.1,y,3.7,0.95,fill=CARD,line=None); tb(l_,5.1,y,3.7,0.95,[(n,20,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,10.5,{'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
+tb(l_,5.1,3.45,3.7,1.3,[("Boolean reasoning, not path tracing: a slash means normally closed or normally open depending on the legend. Legend-flip twin: same pixels, opposite legend.",11,{})])
+tb(l_,0.31,4.1,4.6,0.8,[("Small: 10 plants, 90 tasks, no model run yet, no feedback loops. docs/LADDER_DOMAIN.md",10,{'color':GREY})],margin=0.02)
+e_=new_slide(); heading(e_,"Appendix F. Why it is new (what we could read of prior work)")
 rows=[("","TopoPID-VQA / PIDQA (as read)","IsoFactory"),
 ("Valve open/closed state decides the answer","not described","yes: hollow vs solid"),
-("Answer key re-derived from pixels, independently","graph-derived answers","solver + pixel verifier: 1131/1131, SLD 1346/1346; 2nd checker 1122/1131"),
-("Tests of the benchmark itself (pixel mutations)","not described","classic 176/176, SLD 2792/2792"),
+("Answer key re-derived from pixels, independently","graph-derived answers","solver + pixel verifier: 1131/1131, SLD 1346/1346, ladder 90/90; 2nd checker 1131/1131"),
+("Tests of the benchmark itself (pixel mutations)","not described","classic 176/176, SLD 2792/2792, ladder 1260/1260"),
 ("Minimal-pair and legend-flip twins","not described","one-symbol twins; byte-identical legend twins"),
 ("Seeded generator, unlimited diagrams","fixed set of 500 sheets","yes, 3 palettes"),
-("Domains","P&ID","P&ID + electrical single-line")]
+("Domains","P&ID","P&ID, electrical single-line, relay ladder logic")]
 tbl=e_.shapes.add_table(len(rows),3,Emu(int(0.31*914400)),Emu(int(1.25*914400)),Emu(int(8.5*914400)),Emu(int(3.0*914400))).table
 for r,row in enumerate(rows):
     for c_,txt in enumerate(row):
