@@ -49,11 +49,20 @@ ANSWER_INSTRUCTIONS = {
 
 
 # ---------------------------------------------------------------- plant
-def generate(seed: int) -> dict:
-    rng = random.Random(seed * 7919 + 13)
-    nb = 2 if rng.random() < 0.7 else 1
-    buses = ([{"id": "BUS-A", "x0": 40, "x1": 400}, {"id": "BUS-B", "x0": 500, "x1": 860}] if nb == 2
-             else [{"id": "BUS-A", "x0": 40, "x1": 860}])
+def generate(seed: int, profile: str = "v1") -> dict:
+    """profile v1: 1 or 2 buses (+dual-fed load). profile v2 adds a 3-bus chain with two bus ties and bypass isolators
+    that run in parallel to a feeder's breaker chain (single-bus plants)."""
+    rng = random.Random(seed * 7919 + 13 + (1000003 if profile == "v2" else 0))
+    if profile == "v2":
+        r = rng.random()
+        nb = 1 if r < 0.25 else (2 if r < 0.55 else 3)
+    else:
+        nb = 2 if rng.random() < 0.7 else 1
+    if nb == 3:
+        buses = [{"id": "BUS-A", "x0": 40, "x1": 280}, {"id": "BUS-B", "x0": 350, "x1": 550}, {"id": "BUS-C", "x0": 620, "x1": 840}]
+    else:
+        buses = ([{"id": "BUS-A", "x0": 40, "x1": 400}, {"id": "BUS-B", "x0": 500, "x1": 860}] if nb == 2
+                 else [{"id": "BUS-A", "x0": 40, "x1": 860}])
     used = set()
 
     def tag(prefix):
@@ -73,7 +82,7 @@ def generate(seed: int) -> dict:
     sources, loads, edges = [], [], []
     for bi, b in enumerate(buses):
         span = b["x1"] - b["x0"]
-        ns = rng.choice([1, 2]) if nb == 2 else rng.choice([2, 3])
+        ns = 1 if nb == 3 else (rng.choice([1, 2]) if nb == 2 else rng.choice([2, 3]))
         for k in range(ns):
             x = int(b["x0"] + span * (k + 1) / (ns + 1)) + rng.randint(-10, 10)
             s = {"tag": tag("G"), "x": x, "bus": b["id"]}
@@ -82,7 +91,10 @@ def generate(seed: int) -> dict:
                           "geom": {"o": "v", "x": x, "y0": SRC_Y + 28, "y1": BUS_Y}})
     dual = nb == 2 and rng.random() < 0.6
     for bi, b in enumerate(buses):
-        if nb == 2:
+        if nb == 3:
+            lo, hi = ((70, 250), (380, 520), (650, 790))[bi]
+            nl = 2
+        elif nb == 2:
             lo, hi = (60, 280) if bi == 0 else (620, 790)
             nl = rng.choice([2, 3])
         else:
@@ -104,6 +116,15 @@ def generate(seed: int) -> dict:
     if nb == 2:
         edges.append({"a": "BUS-A", "b": "BUS-B", "devs": chain([[BR], [DS]]),
                       "geom": {"o": "h", "y": BUS_Y, "x0": 400, "x1": 500}})
+    if nb == 3:
+        for (a_, b_), (x0, x1) in ((("BUS-A", "BUS-B"), (280, 350)), (("BUS-B", "BUS-C"), (550, 620))):
+            edges.append({"a": a_, "b": b_, "devs": chain([[BR], [DS]]), "geom": {"o": "h", "y": BUS_Y, "x0": x0, "x1": x1}})
+    if profile == "v2" and nb == 1 and rng.random() < 0.7:
+        feeders = [e for e in edges if e["b"].startswith("L-") and e["a"] == "BUS-A" and e["geom"]["x"] >= 140]
+        for e in rng.sample(feeders, k=min(len(feeders), rng.choice([1, 2]))):
+            x = e["geom"]["x"] - 26
+            edges.append({"a": e["a"], "b": e["b"], "devs": chain([[DS]]), "tag_left": True,
+                          "geom": {"o": "v", "x": x, "y0": BUS_Y, "y1": LOAD_Y0}})
     return {"seed": seed, "buses": buses, "sources": sources, "loads": loads, "edges": edges, "dual": dual}
 
 
@@ -219,18 +240,20 @@ def render(plant, path, legend="standard"):
         g = e["geom"]
         d.line([(g["x"], g["y0"]), (g["x"], g["y1"])] if g["o"] == "v" else [(g["x0"], g["y"]), (g["x1"], g["y"])], fill=BLACK, width=3)
 
-    def device(x, y, dv, below=False):
+    def device(x, y, dv, below=False, left=False):
         col = KIND_COLOR[dv["kind"]]
         filled = dv["closed"] if legend == "standard" else not dv["closed"]
         h = DEV // 2
         d.rectangle([x - h, y - h, x + h, y + h], fill=col if filled else (255, 255, 255), outline=col, width=3)
-        if below:
+        if left:
+            d.text((x - h - 5 - d.textlength(dv["tag"], font=fs), y - 7), dv["tag"], fill=GREY, font=fs)
+        elif below:
             d.text((x - d.textlength(dv["tag"], font=fs) / 2, y + h + 4), dv["tag"], fill=GREY, font=fs)
         else:
             d.text((x + h + 5, y - 7), dv["tag"], fill=GREY, font=fs)
     for e in plant["edges"]:
         for (x, y), dv in zip(_positions(e), e["devs"]):
-            device(x, y, dv, below=e["geom"]["o"] == "h")
+            device(x, y, dv, below=e["geom"]["o"] == "h", left=e.get("tag_left", False))
     for l in plant["loads"]:
         cx = (l["box"][0] + l["box"][2]) // 2
         device(cx, l["box"][3] + 32, l["es"])
@@ -303,13 +326,13 @@ def twins(plant, rng, bal):
     return res
 
 
-def build(out_dir, n_plants, seed0=0):
+def build(out_dir, n_plants, seed0=0, profile="v1"):
     os.makedirs(os.path.join(out_dir, "images"), exist_ok=True)
     os.makedirs(os.path.join(out_dir, "plants"), exist_ok=True)
     tasks, bal = [], Counter()
     for k in range(n_plants):
         seed = seed0 + k
-        plant = generate(seed)
+        plant = generate(seed, profile)
         rng = random.Random(seed)
         rel = f"images/sld_{seed:05d}.png"
         render(plant, os.path.join(out_dir, rel))

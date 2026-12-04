@@ -102,7 +102,8 @@ class RasterSLD:
             y0, y1, x0, x1 = d["box"]
             cy = (y0 + y1) // 2
             d["tag"] = _read(self.rgb, (cy - 9, cy + 9, x1 + 2, x1 + 80), "dev", self._ocr) or \
-                _read(self.rgb, (y1 + 2, y1 + 20, x0 - 30, x1 + 30), "dev", self._ocr)
+                _read(self.rgb, (y1 + 2, y1 + 20, x0 - 30, x1 + 30), "dev", self._ocr) or \
+                _read(self.rgb, (cy - 9, cy + 9, x0 - 80, x0 - 2), "dev", self._ocr)
         return d["tag"]
 
     # ---- semantics, re-implemented from the written rules
@@ -131,10 +132,10 @@ class RasterSLD:
         return None
 
     def energized(self, net, flip=None):
-        return net in self._reach(lambda d: (not d["closed"] if d is flip else d["closed"]))
+        return net in self._reach(lambda d: (False if d is flip else d["closed"]))      # "opened" = forced open, not toggled
 
     def isolated(self, net, flip=None):
-        return net not in self._reach(lambda d: not (d["kind"] == "isolator" and (d["closed"] if d is not flip else not d["closed"]) is False))
+        return net not in self._reach(lambda d: not (d["kind"] == "isolator" and (False if d is flip else d["closed"]) is False))
 
     def answer_question(self, q):
         m = re.search(r"(L-\d+)", q)

@@ -34,3 +34,18 @@ def test_verifier_agrees_on_sample(tmp_path):
         k = (t["image"], t["legend"])
         cache.setdefault(k, RasterSLD(str(tmp_path / t["image"]), t["legend"]))
         assert cache[k].answer_question(t["question"]) == t["answer"], t["id"]
+
+
+def test_v2_profile_has_new_topologies_and_verifier_agrees(tmp_path):
+    seen3 = seenb = False
+    for s in range(60):
+        p = sld.generate(s, "v2")
+        seen3 |= len(p["buses"]) == 3
+        seenb |= any(e.get("tag_left") for e in p["edges"])
+    assert seen3 and seenb
+    tasks = sld.build(str(tmp_path), 2, 7000, "v2")
+    cache = {}
+    for t in tasks:
+        k = (t["image"], t["legend"])
+        cache.setdefault(k, RasterSLD(str(tmp_path / t["image"]), t["legend"]))
+        assert cache[k].answer_question(t["question"]) == t["answer"], t["id"]

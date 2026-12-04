@@ -1,0 +1,35 @@
+{
+ "n": 458,
+ "agree": 458,
+ "by_family": {
+  "energized": [
+   72,
+   72
+  ],
+  "whatif": [
+   72,
+   72
+  ],
+  "isolated": [
+   72,
+   72
+  ],
+  "safe": [
+   72,
+   72
+  ],
+  "cutset": [
+   36,
+   36
+  ],
+  "pair_state": [
+   72,
+   72
+  ],
+  "pair_legend": [
+   62,
+   62
+  ]
+ },
+ "disagreements": []
+}

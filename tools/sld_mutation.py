@@ -35,8 +35,11 @@ def _mutate(plant, img, kind, rng):
         x, y = sld._positions(e)[i]; h = sld.DEV // 2
         a[y - h - 1:y + h + 2, x - h - 1:x + h + 2] = (0, 0, 0)
         a[y - h - 1:y + h + 2, x - 1:x + 2] = (0, 0, 0)
-        # also blank the tag so a shorted device cannot be named
-        a[y - 9:y + 9, x + h + 3:x + h + 80] = 255
+        # also remove the device's grey tag text (only grey text pixels, never conductors) so a shorted device cannot be named
+        x0, x1 = (x - h - 80, x - h - 3) if e.get("tag_left") else (x + h + 3, x + h + 80)
+        reg = a[y - 9:y + 9, x0:x1]
+        grey = (reg.max(-1) - reg.min(-1) < 40) & (reg.min(-1) > 70)
+        reg[grey] = 255
         pe = next(q for q in p["edges"] if q["devs"] and q["devs"][0]["tag"] == e["devs"][0]["tag"])
         gone = pe["devs"].pop(i)["tag"]
         return Image.fromarray(a), p, {"removed": {gone}}
@@ -93,7 +96,7 @@ def _work(args):
                 got = r.answer_question(t["question"])
             except Exception as ex:
                 got = f"ERR {ex}"
-            out.append({"kind": kind, "family": t["family"], "ok": got == exp, "changed": exp != t["answer"]})
+            out.append({"kind": kind, "family": t["family"], "ok": got == exp, "changed": exp != t["answer"], "seed": seed, "id": t["id"], "exp": exp, "got": got, "removed": sorted(info["removed"])})
     return out
 
 
@@ -109,6 +112,7 @@ def main(d, out, nplants=20, workers=2):
         ch = [r for r in sub if r["changed"]]
         rep[kind] = {"checks": len(sub), "agree": sum(r["ok"] for r in sub),
                      "changed_answer": len(ch), "changed_and_agree": sum(r["ok"] for r in ch)}
+    rep["failures"] = [r for r in rows if not r["ok"]]
     json.dump(rep, open(out, "w"), indent=1)
     print(json.dumps(rep, indent=1))
 

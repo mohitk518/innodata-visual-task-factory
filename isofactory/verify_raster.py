@@ -104,7 +104,9 @@ def _quality(arr):
     g = np.concatenate([np.abs(np.diff(d, axis=1)).ravel(), np.abs(np.diff(d, axis=0)).ravel()])
     e = g > 30
     sharp = float((g[e] > 0.7 * mc).mean()) if e.any() else 1.0
-    return sharp, float(d[d <= 90].std())
+    H, W = (d.shape[0] // 8) * 8, (d.shape[1] // 8) * 8
+    blocks = d[:H, :W].reshape(H // 8, 8, W // 8, 8).transpose(0, 2, 1, 3).reshape(-1, 64)
+    return sharp, float(np.percentile(blocks.std(1), 25))      # flat page blocks only: blur halos do not count as noise
 
 
 def _robust_prepare(img, palette):
@@ -113,28 +115,30 @@ def _robust_prepare(img, palette):
     bgc = tuple(spec.PALETTES[palette]["bg"])
     arr = np.asarray(img.convert("RGB"))
     ang = _skew_angle(arr.astype(int))
-    if abs(ang) >= 0.25:
+    if abs(ang) >= 1.5:          # small tilts are tolerated by the plain verifier; deskewing them only added errors
         img = img.convert("RGB").rotate(ang, resample=Image.BICUBIC, fillcolor=bgc)
     arr = _despeckle(np.asarray(img.convert("RGB")))
     sharp, noise = _quality(arr)
+    filt = noise > 1.0 or sharp < 0.05      # grainy or blurred pages get the median + palette snap; tilted-only pages do not
     if noise > 3:                   # grainy scan: median-denoise first, then judge sharpness again
         arr = np.stack([ndi.median_filter(arr[..., c], size=3) for c in range(3)], -1)
         sharp, noise = _quality(arr)
     if sharp < 0.05 and noise <= 3:  # blurred: sharpen. Clean renders (sharp >= 0.3) are never touched.
         arr = _unsharp(arr)
-    return Image.fromarray(arr)
+    return Image.fromarray(arr), filt
 
 
 class RasterPlant:
     def __init__(self, path_or_img, palette: str = "classic", robust: bool = False):
         img = Image.open(path_or_img) if isinstance(path_or_img, str) else path_or_img
+        filt = False
         if robust:
-            img = _robust_prepare(img, palette)
+            img, filt = _robust_prepare(img, palette)
         orig = np.asarray(img.convert("RGB")).astype(int)
         self.rgb = orig
         self.ocr_rgb = orig                        # text is always read from the (deskewed) ORIGINAL pixels, never from filtered ones
         geo = orig
-        if robust:                                 # geometry only: median filter first
+        if robust and filt:                        # geometry only: median filter first
             arr = orig.astype(np.uint8)
             geo = np.stack([ndi.median_filter(arr[..., c], size=3) for c in range(3)], -1).astype(int)
         self.ocr_alt = None
@@ -144,7 +148,7 @@ class RasterPlant:
         if palette != "classic":      # the palette is part of the public legend shown with the question
             self.ocr_rgb = _ink_image(orig, palette)       # anti-aliasing intact
             self.rgb = normalise_palette(geo, palette)
-        elif robust:
+        elif robust and filt:
             self.rgb = normalise_palette(geo, "classic")   # snap to the seven legend colours (kills JPEG/noise fringes)
         self.adj = defaultdict(set)     # undirected stroke/equipment graph
         self.valves = {}                # tag -> dict(kind, closed, sides=(setA,setB), flow=+1/-1 towards B)
