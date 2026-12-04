@@ -9,4 +9,7 @@ Intended users only; there are no adopters yet. Each case lists the exact comman
    `python -m isofactory generate --profile v2 --n 100 --seed <s>` then `python tools/revalidate.py <dir>` → every key re-derived from pixels; `tools/mutation_sweep.py` shows the verifier follows edits. They reuse the recipe: generate → solve → verify without the generator → mutate → report.
 4. **Benchmark maintainer / CI** — wants regressions caught.
    `sh scripts/verify_all.sh` exits non-zero on any solver/verifier disagreement or failing test.
-Limits: synthetic diagrams, two domains (P&ID and single-line); a model score here says nothing about real scanned drawings.
+
+**What it saves (as designed; not measured with users):** a model team does not hand-label isolation questions or argue about the key, because every answer is checked from the pixels; an engineer or EPC team can see which symbols an assistant misreads before trusting it; an evaluation team gets twin and blind controls without extra work.
+
+Limits: synthetic diagrams, three domains (P&ID, single-line, relay ladder); a model score here says nothing about real scanned drawings.

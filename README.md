@@ -22,6 +22,17 @@ pip install -r requirements.txt           # plus the tesseract binary (apt insta
 sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report
 ```
 
+**60-second quickstart** (real output of `sh scripts/demo.sh`, 2026-12-05; about 1 min 45 s on a 2-core cloud machine, no key):
+```
+$ sh scripts/demo.sh
+  "n_tasks": 25,  "n_images": 8,  "agree": 25,
+baseline:always-yes: 10/25 correct
+baseline:random: 9/25 correct
+baseline:pixel-verifier: 25/25 correct
+demo report: /tmp/isofactory_demo/REPORT.md
+```
+Exact numbers of the random baseline can differ by run settings; the generator is seeded, the baselines are not a model result.
+
 **Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line + 90 ladder-logic tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1131 / 1131 (tuned on its own misses) and 1270 / 1270 on 120 fresh plants. **Fresh-clone check (2026-12-05):** `pytest` 57 passed, 2 skipped; GitHub Actions Docker build + key-free run + pytest green on main (the Docker daemon is not available in my workspace, so the Docker run is evidenced by CI only).
 
 **Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
@@ -34,6 +45,19 @@ sh scripts/demo.sh                        # generate -> pixel-verify -> baseline
 "Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Self-check (exits non-zero on failure, ~5 min): `sh scripts/verify_all.sh`. More: [validation](docs/VALIDATION.md) · [model runs](docs/MODEL_EXPERIMENTS.md) · [use cases](docs/USE_CASES.md) · [prior work](docs/PRIOR_WORK.md) · [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) · [self-evaluation](docs/SELF_EVALUATION.md) · [real Gemini run, 12 examples + all 238 (open in browser)](results/gemini_report.html).
 
 **Why it matters.** Before maintenance, someone must show that equipment is isolated. One symbol decides it: a hollow or solid valve, a one-way check valve, a line that crosses another without connecting. We test whether models, and people, read those symbols. Not a plant-safety tool: synthetic drawings only, no certified procedure.
+
+## What IsoFactory does differently
+
+| | Earlier work we could read (TopoPID-VQA / PIDQA, poster and abstract only) | IsoFactory |
+|---|---|---|
+| Valve open/closed state decides the answer | not described | yes |
+| Answer key re-derived from pixels | graph-derived answers | solver + independent pixel checkers |
+| Tests of the benchmark itself | not described | mutation tests: 176 + 2792 + 1260 |
+| Twins | not described | one-symbol twins and legend-flip twins |
+| Unlimited seeded diagrams | fixed set of 500 sheets | yes, 3 palettes |
+| Domains | P&ID | P&ID, single-line, relay ladder |
+
+"Not described" means not seen in what we read, not proven absent. Details: [docs/PRIOR_WORK.md](docs/PRIOR_WORK.md). **Who uses it:** model-evaluation teams, safety/engineering teams checking an AI assistant, dataset builders ([docs/USE_CASES.md](docs/USE_CASES.md); no adopters yet).
 
 ## Validation at a glance
 
