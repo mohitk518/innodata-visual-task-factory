@@ -139,8 +139,27 @@ What is left to the target, per artefact (points are my estimates):
 - **Video**: record the walkthrough from `docs/DEMO_VIDEO_SCRIPT.md` (+2.0 Impact, Mohit; no Docker/video asked for now).
 Unreachable from the sandbox alone: Docker build, human check, video, strong-model quota. Reaching every target is not possible without those.
 
-## Update 4 Dec (robustness + deck)
-- Variation: robustness table added (docs/VALIDATION.md): honest mixed result, verifier exact on clean, not scan-grade; no second domain built (not done). Variation own 17.5/20 (unchanged, +0 for robustness since it fails half of heavy degradations).
-- Accuracy: classic mutation sweep reconfirmed 176/176 after OCR change.
-- Deck: slide 10 now shows the real Gemini run report; own score 8.5/10.
-- Jury own: Working 23.5/25, Accuracy 22.5/25, Variation 17.5/20, Originality 12/15, Impact 11/15 = 86.5/100 (honest; targets not claimed).
+## SCORECARD 2026-12-04 (evening): after Docker CI, second domain (SLD), robustness work, deck appendices D/E
+Supersedes the short "Update 4 Dec" note that stood here before (its jury numbers did not follow from the table above; this one does). All points are my estimates, not jury scores.
+
+What changed since 82.7: Docker CI is green on GitHub Actions (build + key-free demo with network off + pytest; it caught a real bug, a missing font in the image); classic mutation sweep re-run 176/176 after the OCR change; second domain (electrical single-line, different semantics) with 506 tasks, independent checker 506/506, pixel-edit mutation tests 1051/1051 (169 flipped an answer); robustness work is only partly positive (see below); deck gained Appendix D (SLD) and E (why it is new); README gained "who uses it and why".
+
+| Artefact | Own /10 | Working /25 | Accuracy /25 | Variation /20 | Originality /15 | Impact /15 | Jury total |
+|---|---|---|---|---|---|---|---|
+| Code (+ SLD domain, CI workflow, scripts, tests) | 8.7 | 18.4 | 12.9 | 16.4 | 7.6 | 1.0 | 56.3 |
+| Docs (README, VALIDATION, SLD_DOMAIN, ORIGINALITY, ...) | 8.4 | 3.5 | 8.2 | 2.1 | 5.6 | 5.0 | 24.4 |
+| Template deck (11 + 5 appendix slides) | 8.2 | 0.6 | 0.0 | 0.0 | 0.0 | 5.6 | 6.2 |
+| Video | pending (not made, by plan) | 0 | 0 | 0 | 0 | 0 | 0 |
+| **All** | | **22.5** | **21.1** | **18.5** | **13.2** | **11.6** | **86.9** |
+| Target | 9+ each | 24.4 | 24.8 | 19.5 | 15 | 15 | ~99 |
+| Gap | | -1.9 | -3.7 | -1.0 | -1.8 | -3.4 | -12.1 |
+
+Robustness (honest): clean images 67/67 in robust mode; on a 67-task sample the optional robust mode is worse than plain for blur (30 vs 34) and 1-degree rotation (41 vs 65) and equal for JPEG q40; the noise rows are still pending. I give no Variation credit for robustness. Robust mode stays off by default.
+
+Why not 9+ (what is left, and who can do it):
+- **Working (-1.9):** a full-subset strong-model run on both domains; Mohit's decision on the Gemini key; video (deferred by plan); Docker is no longer a blocker.
+- **Accuracy (-3.7):** Mohit's human check of the 28 tasks (+2.0) and a second annotator (+1.0); the human check does not cover the SLD domain; checker and answer key were written by one author, so shared misreadings of the rules are possible.
+- **Variation (-1.0):** a noise-robust verifier that actually wins (not achieved); SLD has one topology family and one palette.
+- **Originality (-1.8):** the TopoPID-VQA appendices A.10/A.11 were not read; the comparison rests on what was readable; no claim of "first".
+- **Impact (-3.4):** no user evidence (no practitioner has used it), model results are small and one model family, no video, public release not decided.
+Own-score 9+ is reached for none of the artefacts; the remaining gaps are mostly outside what the sandbox alone can do.
