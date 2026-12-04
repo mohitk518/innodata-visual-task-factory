@@ -9,7 +9,7 @@ Participant dashboard: **not yet verified** (see DASHBOARD_CHANGELOG.md).
 |---|---|---|
 | Team | 3–4 members, 18+, solo not accepted | Account registered (verified 14 Nov). **No team created/joined yet — team formation closes Sun 6 Dec 4:06 PM IST** |
 | Track | One track per team | Track 2 chosen (DECISION_LOG D-001) |
-| Submission deadline | Sun 6 Dec 2026, **11:59 PM IST** (dashboard) | — |
+| Submission deadline | Sun 6 Dec 2026, **11:55 PM IST** (dashboard) | — |
 | Explainer session | Thu 19 Nov 2026 | Attend; re-check requirements after |
 | Finalists | 7–14 Dec (top 10–15); mentor connect 15 Dec; Grand Finale 20 Dec, New Delhi | — |
 

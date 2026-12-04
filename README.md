@@ -11,7 +11,7 @@ pip install -r requirements.txt           # plus the tesseract binary (apt insta
 sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report
 ```
 
-**Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line + 90 ladder-logic tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1131 / 1131 (tuned on its own misses) and 270 / 270 on fresh seeds. **Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
+**Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line + 90 ladder-logic tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1131 / 1131 (tuned on its own misses) and 1270 / 1270 on 120 fresh plants. **Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
 
 | Diagram | Same diagram, one valve changed |
 |---|---|
@@ -29,7 +29,7 @@ sh scripts/demo.sh                        # generate -> pixel-verify -> baseline
 | Main pixel checker vs stored answers, P&ID | 1131 / 1131 (v2), 740 / 740 (v1) | docs/VALIDATION.md |
 | Main pixel checker, single-line diagrams | 506 + 458 + 382 = 1346 / 1346 (v1 single bus, v2 bus chain, v3 ring) | docs/SLD_DOMAIN.md |
 | Third domain: relay ladder logic (Boolean reasoning) | 90 / 90 tasks; mutation 1260 / 1260 | docs/LADDER_DOMAIN.md |
-| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1131 / 1131 after two rounds of fixes on its own misses (so not held-out); **270 / 270 on 25 fresh plants** run once without changes | docs/VALIDATION.md |
+| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1131 / 1131 after two rounds of fixes on its own misses (so not held-out); **1270 / 1270 on 120 fresh plants** (and 270 / 270 on 25 earlier ones), each run once without changes | docs/VALIDATION.md |
 | Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792; ladder 1260 / 1260 | docs/MUTATION_EVIDENCE.md, results/v2/ |
 | Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper and scan runs pending | docs/VALIDATION.md |
 
@@ -70,8 +70,12 @@ docker run --rm isofactory python -m pytest -q          # tests
 ```
 CI (`.github/workflows/docker.yml`) runs the build, the demo (network off, no keys) and pytest on every push.
 
-## Second domain
-Electrical single-line diagrams (breakers, isolators, earth switches; `docs/SLD_DOMAIN.md`): `python tools/sld_build.py OUT 40 5000 && python tools/sld_verify.py OUT` (three profiles: 1346 tasks, checker 1346/1346, mutation 2792/2792).
+## More domains
+- **Electrical single-line diagrams** (breakers, isolators, earth switches; [docs/SLD_DOMAIN.md](docs/SLD_DOMAIN.md)): `python tools/sld_build.py OUT 40 5000 && python tools/sld_verify.py OUT` (three profiles: 1346 tasks, checker 1346/1346, mutation 2792/2792).
+- **Relay ladder logic** (Boolean reasoning: a slash means normally closed or normally open depending on the legend; [docs/LADDER_DOMAIN.md](docs/LADDER_DOMAIN.md)): `python tools/ladder_build.py OUT 10 7000 && python tools/ladder_verify.py OUT` (90 tasks, checker 90/90, mutation 1260/1260; small, no model run yet).
+
+![ladder example](docs/img/example_ladder.png)
+*Q: With every input as shown, is coil Y9 energized? One slash flips a contact; the legend decides what a slash means.*
 
 ## Evidence so far (v2 profile, samples/v2)
 - 100 diagrams, 292 images, 1131 tasks, 11 families — **1131/1131** agree with the independent pixel verifier (`samples/v2/validation_report.json`).

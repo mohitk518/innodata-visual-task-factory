@@ -169,3 +169,7 @@ Two more fixes, both in B's reading of text and tags:
 | Tests | `tests/test_ladder.py`, 3 tests |
 
 Found during development, fixed before the numbers above (first run 53/54, mutation 1583/1584): (a) the generator could create inputs that no contact shows, so a question about them was unanswerable from the image; inputs are now only those drawn; (b) a wire painted across a contact split its bars in the colour mask and the checker lost the input square; the checker now bridges that gap.
+
+### Checker B on a larger held-out set (2026-12-05)
+
+Generated with `python -m isofactory generate --out DIR --n 120 --seed 95000 --profile v2 --no-verify` (120 fresh plants, seeds never used for tuning), B run once with no change: **1270 / 1270** tasks agree with the stored answers, and the main checker A also 1270 / 1270 (`results/v2/checker_b_heldout_120.json`). Together with the earlier 25-plant run (270 / 270) that is 1540 held-out tasks, no disagreement. Limits: same generator and public legend as the tuning set, so this shows B generalises to new random plants of this drawing style, not to other drawing styles or real scans; same author for both checkers.

@@ -4,7 +4,7 @@
 - S1 `docs/REQUIREMENTS.md`: Track 2 problem statement as PARAPHRASED R1-R6, from https://hack2skill.com/event/innodata, public page, verified 2026-11-13 23:40 IST. The verbatim wording is stored below ('Official Track 2 text', read by Mohit 2026-12-04); this paraphrase predates it; `monitoring/snapshots/2026-11-13_event.json` keeps structured summaries (track2_eval, track2_submit, rules). My own re-fetch on 2026-12-04 returned only an empty JavaScript shell; the verbatim text comes from Mohit's reading of the page.
 - S2 snapshots `2026-11-14_dashboard.json` (submission form fields) and `2026-12-03_event_dashboard.json`.
 - S3 organiser e-mail clarifications of 2026-11-14 (Hack2skill support), recorded in S1.
-- S5 **Official page read live by Mohit in Chrome, 2026-12-04 20:58 IST** (https://hack2skill.com/event/innodata), relayed to me in chat, not fetched by me (my own fetch returned an empty shell). It states: Team Size 1-4, "solo or teams of up to 4"; deadline 6 December 2026 11:59 PM IST. Track 2 text as relayed: pipeline for synthetic images and visual questions with verified answers, plus a testing framework showing strengths and weaknesses of multimodal AI. Submit: working solution, source code, setup instructions, sample outputs, validation evidence, brief technical explanation. This confirms R1-R6 and C1-C4 in substance; verbatim wording is now stored in the section 'Official Track 2 text' below.
+- S5 **Official page read live by Mohit in Chrome, 2026-12-04 20:58 IST** (https://hack2skill.com/event/innodata), relayed to me in chat, not fetched by me (my own fetch returned an empty shell). It states: Team Size 1-4, "solo or teams of up to 4"; event-page deadline 6 December 2026 11:59 PM IST (the dashboard says 11:55 PM, which we use). Track 2 text as relayed: pipeline for synthetic images and visual questions with verified answers, plus a testing framework showing strengths and weaknesses of multimodal AI. Submit: working solution, source code, setup instructions, sample outputs, validation evidence, brief technical explanation. This confirms R1-R6 and C1-C4 in substance; verbatim wording is now stored in the section 'Official Track 2 text' below.
 - S4 organiser deck template "Innodata | IDEA SUBMISSION" (uploaded file) and the user's list of its 11 slide headings.
 
 | # | Requirement (source) | Where in the project | Status | Notes |
@@ -32,7 +32,7 @@
 | F4 | Form: demo video link (S2) | none | nahi | tomorrow, with Mohit |
 | F5 | Form: solution deck PDF <= 5 MB (S2) | deck/IsoFactory_Innodata_IDEA_SUBMISSION.pdf, ~1.07 MB, 17 pages | done | |
 | T1 | Team size 1-4: "solo or teams of up to 4" (S5) | solo team "IsoFactory" (leader Mohit Katara) | done | solo is allowed; my earlier "3-4 members, solo not accepted" note (from the 2026-11-13 paraphrase) was wrong and is withdrawn |
-| T2 | Deadline: 6 December 2026, 11:59 PM IST (S5) | n/a | open | earlier notes said 11:55 PM; the live page reading (S5) says 11:59 PM, use that |
+| T2 | Deadline: **6 December 2026, 11:55 PM IST** on the Participant Dashboard (recorded 2026-11-14, confirmed by Mohit 2026-12-05); the event page text read on 2026-12-04 says 11:59 PM IST | n/a | open | the two sources differ by 4 minutes; **plan for 11:55 PM**, the earlier one. My earlier edit of this doc to 11:59 was wrong and is reverted |
 | X1 | Own API keys / free tiers / open-source models allowed; document every model/library/tool (S3) | docs/MODEL_EXPERIMENTS.md, TECHNICAL_EXPLANATION.md | done | |
 | X2 | 100-200 tasks per model is acceptable (S3) | 238 tasks on flash-lite, subsets elsewhere | done | |
 | X3 | Template deck, 11 slides (S4) | deck (11 main + 6 appendix) | done | exact 11th heading unconfirmed |
@@ -52,7 +52,7 @@
 
 **Criteria:** Working Implementation 25 %, Accuracy & Validation 25 %, Meaningful Variation 20 %, Originality & Engineering 15 %, Practical Impact & Clarity 15 %.
 
-**Team size:** 1-4. **Deadline:** 6 Dec 2026, 11:59 PM IST.
+**Team size:** 1-4. **Deadline:** 6 Dec 2026, 11:59 PM IST as read on the event page; the Participant Dashboard says 11:55 PM IST. Use 11:55 PM.
 
 ### Where each official line lives in the project
 | Official line | Project location | Status |

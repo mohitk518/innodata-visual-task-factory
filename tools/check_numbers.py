@@ -2,10 +2,10 @@
 Usage: python tools/check_numbers.py   (exit 1 on any miss; deck PDF checked if pdftotext exists)"""
 import subprocess, sys
 NEED = {
-    "README.md": ["1131 / 1131", "1346 / 1346", "2792 / 2792", "270 / 270", "1260 / 1260", "176 / 176"],
-    "docs/VALIDATION.md": ["1131 / 1131", "270 / 270", "1260 / 1260", "2792", "788 / 788", "953", "1051"],
+    "README.md": ["1131 / 1131", "1346 / 1346", "2792 / 2792", "1270 / 1270", "1260 / 1260", "176 / 176"],
+    "docs/VALIDATION.md": ["1131 / 1131", "1270 / 1270", "1260 / 1260", "2792", "788 / 788", "953", "1051"],
     "docs/SLD_DOMAIN.md": ["382 / 382", "788 / 788", "458"],
-    "docs/REQUIREMENTS_TRACEABILITY.md": ["1-4", "11:59 PM"],
+    "docs/REQUIREMENTS_TRACEABILITY.md": ["1-4", "11:55 PM"],
 }
 DECK = "deck/IsoFactory_Innodata_IDEA_SUBMISSION.pdf"
 DECK_NEED = ["1131", "1346", "2792", "1260", "1131/1131", "57 pass"]

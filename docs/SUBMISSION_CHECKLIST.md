@@ -1,4 +1,4 @@
-# Submission checklist (dashboard form closes Sun 6 Dec 2026, 11:59 PM IST)
+# Submission checklist (dashboard form closes Sun 6 Dec 2026, 11:55 PM IST)
 
 - [ ] **Team of 3–4 formed on the dashboard before Sun 6 Dec 4:06 PM IST** (currently no team)
 - [ ] Challenge = Visual Task Factory

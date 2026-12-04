@@ -98,20 +98,21 @@ tb(s,0.31,4.72,8.5,0.25,[("Prior work read via poster and abstract only (docs/OR
 # ---- slide 4 Features
 s=S[3]; drop(s,{80}); heading(s,"List of features offered by the solution")
 cw,gap,x0=2.72,0.17,0.31
-def ftile(i,row,h,y):
-    x=x0+i*(cw+gap); box(s,x,y,cw,h); return x
+TW=[2.5,3.9,2.0]; TX=[x0,x0+TW[0]+gap,x0+TW[0]+TW[1]+2*gap]
 y1,h1=1.25,2.45
-x=ftile(0,0,h1,y1); 
-pic(s,'classic.png',x+0.08,y1+0.1,w=1.5); pic(s,'blueprint.png',x+1.62,y1+0.1,w=1.0); pic(s,'warm.png',x+1.62,y1+0.9,w=1.0)
-tb(s,x,y1+1.62,cw,0.8,[("3 visual styles",13,{'head':True,'color':BLUE}),("classic, blueprint, warm; one drawing standard",11,{'before':2})])
-x=ftile(1,0,h1,y1); pic(s,'classic.png',x+0.06,y1+0.2,w=1.29); pic(s,'twin.png',x+1.37,y1+0.2,w=1.29)
-tb(s,x,y1+1.25,cw,1.2,[("One-symbol twins",13,{'head':True,'color':BLUE}),("one valve differs, the answer flips",11,{'before':2})])
-x=ftile(2,0,h1,y1); pic(s,'classic.png',x+0.06,y1+0.2,w=1.6)
-tb(s,x+1.7,y1+0.4,1.0,0.9,[("hollow = CLOSED",11.5,{'bold':True,'color':ORG})])
-tb(s,x,y1+1.45,cw,0.9,[("Legend-flip twins",13,{'head':True,'color':BLUE}),("same image, opposite legend",11,{'before':2})])
+for k in range(3): box(s,TX[k],y1,TW[k],h1)
+x=TX[0]
+pic(s,'classic.png',x+0.08,y1+0.1,w=1.4); pic(s,'blueprint.png',x+1.55,y1+0.1,w=0.9); pic(s,'warm.png',x+1.55,y1+0.75,w=0.9)
+tb(s,x,y1+1.55,TW[0],0.9,[("3 visual styles",13,{'head':True,'color':BLUE}),("classic, blueprint, warm; one drawing standard",11,{'before':2})])
+x=TX[1]
+pic(s,'classic.png',x+0.1,y1+0.1,w=1.8); pic(s,'twin.png',x+2.0,y1+0.1,w=1.8)
+tb(s,x,y1+1.5,TW[1],0.9,[("One-symbol twins",13,{'head':True,'color':BLUE}),("one valve differs, the answer flips",11,{'before':2})])
+x=TX[2]
+pic(s,'classic.png',x+0.08,y1+0.1,w=1.84)
+tb(s,x,y1+1.5,TW[2],0.9,[("Legend-flip twins",13,{'head':True,'color':BLUE}),("same image, opposite legend (hollow = CLOSED)",11,{'before':2})])
 y2,h2=y1+h1+0.12,0.95
 for i,(big,lab) in enumerate([("11","question families"),("1131/1131","answers re-derived from pixels"),("3 modes","harness: image, blind, step-by-step")]):
-    x=ftile(i,1,h2,y2); tb(s,x,y2,cw,h2,[(big,24,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(lab,12,{'color':INK,'align':PP_ALIGN.CENTER,'before':3})],anchor=MSO_ANCHOR.MIDDLE)
+    xx=x0+i*(cw+gap); box(s,xx,y2,cw,h2); tb(s,xx,y2,cw,h2,[(big,24,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(lab,12,{'color':INK,'align':PP_ALIGN.CENTER,'before':3})],anchor=MSO_ANCHOR.MIDDLE)
 
 # ---- slide 5 Flow
 s=S[4]; drop(s,{87}); heading(s,"Process flow diagram or Use-case diagram")
@@ -182,7 +183,7 @@ j_=new_slide(); heading(j_,"60-second summary for judges")
 rows=[("What","A factory that draws diagrams, asks isolation (LOTO-type) questions, and checks every answer from the pixels"),
 ("Domains","P&ID (11 question families, 3 styles), electrical single-line (5) and relay ladder logic (5)"),
 ("Working","one command, no key: sh scripts/demo.sh; CI green: Docker build, fresh clone, tests"),
-("Accuracy","pixel verifier = key on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; second independent checker 1131/1131 (270/270 on fresh seeds); leakage test 0 of 11 families above null"),
+("Accuracy","pixel verifier = key on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; second independent checker 1131/1131 (1270/1270 on fresh plants); leakage test 0 of 11 families above null"),
 ("Variation","3 palettes, seeded generator, twins; robust mode for scans is experimental and mixed"),
 ("Original","legend-flip twins (identical image), checked key, mutation-tested benchmark"),
 ("Impact","screening set for model evaluation and drawing-reading practice; not a certified safety tool"),
@@ -195,7 +196,7 @@ for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
 tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
 b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
-rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("1131/1131","second, independent P&ID checker (own code), tuned on its own misses; 270/270 on 25 fresh plants"),("0 of 11","families above null with question text only; whatif 0.634 vs 0.624 only when plant-size counts are added")]
+rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("1131/1131","second, independent P&ID checker (own code), tuned on its own misses; 1270/1270 on 120 fresh plants"),("0 of 11","families above null with question text only; whatif 0.634 vs 0.624 only when plant-size counts are added")]
 for i,(n,l) in enumerate(rows):
     y=1.25+i*0.66; box(b,0.31,y,2.5,0.58,fill=CARD,line=None); tb(b,0.31,y,2.5,0.58,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.58,[(l,12,{})],anchor=MSO_ANCHOR.MIDDLE)
