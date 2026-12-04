@@ -50,7 +50,8 @@ def main(path, ntasks, out=None):
         if t["plant_seed"] not in seen and len(T) >= ntasks: break
         if t["plant_seed"] not in seen: seen.append(t["plant_seed"])
         T.append(t)
-    jobs = [(T, base, k, sd) for k in KINDS for sd in (SEEDS if k in NOISY else (0,))]
+    kinds = os.environ.get('ROB_KINDS', ','.join(KINDS)).split(',')
+    jobs = [(T, base, k, sd) for k in kinds for sd in (SEEDS if k in NOISY else (0,))]
     res = {}
     with mp.Pool(2) as pool:
         for kind, seed, r in pool.imap_unordered(_row, jobs):

@@ -78,7 +78,8 @@ Reading: the optional robust mode currently helps only in narrow cases and hurts
 | domain | tasks | independent pixel checker = answer key | pixel-edit mutation tests |
 |---|---|---|---|
 | P&ID (samples/v2, 11 families, 3 palettes) | 1131 | 1131/1131 | classic 176/176, warm 85/85, blueprint 85/85 |
-| Electrical single-line (samples/sld, 5 families + 2 twin types) | 506 | 506/506 | 1051/1051 (repaint 358, cut 339, short 354; 169 checks changed the answer) |
+| Electrical single-line v1 (samples/sld, 5 families + 2 twin types) | 506 | 506/506 (re-verified after the checker fix) | 1051/1051 (repaint 358, cut 339, short 354; 169 checks changed the answer) |
+| Electrical single-line v2 (samples/sld2: 3-bus chain with two ties, bypass isolators) | 458 | 458/458 | 953/953 (repaint 323, cut 308, short 322; 164 changed the answer); the first run was 945/953 and exposed a real checker bug and a mutation-tool bug, both fixed (docs/SLD_DOMAIN.md) |
 Sources: results/v2/*, results/v1/mutation_sweep_*.json, samples/sld/validation_report.json, results/v2/sld_mutation.json; reproduce with scripts/verify_all.sh and tools/sld_verify.py / tools/sld_mutation.py. The checker and the key were written by the same author (shared misreading of the rules is possible); the human check (28 P&ID tasks) is still to be done and does not cover SLD.
 
 ## Default behaviour of the robust mode
