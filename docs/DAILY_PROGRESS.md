@@ -18,7 +18,7 @@
 - Event page: WebFetch returns empty JS shell; Chrome extension not reachable from mobile → monitor prompt updated.
 
 ## 2026-11-14 (Sat) — day
-- Dashboard verified: registered, NO TEAM yet; submission form fields recorded; deadlines 6 Dec 4:06 PM (team) / 11:55 PM IST (submission).
+- Dashboard verified: registered, NO TEAM yet; submission form fields recorded; deadlines 6 Dec 4:06 PM (team) / 11:59 PM IST (submission).
 - Deep research report (originality audit): closest prior work TopoPID-VQA (arXiv 2609.05880); valve-state/check-direction/LOTO/cut-set/single-valve twins/pixel re-derivation not found in sources reviewed. Originality risk: medium.
 - 12:13 IST: user emailed support+innodata@hack2skill.com asking when/how model API access + credits are issued, target models, whether team formation is a prerequisite, and usage rules. Awaiting reply.
 - 14:11 IST: organiser reply #1 (Simarjit Mukherjee, Hack2skill): AI model credits are reserved for FINALIST teams only; none shared now; solve tracks with own tools.
