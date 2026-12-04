@@ -101,9 +101,21 @@ class RasterSLD:
         if d["tag"] is None:
             y0, y1, x0, x1 = d["box"]
             cy = (y0 + y1) // 2
-            d["tag"] = _read(self.rgb, (cy - 9, cy + 9, x1 + 2, x1 + 80), "dev", self._ocr) or \
+            # a neighbouring device on the same row (bypass isolator beside a breaker)
+            # must not leak into the tag crop: stop the crop at its box
+            rx, lx = x1 + 80, x0 - 80
+            for o in self.devs:
+                if o is d:
+                    continue
+                oy0, oy1, ox0, ox1 = o["box"]
+                if oy0 < cy < oy1:
+                    if ox0 >= x1 and ox0 - 2 < rx:
+                        rx = ox0 - 2
+                    if ox1 <= x0 and ox1 + 2 > lx:
+                        lx = ox1 + 2
+            d["tag"] = (_read(self.rgb, (cy - 9, cy + 9, x1 + 2, rx), "dev", self._ocr) if rx - x1 >= 30 else None) or \
                 _read(self.rgb, (y1 + 2, y1 + 20, x0 - 30, x1 + 30), "dev", self._ocr) or \
-                _read(self.rgb, (cy - 9, cy + 9, x0 - 80, x0 - 2), "dev", self._ocr)
+                (_read(self.rgb, (cy - 9, cy + 9, lx, x0 - 2), "dev", self._ocr) if x0 - lx >= 30 else None)
         return d["tag"]
 
     # ---- semantics, re-implemented from the written rules

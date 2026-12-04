@@ -99,3 +99,17 @@ Sources: results/v2/*, results/v1/mutation_sweep_*.json, samples/sld/validation_
 | combined scan (3 seeds) | pending | pending | |
 
 Reading so far: robust v3 helps on blur and on gaussian noise, ties on JPEG, and is a little worse than plain on small rotation. Even where it helps it is far from clean accuracy (56/67 on blur, 31/67 on noise). It stays default-off; the answer key never depends on it.
+
+## Second independent P&ID checker (checker B), 2026-12-04
+
+`isofactory/verify_b.py` re-reads the PNG with no code from the main pixel checker (A): nearest-palette-colour classes, valve detection by FFT template matching, pipe nets from connected components plus a crossing-bridge rule, its own BFS / Dijkstra semantics. It shares only `spec.py` (the public legend). Run: `tools/checker_b_agree.py samples/v2` over all 1131 tasks (292 image/palette pairs).
+
+| Pair | Agree | Rate |
+|---|---|---|
+| A vs stored answers | 1131 / 1131 | 100 % |
+| B vs stored answers | 1084 / 1131 | 95.8 % |
+| A vs B | 1084 / 1131 | 95.8 % |
+
+**All 47 disagreements are errors of B, not of A** (every one has A == stored answer). They fall on 19 of 100 plants: reach_set 6, isolate_set 8, isolate_ops 3, pair_state 8, pair_legend 6, pair_dbb 5, pair_check 3, isolated 3, whatif 3, flow 1, double_block 1. Valve tags and open/closed/locked states were read correctly in the plant inspected (02004); what B gets wrong is net connectivity (reach sets too small, isolate sets too large).
+
+**Likely cause (correlation, not proven):** 18 of the 19 bad plants contain two crossings on neighbouring grid cells, against 1 of 36 plants without adjacent crossings; 18 of 64 plants with adjacent crossings fail. B's crossing-bridge rule (pipe | gap | thin run | gap | pipe) is tuned for single crossings. B was not fixed after this run; the number above is the honest first result. Consequence: B is evidence that the stored answers are reproducible by a second reader on 95.8 % of tasks and that the 4.2 % gap is B's weakness; it is not yet a second 100 % verifier. Same author for both checkers.

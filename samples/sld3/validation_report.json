@@ -1,13 +1,13 @@
 {
  "n": 382,
- "agree": 379,
+ "agree": 382,
  "by_family": {
   "energized": [
    60,
    60
   ],
   "whatif": [
-   57,
+   60,
    60
   ],
   "isolated": [
@@ -31,24 +31,5 @@
    54
   ]
  },
- "disagreements": [
-  [
-   "sld-09010-0127-whatif",
-   "whatif",
-   "None",
-   "yes"
-  ],
-  [
-   "sld-09011-0141-whatif",
-   "whatif",
-   "None",
-   "yes"
-  ],
-  [
-   "sld-09017-0218-whatif",
-   "whatif",
-   "None",
-   "no"
-  ]
- ]
+ "disagreements": []
 }

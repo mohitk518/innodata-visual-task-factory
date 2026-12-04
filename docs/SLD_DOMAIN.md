@@ -33,3 +33,14 @@ Not built: ring / cross-tie loops, parallel trains, nested isolation, a third do
 - One simple topology family (2 buses at most, radial feeders, one optional dual-fed load); synthetic, clean rendering, one palette. The checker relies on the drawing conventions in the prompt (colours, circle = source, rectangle = load) and has no noise-robust mode.
 - The harness's `pixel-verifier` baseline and the misreading-attribution analysis are written for the P&ID domain; for SLD tasks use `tools/sld_verify.py` (checker) and the generic `evaluate` runs. The answer key (solver) and checker were written by the same author, so shared misunderstandings of the semantics are possible; the human check form does not cover SLD yet.
 - Balanced yes/no per family (see tasks); the `safe` family is ~60% "no".
+
+## Profile v3: ring main (added 2026-12-04)
+
+`generate(seed, profile="v3")` adds, to 3-bus plants (probability 0.8), a ring edge BUS-C to BUS-A drawn as a polyline around the diagram, with a breaker, an isolator-breaker pair and a breaker-isolator pair in series. Mutation uses a poly-segment cut.
+
+| Check | Result |
+|---|---|
+| Pixel checker vs stored answers (`samples/sld3`, 30 plants) | 382 / 382 (energized 60, whatif 60, isolated 60, safe 60, cutset 28, pair_state 60, pair_legend 54) |
+| Mutation (15 plants, 90 mutated images) | 788 / 788 checks, 127 of them changed the answer; no failures |
+
+**Bug found by v3 and fixed:** the first run gave 379 / 382 and 777 / 788. A bypass isolator drawn beside a breaker had its tag crop run into the neighbour's box, so the checker read the neighbour's tag (duplicate tag CB-807) and returned no answer for 3 whatif tasks. Fix: the tag crop now stops at a neighbouring device's box on the same row. The first-run numbers are why the final ones can be trusted; v1 and v2 were re-verified after the fix (see below).

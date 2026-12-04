@@ -4,165 +4,27 @@
  "checks": 788,
  "repaint": {
   "checks": 266,
-  "agree": 262,
+  "agree": 266,
   "changed_answer": 59,
-  "changed_and_agree": 57
+  "changed_and_agree": 59
  },
  "cut": {
   "checks": 256,
-  "agree": 252,
+  "agree": 256,
   "changed_answer": 47,
-  "changed_and_agree": 45
+  "changed_and_agree": 47
  },
  "short": {
   "checks": 266,
-  "agree": 263,
+  "agree": 266,
   "changed_answer": 21,
   "changed_and_agree": 21
  },
  "all": {
   "checks": 788,
-  "agree": 777,
+  "agree": 788,
   "changed_answer": 127,
-  "changed_and_agree": 123
+  "changed_and_agree": 127
  },
- "failures": [
-  {
-   "kind": "repaint",
-   "family": "whatif",
-   "ok": false,
-   "changed": true,
-   "seed": 9010,
-   "id": "sld-09010-0127-whatif",
-   "exp": "no",
-   "got": null,
-   "removed": []
-  },
-  {
-   "kind": "cut",
-   "family": "whatif",
-   "ok": false,
-   "changed": true,
-   "seed": 9010,
-   "id": "sld-09010-0127-whatif",
-   "exp": "no",
-   "got": null,
-   "removed": [
-    "CB-835"
-   ]
-  },
-  {
-   "kind": "short",
-   "family": "whatif",
-   "ok": false,
-   "changed": false,
-   "seed": 9010,
-   "id": "sld-09010-0127-whatif",
-   "exp": "yes",
-   "got": null,
-   "removed": [
-    "CB-107"
-   ]
-  },
-  {
-   "kind": "repaint",
-   "family": "whatif",
-   "ok": false,
-   "changed": true,
-   "seed": 9010,
-   "id": "sld-09010-0127-whatif",
-   "exp": "no",
-   "got": null,
-   "removed": []
-  },
-  {
-   "kind": "cut",
-   "family": "whatif",
-   "ok": false,
-   "changed": false,
-   "seed": 9010,
-   "id": "sld-09010-0127-whatif",
-   "exp": "yes",
-   "got": null,
-   "removed": [
-    "CB-971",
-    "DS-548"
-   ]
-  },
-  {
-   "kind": "short",
-   "family": "whatif",
-   "ok": false,
-   "changed": false,
-   "seed": 9010,
-   "id": "sld-09010-0127-whatif",
-   "exp": "yes",
-   "got": null,
-   "removed": [
-    "CB-107"
-   ]
-  },
-  {
-   "kind": "repaint",
-   "family": "whatif",
-   "ok": false,
-   "changed": false,
-   "seed": 9011,
-   "id": "sld-09011-0141-whatif",
-   "exp": "yes",
-   "got": null,
-   "removed": []
-  },
-  {
-   "kind": "cut",
-   "family": "whatif",
-   "ok": false,
-   "changed": true,
-   "seed": 9011,
-   "id": "sld-09011-0141-whatif",
-   "exp": "no",
-   "got": null,
-   "removed": [
-    "CB-514"
-   ]
-  },
-  {
-   "kind": "repaint",
-   "family": "whatif",
-   "ok": false,
-   "changed": false,
-   "seed": 9011,
-   "id": "sld-09011-0141-whatif",
-   "exp": "yes",
-   "got": null,
-   "removed": []
-  },
-  {
-   "kind": "cut",
-   "family": "whatif",
-   "ok": false,
-   "changed": false,
-   "seed": 9011,
-   "id": "sld-09011-0141-whatif",
-   "exp": "yes",
-   "got": null,
-   "removed": [
-    "CB-649",
-    "DS-662"
-   ]
-  },
-  {
-   "kind": "short",
-   "family": "whatif",
-   "ok": false,
-   "changed": false,
-   "seed": 9011,
-   "id": "sld-09011-0141-whatif",
-   "exp": "yes",
-   "got": null,
-   "removed": [
-    "CB-913"
-   ]
-  }
- ]
+ "failures": []
 }
