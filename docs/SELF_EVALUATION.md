@@ -163,3 +163,15 @@ Why not 9+ (what is left, and who can do it):
 - **Originality (-1.8):** the TopoPID-VQA appendices A.10/A.11 were not read; the comparison rests on what was readable; no claim of "first".
 - **Impact (-3.4):** no user evidence (no practitioner has used it), model results are small and one model family, no video, public release not decided.
 Own-score 9+ is reached for none of the artefacts; the remaining gaps are mostly outside what the sandbox alone can do.
+
+## Per criterion: exactly what is missing to the target, and who can do it (2026-12-04, evening)
+"Sandbox" = I can do it here; "Mohit" = needs a human decision, a key, or a recording.
+
+| Criterion | Now -> target | Missing item | Sandbox | Mohit / video |
+|---|---|---|---|---|
+| Working | 22.5 -> 24.4 | (a) fresh-clone job in CI is green (done); (b) a strong-model run over a full subset on both domains; (c) walkthrough video; (d) Gemini key decision | CI, README quickstart, demo GIF (done); runs only with a key | key, video |
+| Accuracy | 21.1 -> 24.8 | (a) human check of 28 tasks and a second annotator (+3.0); (b) the SLD domain in the human check; (c) a verifier that is robust to scans (not achieved: robust mode mixed, off by default); (d) a checker written by someone other than the key's author | (b), (c) partly | (a), (d) |
+| Variation | 18.5 -> 19.5 | scan-robust verifier that wins; more topology families or palettes in SLD; a third domain (HVAC) | all three, at real cost | none |
+| Originality | 13.2 -> 15 | read TopoPID-VQA appendices A.10/A.11 and PIDQA/ChatP&ID in full; a user-visible novelty claim that survives that reading | partly (reading) | judgement on claims |
+| Impact | 11.6 -> 15 | video (+2.0); one practitioner or reviewer who used it; two or more models with repeats; public release | model runs need a key; release needs approval | video, user evidence, release |
+Not reachable from the sandbox alone: human check, video, key, user evidence. I do not expect every target to be reached.

@@ -68,7 +68,7 @@ Tool: tools/verifier_robustness2.py (raw: results/v2/verifier_robustness3.json).
 | blur 1.0 px | 34/67 | 30/67 | robust is WORSE overall here; on classic-palette images alone it fixed blur (12/12 on 2 images), so the sharpening/detector does not carry over to the blueprint and warm palettes |
 | JPEG q40 | 30/67 | 30/67 | no change |
 | rotation 1 deg | 65/67 | 41/67 | robust is clearly WORSE: the deskew step hurts for small angles that plain mode already tolerates; to fix: skip deskew below ~1.5 deg |
-| gaussian noise 25 (3 seeds) | pending | pending | |
+| gaussian noise 25, seed 0 / seed 1 | 20/67, 18/67 | 31/67, 32/67 | robust helps here (about +11 to +14 tasks); seed 2 pending |
 | salt-and-pepper 1% (3 seeds) | pending | pending | |
 | combined scan (3 seeds) | pending | pending | |
 

@@ -80,9 +80,9 @@ tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GR
 
 # ---- slide 2 Brief
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
-bul=["Generates P&ID-style diagrams in 3 visual styles","Asks lock-out / isolation questions in 11 families","Twin images flip the answer with one symbol","Every answer re-derived from the pixels alone","One command, no API key, no manual fixes"]
+bul=["Two domains: P&ID and electrical single-line diagrams","Asks lock-out / isolation questions in 11 families","Twin images flip the answer with one symbol","Every answer re-derived from the pixels alone","One command, no API key, no manual fixes"]
 tb(s,0.31,1.35,4.9,3.4,[("• "+b,15,{'before':9}) for b in bul])
-for i,(n,l) in enumerate([("1131/1131","verifier = answer key"),("176/176","classic mutations tracked"),("85/85","per new visual style")]):
+for i,(n,l) in enumerate([("1131 + 506","tasks, pixel verifier = key (2 domains)"),("176 + 1051","pixel-edit mutations tracked"),("0.407","real Gemini run; blind 0.472, reported as is")]):
     y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
     tb(s,5.5,y,3.3,1.0,[(n,26,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'color':GREY,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
 
@@ -90,10 +90,10 @@ for i,(n,l) in enumerate([("1131/1131","verifier = answer key"),("176/176","clas
 s=S[2]; drop(s,{73}); heading(s,"Opportunity")
 qa=[("How different is it from other existing ideas?","Work we reviewed (TopoPID-VQA, PIDQA) asks topology questions on a stateless graph. Here valve state, check-valve direction and the legend change the answer, and every key is re-derived from the pixels."),
 ("How will it solve the problem?","It generates unlimited diagrams, asks balanced isolation questions, verifies each answer independently, and reports twin metrics and named misreadings for any model."),
-("USP of the proposed solution","A checked answer key, one-symbol and legend-flip twins, and a mutation-tested verifier. One command, no API key, no manual fixes.")]
+("USP of the proposed solution","A checked answer key (1131 P&ID + 506 single-line tasks, all agree), one-symbol and legend-flip twins, mutation-tested verifier (176 + 1051). In the real run, the small model gave the same answer to both twins on 90-100% of pairs. One command, no API key.")]
 y=1.3
 for q,a in qa:
-    tb(s,0.31,y,8.5,1.15,[(q,14,{'head':True,'color':BLUE}),(a,12.5,{'before':3})]); y+=1.18
+    tb(s,0.31,y,8.5,1.15,[(q,14,{'head':True,'color':BLUE}),(a,12,{'before':3})]); y+=1.18
 tb(s,0.31,4.72,8.5,0.25,[("Prior work read via poster and abstract only (docs/ORIGINALITY_RESEARCH.md). No “first benchmark” claim.",9.5,{'color':GREY})],margin=0.02)
 
 # ---- slide 4 Features
@@ -177,6 +177,18 @@ def new_slide():
     for ph in list(ns.placeholders): ph._element.getparent().remove(ph._element)
     ns.shapes.add_picture(io.BytesIO(blob),Emu(-6150),Emu(0),Emu(9144003),Emu(5143493))
     return ns
+j_=new_slide(); heading(j_,"60-second summary for judges")
+rows=[("What","A factory that draws diagrams, asks isolation (LOTO-type) questions, and checks every answer from the pixels"),
+("Domains","P&ID (11 question families, 3 styles) and electrical single-line (5 families)"),
+("Working","one command, no key: sh scripts/demo.sh; CI green: Docker build, fresh clone, tests"),
+("Accuracy","pixel verifier = key on 1131 + 506 tasks; mutation tests 176 + 1051; leakage test 0 of 11 families above null"),
+("Variation","3 palettes, seeded generator, twins; robust mode for scans is experimental and mixed"),
+("Original","legend-flip twins (identical image), checked key, mutation-tested benchmark"),
+("Impact","screening set for model evaluation and drawing-reading practice; not a certified safety tool"),
+("Honest limits","synthetic drawings; one real model run (flash-lite 0.407); human check pending")]
+tb(j_,0.31,1.2,5.0,3.8,[(("%s: "%a)+b,10.5,{'before':5}) for a,b in rows])
+pic(j_,'pipeline_still.png',5.45,1.3,w=3.4)
+tb(j_,5.45,3.3,3.4,0.9,[("Demo material: docs/img/pipeline_demo.gif (5 frames from real files)",9.5,{'color':GREY})],margin=0.02)
 a=new_slide(); heading(a,"Appendix A. Finding: the factory caught a real weakness")
 for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-by-step, same 21 tasks"),("9/9","stronger model, step-by-step (CI 0.70–1.00)")]):
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
