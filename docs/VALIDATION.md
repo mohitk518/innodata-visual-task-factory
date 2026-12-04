@@ -69,7 +69,7 @@ Tool: tools/verifier_robustness2.py (raw: results/v2/verifier_robustness3.json).
 | JPEG q40 | 30/67 | 30/67 | no change |
 | rotation 1 deg | 65/67 | 41/67 | robust is clearly WORSE: the deskew step hurts for small angles that plain mode already tolerates; to fix: skip deskew below ~1.5 deg |
 | gaussian noise 25, seed 0 / seed 1 | 20/67, 18/67 | 31/67, 32/67 | robust helps here (about +11 to +14 tasks); seed 2 pending |
-| salt-and-pepper 1% (3 seeds) | pending | pending | |
+| salt-and-pepper 1% (seeds 0/1/2) | 32 / 30 / 36 of 67 | **57 / 56 / 61 of 67** | gain on all 3 seeds; raw: results/v2/verifier_robustness5.json |
 | combined scan (3 seeds) | pending | pending | |
 
 Reading: the optional robust mode currently helps only in narrow cases and hurts on small rotations and non-classic blur; it stays OFF by default and is not a claim of scan-grade reading. Pending rows will be added when the run finishes; no number here is estimated.
@@ -87,6 +87,8 @@ Sources: results/v2/*, results/v1/mutation_sweep_*.json, samples/sld/validation_
 ## Default behaviour of the robust mode
 `robust=False` is the default everywhere (verify_all.sh, evaluate, demo, CI); the numbers in the tables above for clean images are from the default mode. Robust mode is opt-in, and per the tables it hurts on small rotations and non-classic blur, so it is documented as experimental, not as a feature of the answer key.
 
+Example of the degradations (same crop, plant 02002): ![degraded](img/example_degraded.png)
+
 ## Robustness, final configuration ("v3": gated sharpening/median, no deskew below 1.5 degrees) — rows that have finished
 67 tasks, 6 plants, 3 palettes. Raw: results/v2/verifier_robustness4.json and verifier_robustness4b.json (the run continues in the background; rows not listed as numbers are pending, nothing is estimated). Earlier configuration (table above) is kept for the record: it was worse on blur and 1-degree rotation.
 
@@ -97,10 +99,10 @@ Sources: results/v2/*, results/v1/mutation_sweep_*.json, samples/sld/validation_
 | JPEG q40 | 30/67 | 30/67 | no gain |
 | rotation 1 deg | 65/67 | 62/67 | slightly worse than plain (was 41/67 before) |
 | gaussian noise 25, seed 0 | 20/67 | **31/67** | gain; seeds 1 and 2 pending in this configuration |
-| salt-and-pepper 1% (3 seeds) | pending | pending | |
+| salt-and-pepper 1% (seeds 0/1/2) | 32 / 30 / 36 of 67 | **57 / 56 / 61 of 67** | gain on all 3 seeds; raw: results/v2/verifier_robustness5.json |
 | combined scan (3 seeds) | pending | pending | |
 
-Reading so far: robust v3 helps on blur and on gaussian noise, ties on JPEG, and is a little worse than plain on small rotation. Even where it helps it is far from clean accuracy (56/67 on blur, 31/67 on noise). It stays default-off; the answer key never depends on it.
+Reading so far: robust v3 helps on blur, gaussian noise and salt-and-pepper, ties on JPEG, and is a little worse than plain on small rotation. Even where it helps it is far from clean accuracy (56/67 on blur, 31/67 on noise). It stays default-off; the answer key never depends on it.
 
 ## Second independent P&ID checker (checker B), 2026-12-04
 

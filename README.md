@@ -4,6 +4,11 @@ Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · solo team IsoFact
 
 **What it is.** A factory that draws piping diagrams (P&ID style), electrical single-line diagrams and relay ladder logic, asks the questions a lock-out / isolation check depends on, and checks every answer *from the pixels*, not only from the generator. Each diagram gets one-symbol twins (flip one valve, the answer flips) and legend-flip twins (identical image, inverted legend).
 
+**What is new / Kya naya hai.**
+1. **Legend-flip twins:** two tasks use a byte-identical image and only the legend is inverted, so the answer flips; a model that guesses from the picture alone gets exactly one of the two wrong.
+2. **Mutation testing of the checkers:** edit one symbol in the drawing, the pixel checker's answer must follow (P&ID 176, single-line 2792, ladder 1260 checks, all followed).
+3. **Two independent checkers** for P&ID: checker B is separate code that shares only the public legend (1270 / 1270 on 120 fresh plants). Limit: same author, same public legend.
+
 **Run it** (no API key, about 2 minutes):
 ```bash
 git clone https://github.com/mohitk518/innodata-visual-task-factory && cd innodata-visual-task-factory
@@ -18,7 +23,7 @@ sh scripts/demo.sh                        # generate -> pixel-verify -> baseline
 | ![example plant](docs/img/example_plant.png) | ![twin](docs/img/example_twin.png) |
 | Q: *With every valve in the position shown, can fluid flow from C-337 to D-380?* **Verified answer: yes** | Same question. **Verified answer: no** |
 
-"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Self-check (exits non-zero on failure, ~5 min): `sh scripts/verify_all.sh`. More: [validation](docs/VALIDATION.md) · [model runs](docs/MODEL_EXPERIMENTS.md) · [use cases](docs/USE_CASES.md) · [prior work](docs/PRIOR_WORK.md) · [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) · [self-evaluation](docs/SELF_EVALUATION.md).
+"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Self-check (exits non-zero on failure, ~5 min): `sh scripts/verify_all.sh`. More: [validation](docs/VALIDATION.md) · [model runs](docs/MODEL_EXPERIMENTS.md) · [use cases](docs/USE_CASES.md) · [prior work](docs/PRIOR_WORK.md) · [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) · [self-evaluation](docs/SELF_EVALUATION.md) · [real Gemini run, 12 examples + all 238 (open in browser)](results/gemini_report.html).
 
 **Why it matters.** Before maintenance, someone must show that equipment is isolated. One symbol decides it: a hollow or solid valve, a one-way check valve, a line that crosses another without connecting. We test whether models, and people, read those symbols. Not a plant-safety tool: synthetic drawings only, no certified procedure.
 
@@ -31,7 +36,7 @@ sh scripts/demo.sh                        # generate -> pixel-verify -> baseline
 | Third domain: relay ladder logic (Boolean reasoning) | 90 / 90 tasks; mutation 1260 / 1260 | docs/LADDER_DOMAIN.md |
 | Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1131 / 1131 after two rounds of fixes on its own misses (so not held-out); **1270 / 1270 on 120 fresh plants** (and 270 / 270 on 25 earlier ones), each run once without changes | docs/VALIDATION.md |
 | Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792; ladder 1260 / 1260 | docs/MUTATION_EVIDENCE.md, results/v2/ |
-| Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper and scan runs pending | docs/VALIDATION.md |
+| Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper (3 seeds) 30-36 -> 56-61 of 67; combined-scan run still pending | docs/VALIDATION.md |
 
 **Pending, not done:** human check of 28 tasks (by a person, not by us); multi-model evaluation (one small model run only, 238 tasks); demo video. Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.
 
