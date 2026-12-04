@@ -189,3 +189,25 @@ Changes since 86.9: CI now also clones fresh, installs, runs the one-command dem
 | Gap | | -1.6 | -3.6 | -1.0 | -1.7 | -3.0 | -11.2 |
 
 Robust mode: partial 67-task table in VALIDATION.md (noise rows still arriving): it helps on gaussian noise (about 31 vs 19 tasks), hurts on 1-degree rotation and non-classic blur; still off by default, no Variation credit. The per-criterion table above lists what is missing and who can do it. All numbers are my estimates.
+
+## SCORECARD 2026-12-04 (night): SLD v2 topologies, checker bug found by mutation, robust mode v3 (rows partly pending)
+What changed since 87.8: samples/sld2 (458 tasks, 3-bus chain with two ties, bypass isolators): checker 458/458, mutation 953/953; the mutation run found a real checker bug (forced-open vs toggle) and a mutation-tool bug, both fixed; v1 SLD re-verified 506/506; robust verifier v3 fixes blur (plain 34 of 67, robust 56) and tilt regressions, still mixed (JPEG no gain, small rotation slightly worse, noise partly better; salt-and-pepper and scan rows pending). Not done: third domain (HVAC/fire-water), ring/cross-tie and parallel-train topologies.
+
+| Criterion | Before (87.8 card) | Now | Target | Missing (kami) |
+|---|---|---|---|---|
+| Working /25 | 22.8 | 23.0 | 24.4 | video, strong-model run on both domains (needs key), Mohit's key decision |
+| Accuracy /25 | 21.2 | 21.8 | 24.8 | human check + second annotator (Mohit), checker written by a different author, scan-robust reading not achieved |
+| Variation /20 | 18.5 | 19.0 | 19.5 | third domain, ring/parallel-train topologies, robust rows still mixed |
+| Originality /15 | 13.3 | 13.6 | 15 | full read of TopoPID-VQA appendices, PIDQA, ChatP&ID; no "first" claim possible |
+| Impact /15 | 12.0 | 12.0 | 15 | video, a real user or reviewer, multi-model runs, public release |
+| **Total /100** | 87.8 | **89.4** | ~99 | -9.6 |
+
+Own score (/10): **Code 8.9** (SLD v2, CI incl. fresh clone, tests; held back by robust mode being mixed and a single-author key/checker), **Docs 8.6** (VALIDATION/SLD_DOMAIN/ORIGINALITY current and candid; no human-check table), **Deck 8.6** (17 slides, real numbers; not yet viewed in PowerPoint with the template fonts). None is 9+.
+
+What is left in the sandbox for 9+ (all my estimates):
+1. Third small domain (HVAC damper or fire-water) with generator + independent checker + mutation + twins, >= 200 tasks (+0.5 Variation, +0.3 Originality). Large: new renderer and checker.
+2. More SLD topologies: ring/cross-tie, parallel trains, nested isolation (+0.3 Variation).
+3. Finish the robustness run, then a stronger scan path (adaptive threshold, template matching of device symbols) for salt-and-pepper and scan; or write the negative result (+0.3 Accuracy at most).
+4. A second, differently-built checker for one domain (template matching vs the current colour/net method) to cut the single-author risk (+0.5 Accuracy).
+5. Refresh MODEL_EXPERIMENTS/README numbers once any model run exists (needs a key, so not from me).
+Not reachable here: human check, video, key, user evidence, public release.
