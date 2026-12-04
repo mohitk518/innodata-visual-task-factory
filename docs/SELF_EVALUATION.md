@@ -175,3 +175,17 @@ Own-score 9+ is reached for none of the artefacts; the remaining gaps are mostly
 | Originality | 13.2 -> 15 | read TopoPID-VQA appendices A.10/A.11 and PIDQA/ChatP&ID in full; a user-visible novelty claim that survives that reading | partly (reading) | judgement on claims |
 | Impact | 11.6 -> 15 | video (+2.0); one practitioner or reviewer who used it; two or more models with repeats; public release | model runs need a key; release needs approval | video, user evidence, release |
 Not reachable from the sandbox alone: human check, video, key, user evidence. I do not expect every target to be reached.
+
+## SCORECARD 2026-12-04 (late evening, after fresh-clone CI, both-domain validation summary, 60-second judge slide, demo GIF)
+Changes since 86.9: CI now also clones fresh, installs, runs the one-command demo + report and the SLD domain end to end (green); README quickstart is 3 commands; no hardcoded paths outside the deck builder's template argument; VALIDATION.md has both domains in one table and states robust mode is default-off; deck gained a 60-second summary slide and real numbers on Brief/Opportunity; docs/img/pipeline_demo.gif made from real files (raw material for the video, not a video).
+
+| | Own /10 | Working /25 | Accuracy /25 | Variation /20 | Originality /15 | Impact /15 | Jury total |
+|---|---|---|---|---|---|---|---|
+| Code | 8.8 | 18.7 | 13.0 | 16.4 | 7.7 | 1.0 | 56.8 |
+| Docs | 8.5 | 3.5 | 8.2 | 2.1 | 5.6 | 5.3 | 24.7 |
+| Deck (11 + 6 appendix slides) | 8.5 | 0.6 | 0.0 | 0.0 | 0.0 | 5.7 | 6.3 |
+| **All** | | **22.8** | **21.2** | **18.5** | **13.3** | **12.0** | **87.8** |
+| Target | 9+ | 24.4 | 24.8 | 19.5 | 15 | 15 | ~99 |
+| Gap | | -1.6 | -3.6 | -1.0 | -1.7 | -3.0 | -11.2 |
+
+Robust mode: partial 67-task table in VALIDATION.md (noise rows still arriving): it helps on gaussian noise (about 31 vs 19 tasks), hurts on 1-degree rotation and non-classic blur; still off by default, no Variation credit. The per-criterion table above lists what is missing and who can do it. All numbers are my estimates.
