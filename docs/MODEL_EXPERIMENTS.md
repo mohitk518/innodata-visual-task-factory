@@ -30,3 +30,16 @@ Provider: Google Gemini API, free tier, key in an environment variable only (nev
 
 ## Honest limits
 n is small everywhere except #1–#3; no run has repeats; free-tier quotas decide what could be run; one provider only. These rows support "the tasks are solvable from the image and the harness is sound; a small model fails mainly on valve state, check direction and the flipped legend", not any ranking of models.
+
+
+## 2026-12-05: relay-ladder and single-line domains (gemini-3.5-flash-lite, free tier, temperature 0, one reply per task)
+Run with `scripts/run_eval_ladder.sh` and `scripts/run_eval_sld.sh`; reports in results/ladder/REPORT_*.txt and results/sld/REPORT_*.txt; Wilson 95 % intervals.
+
+| Domain | n | Image | Blind (no picture) | Random baseline | Always-yes | Twin pairs both correct (image) |
+|---|---|---|---|---|---|---|
+| Relay ladder (all tasks) | 90 | 40 / 90 = 0.444 (0.346-0.547) | 45 / 90 = 0.500 | 40 / 90 = 0.444 | 0.500 | 2 / 20 |
+| Single-line (subset of 4 plants) | 47 | 24 / 47 = 0.511 (0.372-0.647) | 26 / 47 = 0.553 | 28 / 47 = 0.596 | 0.468 | 0 / 6 |
+
+Reading: on both domains this small model is indistinguishable from chance and from its own blind answers. That says the tasks are not solved by guessing from the text, and that a small model does not read these drawings; it does not rank models (one model, one run, small n).
+
+**Second model size not completed.** gemini-3.5-flash returned HTTP 429 (free-tier quota exceeded) after 31 of 90 ladder calls and 1 single-line call. I stopped it, as agreed (no billing). The partial caches are kept under results/ladder/gemini_gemini-3.5-flash and results/sld/gemini_gemini-3.5-flash* for the record; they are incomplete and not reported as results.

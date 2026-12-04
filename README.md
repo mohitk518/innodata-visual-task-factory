@@ -35,6 +35,8 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 
 **Proved so far:** an independent pixel checker agrees with every stored answer (1131 P&ID + 1346 single-line + 90 ladder-logic tasks); mutation tests confirm the checker follows single-symbol edits; a second, separately written P&ID checker agrees on 1131 / 1131 (tuned on its own misses) and 1270 / 1270 on 120 fresh plants. **Fresh-clone check (2026-12-05):** `pytest` 57 passed, 2 skipped; GitHub Actions Docker build + key-free run + pytest green on main (the Docker daemon is not available in my workspace, so the Docker run is evidenced by CI only).
 
+**Model runs (gemini-3.5-flash-lite only; the larger flash model hit its free quota):** P&ID macro 0.407 (blind 0.472), ladder 0.444 (blind 0.500, random 0.444), single-line subset 0.511 (blind 0.553, random 0.596): all near chance ([details](docs/MODEL_EXPERIMENTS.md)).
+
 **Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
 
 | Diagram | Same diagram, one valve changed |

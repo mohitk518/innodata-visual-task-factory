@@ -246,6 +246,6 @@ tbl.columns[0].width=Emu(int(1.7*914400)); tbl.columns[1].width=Emu(int(1.0*9144
 tb(g_,0.31,3.7,4.6,1.2,[("Crop of plant 02002: clean, blur, JPEG, scan-like. Robust mode is optional and off by default; it hurts a little on small rotation. Raw: results/v2/verifier_robustness*.json",10,{'color':GREY})],margin=0.02)
 h_=new_slide(); heading(h_,"Appendix H. Real model run, saved results (Gemini flash-lite)")
 pic(h_,'gem_sum.png',0.31,1.2,w=3.4); pic(h_,'gem_ex.png',4.3,1.2,w=3.9)
-tb(h_,0.31,4.6,8.5,0.5,[("results/gemini_report.html: 238 tasks, macro 0.407, blind 0.472; one small model, one run. Right: top of one wrong-answer card (excerpt). Call time, API model version, run commit: not recorded.",10,{'color':GREY})],margin=0.02)
+tb(h_,0.31,4.6,8.5,0.5,[("results/gemini_report.html: 238 tasks, macro 0.407, blind 0.472; one small model, one run. Also flash-lite: ladder 0.444 (blind 0.500), single-line subset 0.511 (blind 0.553), near chance. Right: top of one wrong-answer card (excerpt). Call time, API model version, run commit: not recorded.",10,{'color':GREY})],margin=0.02)
 p.save(os.environ.get('IDEA_OUT','IsoFactory_Innodata_IDEA_SUBMISSION.pptx'))
 print('saved')

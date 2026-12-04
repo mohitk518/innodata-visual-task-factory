@@ -1,0 +1,40 @@
+
+results/sld/gemini_gemini-3.5-flash-lite: answered 47/47 tasks, accuracy 24/47 = 0.511 CI (0.372, 0.647)
+  cutset       2/3  0.67  CI (0.208, 0.939)
+  energized    3/8  0.38  CI (0.137, 0.694)
+  isolated     4/8  0.50  CI (0.215, 0.785)
+  pair_legend  2/4  0.50  CI (0.15, 0.85)
+  pair_state   4/8  0.50  CI (0.215, 0.785)
+  safe         5/8  0.62  CI (0.306, 0.863)
+  whatif       4/8  0.50  CI (0.215, 0.785)
+  twin pairs both correct: 0/6
+
+results/sld/gemini_gemini-3.5-flash-lite-blind: answered 47/47 tasks, accuracy 26/47 = 0.553 CI (0.412, 0.686)
+  cutset       2/3  0.67  CI (0.208, 0.939)
+  energized    5/8  0.62  CI (0.306, 0.863)
+  isolated     4/8  0.50  CI (0.215, 0.785)
+  pair_legend  2/4  0.50  CI (0.15, 0.85)
+  pair_state   4/8  0.50  CI (0.215, 0.785)
+  safe         4/8  0.50  CI (0.215, 0.785)
+  whatif       5/8  0.62  CI (0.306, 0.863)
+  twin pairs both correct: 0/6
+
+results/sld/gemini_gemini-3.5-flash-lite-base-random: answered 47/47 tasks, accuracy 28/47 = 0.596 CI (0.453, 0.724)
+  cutset       2/3  0.67  CI (0.208, 0.939)
+  energized    4/8  0.50  CI (0.215, 0.785)
+  isolated     4/8  0.50  CI (0.215, 0.785)
+  pair_legend  4/4  1.00  CI (0.51, 1.0)
+  pair_state   6/8  0.75  CI (0.409, 0.929)
+  safe         6/8  0.75  CI (0.409, 0.929)
+  whatif       2/8  0.25  CI (0.071, 0.591)
+  twin pairs both correct: 4/6
+
+results/sld/gemini_gemini-3.5-flash-lite-base-always-yes: answered 47/47 tasks, accuracy 22/47 = 0.468 CI (0.333, 0.608)
+  cutset       2/3  0.67  CI (0.208, 0.939)
+  energized    3/8  0.38  CI (0.137, 0.694)
+  isolated     4/8  0.50  CI (0.215, 0.785)
+  pair_legend  2/4  0.50  CI (0.15, 0.85)
+  pair_state   4/8  0.50  CI (0.215, 0.785)
+  safe         4/8  0.50  CI (0.215, 0.785)
+  whatif       3/8  0.38  CI (0.137, 0.694)
+  twin pairs both correct: 0/6
