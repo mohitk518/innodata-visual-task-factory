@@ -100,16 +100,16 @@ s=S[3]; drop(s,{80}); heading(s,"List of features offered by the solution")
 cw,gap,x0=2.72,0.17,0.31
 def ftile(i,row,h,y):
     x=x0+i*(cw+gap); box(s,x,y,cw,h); return x
-y1,h1=1.25,2.0
+y1,h1=1.25,2.45
 x=ftile(0,0,h1,y1); 
-for k,im in enumerate(['classic.png','blueprint.png','warm.png']): pic(s,im,x+0.08+k*0.88,y1+0.1,w=0.84)
-tb(s,x,y1+0.75,cw,1.2,[("3 visual styles",13,{'head':True,'color':BLUE}),("classic, blueprint, warm; one drawing standard",11,{'before':2})])
-x=ftile(1,0,h1,y1); pic(s,'classic.png',x+0.1,y1+0.1,w=1.25); pic(s,'twin.png',x+1.37,y1+0.1,w=1.25)
-tb(s,x,y1+1.0,cw,1.0,[("One-symbol twins",13,{'head':True,'color':BLUE}),("one valve differs, the answer flips",11,{'before':2})])
-x=ftile(2,0,h1,y1); pic(s,'classic.png',x+0.1,y1+0.1,w=1.4)
-tb(s,x+1.55,y1+0.25,1.1,0.9,[("hollow = CLOSED",11.5,{'bold':True,'color':ORG})])
-tb(s,x,y1+1.1,cw,0.9,[("Legend-flip twins",13,{'head':True,'color':BLUE}),("same image, opposite legend",11,{'before':2})])
-y2,h2=y1+h1+0.17,1.4
+pic(s,'classic.png',x+0.08,y1+0.1,w=1.5); pic(s,'blueprint.png',x+1.62,y1+0.1,w=1.0); pic(s,'warm.png',x+1.62,y1+0.9,w=1.0)
+tb(s,x,y1+1.62,cw,0.8,[("3 visual styles",13,{'head':True,'color':BLUE}),("classic, blueprint, warm; one drawing standard",11,{'before':2})])
+x=ftile(1,0,h1,y1); pic(s,'classic.png',x+0.06,y1+0.2,w=1.29); pic(s,'twin.png',x+1.37,y1+0.2,w=1.29)
+tb(s,x,y1+1.25,cw,1.2,[("One-symbol twins",13,{'head':True,'color':BLUE}),("one valve differs, the answer flips",11,{'before':2})])
+x=ftile(2,0,h1,y1); pic(s,'classic.png',x+0.06,y1+0.2,w=1.6)
+tb(s,x+1.7,y1+0.4,1.0,0.9,[("hollow = CLOSED",11.5,{'bold':True,'color':ORG})])
+tb(s,x,y1+1.45,cw,0.9,[("Legend-flip twins",13,{'head':True,'color':BLUE}),("same image, opposite legend",11,{'before':2})])
+y2,h2=y1+h1+0.12,0.95
 for i,(big,lab) in enumerate([("11","question families"),("1131/1131","answers re-derived from pixels"),("3 modes","harness: image, blind, step-by-step")]):
     x=ftile(i,1,h2,y2); tb(s,x,y2,cw,h2,[(big,24,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(lab,12,{'color':INK,'align':PP_ALIGN.CENTER,'before':3})],anchor=MSO_ANCHOR.MIDDLE)
 
@@ -128,11 +128,12 @@ tb(s,0.31,4.2,8.5,0.7,[("Use case: a model team runs the harness on the task pac
 
 # ---- slide 6 Wireframes
 s=S[5]; drop(s,{94}); heading(s,"Wireframes/Mock diagrams of the proposed solution (optional)")
-pic(s,'classic.png',0.31,1.35,w=3.3)
-tb(s,0.31,3.7,3.3,0.3,[("1  Task image (PNG)",12,{'bold':True})])
-card(s,3.85,1.35,2.45,2.35,"2  Task card","Legend text, then the question, then “Reply with JSON only: yes / no”.",13,12)
-card(s,6.45,1.35,2.4,2.35,"3  Report","Macro accuracy, per-family accuracy with 95% CI, twin metrics, misreading causes.",13,12)
-tb(s,0.31,4.2,8.5,0.6,[("No web UI: the product is the generator, harness and reports. The human-check form is a single HTML page.",12,{'color':GREY})])
+pic(s,'classic.png',0.31,1.25,w=4.15)
+tb(s,0.31,4.2,4.15,0.3,[("Task image (PNG), samples/v2 plant 02000",11,{'bold':True})],margin=0.02)
+card(s,4.7,1.25,4.15,1.55,"Task card (real task 02000-07)","Legend text (“hollow = OPEN, solid red = CLOSED”, …), then: With every valve in the position shown, can fluid flow from C-337 to D-380? Reply with JSON only: yes / no.",12,10.5)
+card(s,4.7,2.9,4.15,0.62,"Verified answer: yes","graph solver and pixel checker agree",12,10.5)
+card(s,4.7,3.62,4.15,0.62,"Twin: one valve changed, answer: no","same question, same legend; scored as a pair",12,10.5)
+tb(s,0.31,4.6,8.5,0.35,[("No web UI: the product is the generator, harness and reports. The human-check form is a single HTML page.",11,{'color':GREY})],margin=0.02)
 
 # ---- slide 7 Architecture
 s=S[6]; drop(s,{101}); heading(s,"Architecture diagram of the proposed solution")
