@@ -2,6 +2,12 @@
 
 Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · status: v2 prototype
 
+**Who uses it, and why**
+- *Plant-safety and LOTO teams:* a practice and screening set that checks whether a reader of drawings (person or model) tells open from closed, check valves from isolation, crossings from junctions.
+- *Model-evaluation teams:* verified answers (solver and pixel verifier agree), twin pairs that expose answers not tied to the picture, a leakage test and a key-free harness.
+- *Benchmark builders:* a seeded factory with two domains (P&ID, electrical single-line) and mutation tests to reuse for their own diagram tasks.
+- Not a plant-safety tool: synthetic drawings only, no certified procedure.
+
 ## In 30 seconds
 **What it is.** A factory that draws piping diagrams (P&ID style), asks the questions a lock-out / isolation check depends on, and checks every answer *from the pixels*, not only from the generator.
 **Why it matters.** Before maintenance, someone must show that equipment is isolated. One symbol decides it: a hollow or solid valve, a one-way check valve, a line that crosses another without connecting. We test whether models read those symbols.

@@ -190,5 +190,27 @@ c=new_slide(); heading(c,"Appendix C. Variation: three styles, same drawing stan
 for k,(im,lab) in enumerate([('classic.png','classic'),('blueprint.png','blueprint'),('warm.png','warm')]):
     pic(c,im,0.31+k*2.95,1.4,w=2.75); tb(c,0.31+k*2.95,3.35,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)
 tb(c,0.31,3.8,8.5,1.0,[("Also varied: 100 distinct topologies, locked valves, check valves, crossings, flipped legend, double-block isolation. Not varied: one domain (process plants), synthetic diagrams only.",12.5,{})])
+d_=new_slide(); heading(d_,"Appendix D. Second domain: electrical single-line diagrams")
+pic(d_,'sld.png',0.31,1.3,w=4.6)
+for i,(n,l) in enumerate([("506 / 506","independent pixel checker = answer key (5 families + 2 twin types)"),("1051 / 1051","pixel-edit mutations tracked (169 flipped an answer)")]):
+    y=1.3+i*1.05; box(d_,5.1,y,3.7,0.95,fill=CARD,line=None); tb(d_,5.1,y,3.7,0.95,[(n,20,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,10.5,{'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
+tb(d_,5.1,3.45,3.7,1.3,[("Open breakers do NOT isolate; only open isolators do (like check valves in the P&ID domain). Legend-flip twin: same pixels, opposite legend.",11,{})])
+tb(d_,0.31,4.1,4.6,0.8,[("One simple topology family, clean renders, no model run yet on this domain. docs/SLD_DOMAIN.md",10,{'color':GREY})],margin=0.02)
+e_=new_slide(); heading(e_,"Appendix E. Why it is new (what we could read of prior work)")
+rows=[("","TopoPID-VQA / PIDQA (as read)","IsoFactory"),
+("Valve open/closed state decides the answer","not described","yes: hollow vs solid"),
+("Answer key re-derived from pixels, independently","graph-derived answers","solver + pixel verifier: 1131/1131, 506/506"),
+("Tests of the benchmark itself (pixel mutations)","not described","classic 176/176, SLD 1051/1051"),
+("Minimal-pair and legend-flip twins","not described","one-symbol twins; byte-identical legend twins"),
+("Seeded generator, unlimited diagrams","fixed set of 500 sheets","yes, 3 palettes"),
+("Domains","P&ID","P&ID + electrical single-line")]
+tbl=e_.shapes.add_table(len(rows),3,Emu(int(0.31*914400)),Emu(int(1.25*914400)),Emu(int(8.5*914400)),Emu(int(3.0*914400))).table
+for r,row in enumerate(rows):
+    for c_,txt in enumerate(row):
+        cell=tbl.cell(r,c_); cell.text=txt
+        for para in cell.text_frame.paragraphs:
+            for run in para.runs: run.font.size=Pt(10.5); run.font.bold=(r==0 or c_==0)
+tbl.columns[0].width=Emu(int(3.1*914400)); tbl.columns[1].width=Emu(int(2.4*914400)); tbl.columns[2].width=Emu(int(3.0*914400))
+tb(e_,0.31,4.4,8.5,0.6,[("Read only the TopoPID-VQA poster page and the first part of its arXiv text: 'not described' means not seen there, not proven absent. Not claimed: first P&ID benchmark, real scans. docs/ORIGINALITY_RESEARCH.md",9.5,{'color':GREY})],margin=0.02)
 p.save('/home/claude/pptx_build/IsoFactory_Innodata_IDEA_SUBMISSION.pptx')
 print('saved')
