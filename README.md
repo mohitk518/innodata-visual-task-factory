@@ -41,11 +41,13 @@ minimal-pair twins** (one valve's state or one check valve's direction changed �
 | pair_dbb | minimal pair: one valve toggled flips the double-block answer | yes/no ×2 |
 | pair_legend | **legend-flip twin: byte-identical image, legend text inverted (hollow = CLOSED)**; answer flips — tests reading the legend, not a memorised convention | yes/no ×2 |
 
-## Quick start
+## Quick start (3 commands, no API key)
 ```bash
-pip install -r requirements.txt          # plus the tesseract binary (apt install tesseract-ocr)
-python -m isofactory generate --out samples/v1 --n 100 --seed 1000
-python -m pytest -q
+git clone https://github.com/mohitk518/innodata-visual-task-factory && cd innodata-visual-task-factory
+pip install -r requirements.txt           # plus the tesseract binary (apt install tesseract-ocr)
+sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report (about 2 minutes)
+```
+More: `python -m pytest -q` (tests); `python -m isofactory generate --out samples/v1 --n 100 --seed 1000` (a bigger set).
 # evaluate (keys from env vars only; never commit keys)
 export ANTHROPIC_API_KEY=...              # or OPENAI_API_KEY / GEMINI_API_KEY
 python -m isofactory evaluate --tasks samples/v1/tasks.jsonl --model anthropic:<model> --out results/v1/<name>

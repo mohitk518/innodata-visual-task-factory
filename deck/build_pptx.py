@@ -1,3 +1,4 @@
+import os
 import copy
 from pptx import Presentation
 from pptx.util import Emu, Pt
@@ -7,7 +8,7 @@ from pptx.enum.shapes import MSO_SHAPE
 M=1000000
 INK=RGBColor(0x0F,0x10,0x16); BLUE=RGBColor(0x1F,0x6F,0xB5); ORG=RGBColor(0xD9,0x82,0x2B); GREY=RGBColor(0x55,0x5F,0x6A); CARD=RGBColor(0xF3,0xF5,0xF8)
 HF="League Spartan Medium"; BF="League Spartan"
-p=Presentation('/home/claude/tpl/t.pptx'); S=list(p.slides)
+p=Presentation(os.environ.get('IDEA_TEMPLATE','template.pptx')); S=list(p.slides)
 
 def drop(slide, ids):
     for sh in list(slide.shapes):
@@ -212,5 +213,5 @@ for r,row in enumerate(rows):
             for run in para.runs: run.font.size=Pt(10.5); run.font.bold=(r==0 or c_==0)
 tbl.columns[0].width=Emu(int(3.1*914400)); tbl.columns[1].width=Emu(int(2.4*914400)); tbl.columns[2].width=Emu(int(3.0*914400))
 tb(e_,0.31,4.4,8.5,0.6,[("Read only the TopoPID-VQA poster page and the first part of its arXiv text: 'not described' means not seen there, not proven absent. Not claimed: first P&ID benchmark, real scans. docs/ORIGINALITY_RESEARCH.md",9.5,{'color':GREY})],margin=0.02)
-p.save('/home/claude/pptx_build/IsoFactory_Innodata_IDEA_SUBMISSION.pptx')
+p.save(os.environ.get('IDEA_OUT','IsoFactory_Innodata_IDEA_SUBMISSION.pptx'))
 print('saved')
