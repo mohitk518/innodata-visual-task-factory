@@ -9,6 +9,12 @@ Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · solo team IsoFact
 2. **Mutation testing of the checkers:** edit one symbol in the drawing, the pixel checker's answer must follow (P&ID 176, single-line 2792, ladder 1260 checks, all followed).
 3. **Two independent checkers** for P&ID: checker B is separate code that shares only the public legend (1270 / 1270 on 120 fresh plants). Limit: same author, same public legend.
 
+**Real model run, as saved** (screenshots of [results/gemini_report.html](results/gemini_report.html); 12 curated examples plus all 238 tasks; fields the run did not save say "not recorded"):
+
+| Summary | One wrong answer, with prompt, raw reply, expected answer |
+|---|---|
+| ![summary](results/screenshots/00_summary.png) | ![example](results/screenshots/01_example.png) |
+
 **Run it** (no API key, about 2 minutes):
 ```bash
 git clone https://github.com/mohitk518/innodata-visual-task-factory && cd innodata-visual-task-factory
