@@ -69,6 +69,18 @@ CI (`.github/workflows/docker.yml`) runs the build, the demo (network off, no ke
 ## Second domain
 Electrical single-line diagrams (breakers, isolators, earth switches; `docs/SLD_DOMAIN.md`): `python tools/sld_build.py OUT 40 5000 && python tools/sld_verify.py OUT` (506 tasks, checker 506/506, mutation 1051/1051).
 
+## Validation at a glance
+
+| What | Result | Where |
+|---|---|---|
+| Main pixel checker vs stored answers, P&ID | 1131 / 1131 (v2), 740 / 740 (v1) | docs/VALIDATION.md |
+| Main pixel checker, single-line diagrams | v1 506 / 506, v2 458 / 458, v3 (ring) 382 / 382 | docs/SLD_DOMAIN.md |
+| Checker B (second, independent P&ID reader, own code, shares only the public legend) | 1121 / 1131 on the last full run (99.1 %); all misses are B's own errors; rerun after a tag-assignment fix is noted in VALIDATION.md | docs/VALIDATION.md |
+| Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD v1 1051 / 1051, v2 953 / 953, v3 788 / 788 | docs/MUTATION_EVIDENCE.md, results/v2/ |
+| Robustness to scans (optional robust mode, default off) | clean images exact; blur, salt-and-pepper, full scan are only partly recovered | docs/VALIDATION.md, section on robustness |
+
+**Pending, not done:** human check of 28 tasks (by a person, not by us); multi-model evaluation (one small model run only, 238 tasks); demo video. Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.
+
 ## Evidence so far (v2 profile, samples/v2)
 - 100 diagrams, 292 images, 1131 tasks, 11 families — **1131/1131** agree with the independent pixel verifier (`samples/v2/validation_report.json`).
 - Text-only classifier on question text does not beat a permutation null in any family (`results/v2/leakage_baseline.json`).
