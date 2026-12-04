@@ -57,14 +57,47 @@ def _ink_image(rgb, palette):
     return np.stack([g, g, g], -1)
 
 
+def _skew_angle(rgb, span=3.0, step=0.25):
+    """Estimate a small page rotation (degrees) from the pipe strokes: the angle that makes row sums of the dark mask most peaked."""
+    mask = Image.fromarray(((rgb.sum(-1) < 240).astype(np.uint8)) * 255)
+    mask = mask.resize((max(1, mask.width // 2), max(1, mask.height // 2)))
+    best, ang = -1.0, 0.0
+    for a in np.arange(-span, span + 1e-9, step):
+        rows = np.asarray(mask.rotate(float(a), resample=Image.BILINEAR)).astype(float).sum(1)
+        v = float((rows ** 2).sum())
+        if v > best:
+            best, ang = v, float(a)
+    return ang
+
+
+def _robust_prepare(img, palette):
+    """Opt-in pre-processing for scanned / noisy / slightly rotated inputs: deskew, median denoise, then the usual palette snapping.
+    Never used on the clean PNG path, so clean results are unchanged."""
+    bgc = tuple(spec.PALETTES[palette]["bg"])
+    arr = np.asarray(img.convert("RGB"))
+    ang = _skew_angle(arr.astype(int))
+    if abs(ang) >= 0.25:
+        img = img.convert("RGB").rotate(ang, resample=Image.BICUBIC, fillcolor=bgc)
+    return img.convert("RGB")
+
+
 class RasterPlant:
-    def __init__(self, path_or_img, palette: str = "classic"):
+    def __init__(self, path_or_img, palette: str = "classic", robust: bool = False):
         img = Image.open(path_or_img) if isinstance(path_or_img, str) else path_or_img
-        self.rgb = np.asarray(img.convert("RGB")).astype(int)
-        self.ocr_rgb = self.rgb
+        if robust:
+            img = _robust_prepare(img, palette)
+        orig = np.asarray(img.convert("RGB")).astype(int)
+        self.rgb = orig
+        self.ocr_rgb = orig                        # text is always read from the (deskewed) ORIGINAL pixels, never from filtered ones
+        geo = orig
+        if robust:                                 # geometry only: median filter first
+            arr = orig.astype(np.uint8)
+            geo = np.stack([ndi.median_filter(arr[..., c], size=3) for c in range(3)], -1).astype(int)
         if palette != "classic":      # the palette is part of the public legend shown with the question
-            self.ocr_rgb = _ink_image(self.rgb, palette)   # text is read from the ORIGINAL pixels (anti-aliasing intact)
-            self.rgb = normalise_palette(self.rgb, palette)
+            self.ocr_rgb = _ink_image(orig, palette)       # anti-aliasing intact
+            self.rgb = normalise_palette(geo, palette)
+        elif robust:
+            self.rgb = normalise_palette(geo, "classic")   # snap to the seven legend colours (kills JPEG/noise fringes)
         self.adj = defaultdict(set)     # undirected stroke/equipment graph
         self.valves = {}                # tag -> dict(kind, closed, sides=(setA,setB), flow=+1/-1 towards B)
         self.equipment = []
