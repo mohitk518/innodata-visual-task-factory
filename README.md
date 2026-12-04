@@ -53,8 +53,10 @@ Baselines without network: `baseline:always-yes | always-no | random | pixel-ver
 ## Docker
 ```bash
 docker build -t isofactory .
-docker run --rm isofactory          # tests + CLI check (Dockerfile not yet built in CI: no Docker daemon in my sandbox)
+docker run --rm isofactory                              # key-free demo: generate, verify, baselines, report
+docker run --rm isofactory python -m pytest -q          # tests
 ```
+CI (`.github/workflows/docker.yml`) runs the build, the demo (network off, no keys) and pytest on every push.
 
 ## Evidence so far (v2 profile, samples/v2)
 - 100 diagrams, 292 images, 1131 tasks, 11 families — **1131/1131** agree with the independent pixel verifier (`samples/v2/validation_report.json`).
