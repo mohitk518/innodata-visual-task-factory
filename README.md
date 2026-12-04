@@ -58,6 +58,9 @@ docker run --rm isofactory python -m pytest -q          # tests
 ```
 CI (`.github/workflows/docker.yml`) runs the build, the demo (network off, no keys) and pytest on every push.
 
+## Second domain
+Electrical single-line diagrams (breakers, isolators, earth switches; `docs/SLD_DOMAIN.md`): `python tools/sld_build.py OUT 40 5000 && python tools/sld_verify.py OUT` (506 tasks, checker 506/506, mutation 1051/1051).
+
 ## Evidence so far (v2 profile, samples/v2)
 - 100 diagrams, 292 images, 1131 tasks, 11 families — **1131/1131** agree with the independent pixel verifier (`samples/v2/validation_report.json`).
 - Text-only classifier on question text does not beat a permutation null in any family (`results/v2/leakage_baseline.json`).

@@ -93,6 +93,10 @@ class RasterPlant:
         if robust:                                 # geometry only: median filter first
             arr = orig.astype(np.uint8)
             geo = np.stack([ndi.median_filter(arr[..., c], size=3) for c in range(3)], -1).astype(int)
+        self.ocr_alt = None
+        if robust:     # a median-denoised copy of the text pixels: used only as extra OCR votes next to the original reading
+            ink = _ink_image(orig, palette) if palette != "classic" else orig
+            self.ocr_alt = np.stack([ndi.median_filter(ink.astype(np.uint8)[..., c], size=3) for c in range(3)], -1).astype(int)
         if palette != "classic":      # the palette is part of the public legend shown with the question
             self.ocr_rgb = _ink_image(orig, palette)       # anti-aliasing intact
             self.rgb = normalise_palette(geo, palette)
@@ -210,7 +214,7 @@ class RasterPlant:
             y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
             if (x1 - x0) < 15:
                 continue
-            txt = _ocr_tag(self.ocr_rgb[y0:y1, x0:x1], "valve")
+            txt = _ocr_tag(self.ocr_rgb[y0:y1, x0:x1], "valve", None if self.ocr_alt is None else self.ocr_alt[y0:y1, x0:x1])
             if re.fullmatch(r"[A-Z]{1,3}-\d+", txt):
                 words.append({"tag": txt, "c": ((x0 + x1) / 2, (y0 + y1) / 2)})
             else:
@@ -240,7 +244,11 @@ class RasterPlant:
             # keep only the central band where the tag sits
             hgt = y1 - y0
             band = crop[max(0, hgt // 2 - 16):hgt // 2 + 16, 4:-4]
-            tag = _ocr_tag(band, "equip")
+            alt = None
+            if self.ocr_alt is not None:
+                ac = self.ocr_alt[y0:y1, x0:x1].copy(); ac[ring] = 255
+                alt = ac[max(0, hgt // 2 - 16):hgt // 2 + 16, 4:-4]
+            tag = _ocr_tag(band, "equip", alt)
             if not re.fullmatch(r"[A-Z]{1,2}-\d+[A-Z]?", tag):
                 self.warnings.append(f"unreadable equipment tag OCR={tag!r}")
                 continue
@@ -364,7 +372,7 @@ _TAG_RX = {"valve": re.compile(r"[A-Z]{1,3}-\d+"), "equip": re.compile(r"[A-Z]{1
 _NODASH = re.compile(r"([A-Z]{1,3})(\d+)")
 
 
-def _ocr_tag(rgb_crop, kind):
+def _ocr_tag(rgb_crop, kind, alt=None):
     """OCR a tag. The first reading is the original one; only if it is not a well-formed tag do we retry with other
     thresholds and, last, repair a dropped dash (tags are always PREFIX-NUMBER). Never invents characters beyond the dash."""
     wl, rx = "ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789", _TAG_RX[kind]
@@ -377,6 +385,11 @@ def _ocr_tag(rgb_crop, kind):
             votes[t] += 1
         if sum(votes.values()) >= 3 and votes.most_common(1)[0][1] >= 3:
             break          # three agreeing well-formed readings: stop early
+    if alt is not None:     # robust mode: denoised readings vote too (original first on ties)
+        for kw in (dict(), dict(thresh=None), dict(thresh=None, scale=6), dict(thresh=170)):
+            t = _ocr(alt, wl, **kw)
+            if rx.fullmatch(t):
+                votes[t] += 1
     if votes:
         top = votes.most_common()
         best = [t for t, n in top if n == top[0][1]]

@@ -1,0 +1,29 @@
+{
+ "plants": 20,
+ "mutated_images": 120,
+ "checks": 1051,
+ "repaint": {
+  "checks": 358,
+  "agree": 358,
+  "changed_answer": 72,
+  "changed_and_agree": 72
+ },
+ "cut": {
+  "checks": 339,
+  "agree": 339,
+  "changed_answer": 61,
+  "changed_and_agree": 61
+ },
+ "short": {
+  "checks": 354,
+  "agree": 354,
+  "changed_answer": 36,
+  "changed_and_agree": 36
+ },
+ "all": {
+  "checks": 1051,
+  "agree": 1051,
+  "changed_answer": 169,
+  "changed_and_agree": 169
+ }
+}
