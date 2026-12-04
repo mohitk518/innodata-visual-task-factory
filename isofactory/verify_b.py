@@ -147,7 +147,7 @@ class CheckerB:
             for (a0, a1), (b0, b1), (c0, c1) in zip(runs, runs[1:], runs[2:]):
                 if 2 <= b0 - a1 <= 9 and 2 <= c0 - b1 <= 9 and (b1 - b0) <= 5 and (a1 - a0) >= 6 and (c1 - c0) >= 6:
                     la, lb, lc = net[a1 - 1, x], net[b0, x], net[c0, x]
-                    if la and lc and lb and len({find(la), find(lb), find(lc)}) == 3:
+                    if la and lc and lb and find(la) != find(lc):
                         parent[find(la)] = find(lc)
         lut = np.array([find(i) for i in range(n + 1)])
         self.net = lut[net]

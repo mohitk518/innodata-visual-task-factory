@@ -113,3 +113,20 @@ Reading so far: robust v3 helps on blur and on gaussian noise, ties on JPEG, and
 **All 47 disagreements are errors of B, not of A** (every one has A == stored answer). They fall on 19 of 100 plants: reach_set 6, isolate_set 8, isolate_ops 3, pair_state 8, pair_legend 6, pair_dbb 5, pair_check 3, isolated 3, whatif 3, flow 1, double_block 1. Valve tags and open/closed/locked states were read correctly in the plant inspected (02004); what B gets wrong is net connectivity (reach sets too small, isolate sets too large).
 
 **Likely cause (correlation, not proven):** 18 of the 19 bad plants contain two crossings on neighbouring grid cells, against 1 of 36 plants without adjacent crossings; 18 of 64 plants with adjacent crossings fail. B's crossing-bridge rule (pipe | gap | thin run | gap | pipe) is tuned for single crossings. B was not fixed after this run; the number above is the honest first result. Consequence: B is evidence that the stored answers are reproducible by a second reader on 95.8 % of tasks and that the 4.2 % gap is B's weakness; it is not yet a second 100 % verifier. Same author for both checkers.
+
+### Checker B after one fix (same day)
+
+Diagnosis on plant 02004 (net-label overlay): the crossing-bridge rule skipped a crossing when the crossed pipe was already in the same net as one side (a loop through a junction). The rule required three distinct nets; it now requires only that the two vertical pieces are not yet joined. This was the single change (the earlier guess about short pieces between neighbouring crossings was tried first and changed nothing; reverted). Correlation with adjacent crossings in the first run was real, because adjacent crossings often sit on loops.
+
+| Pair | First run | After fix |
+|---|---|---|
+| B vs stored answers | 1084 / 1131 (95.8 %) | **1121 / 1131 (99.1 %)** |
+| A vs B | 1084 / 1131 | 1121 / 1131 |
+| A vs stored answers | 1131 / 1131 | 1131 / 1131 |
+
+The 10 remaining disagreements are all errors of B (A matches the stored answer each time), on 6 plants (first-run file kept as `results/v2/checker_b_agreement_first_run.json`):
+- **OCR failures, 7 tasks:** plant 02038 (3), 02067 (3), 02068 (1): B logged "equipment OCR failed" or "valve tag OCR failed" and returned no answer or a wrong set.
+- **Connectivity or probing, 2 tasks:** 02017-04 isolate_set and 02066-05 isolate_ops return a different valve set; cause not investigated.
+- **Comparison artefact, 1 task:** 02010-04 has the same valves as the stored answer but in a different order; as sets it agrees (1122 / 1131 set-level; the strict figure above is what the script reports).
+
+B is not tuned further. It reproduces 99.1 % of stored answers from a separate implementation; both checkers share one author and the public legend.
