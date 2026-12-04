@@ -24,6 +24,13 @@ def _img(args):
     return out
 
 
+def same(x, y):
+    """Set answers ("List every ...") are scored as sets, so order does not matter."""
+    if isinstance(x, list) and isinstance(y, list):
+        return sorted(x) == sorted(y)
+    return x == y
+
+
 def main(d, out, mx=10**9, w=2):
     tasks = [json.loads(l) for l in open(os.path.join(d, "tasks.jsonl"))]
     by = {}
@@ -33,10 +40,10 @@ def main(d, out, mx=10**9, w=2):
         rows = [r for part in pool.imap_unordered(_img, jobs) for r in part]
     json.dump(rows, open(out, "w"), indent=0)
     n = len(rows)
-    print("tasks", n, "B==gold", sum(r["b"] == r["gold"] for r in rows), "A==gold", sum(r["a"] == r["gold"] for r in rows),
-          "A==B", sum(r["a"] == r["b"] for r in rows))
+    print("tasks", n, "B==gold", sum(same(r["b"], r["gold"]) for r in rows), "A==gold", sum(same(r["a"], r["gold"]) for r in rows),
+          "A==B", sum(same(r["a"], r["b"]) for r in rows))
     from collections import Counter
-    bad = Counter(r["family"] for r in rows if r["b"] != r["gold"]); print("B disagreements by family", dict(bad))
+    bad = Counter(r["family"] for r in rows if not same(r["b"], r["gold"])); print("B disagreements by family", dict(bad))
 
 
 if __name__ == "__main__":

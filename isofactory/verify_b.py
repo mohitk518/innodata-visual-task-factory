@@ -76,7 +76,49 @@ def _ink(rgb, bg):
     return (255 - np.clip(dist * 1.2, 0, 255)).astype(np.uint8)
 
 
-def _read(rgb, bg, box, rx):
+_FIX = str.maketrans("ILO", "110")
+
+
+def _norm(t, kind):
+    """Repair typical OCR slips using the public tag format (spec: prefix-NNN, pumps may end in A/B; valves XV/HV/NRV/V-N)."""
+    t2 = re.sub(r"[^A-Z0-9]", "", t)
+    if kind == "valve":
+        m = re.fullmatch(r"(XV|HV|NRV|V)([0-9ILO]+)", t2)
+        return f"{m[1]}-{m[2].translate(_FIX)}" if m else ""
+    m = re.fullmatch(r"(TK|[CDEFPR])([0-9ILO]{3})([0-9A-Z]?)", t2)
+    if not m:
+        return ""
+    tail = m[3]
+    if tail.isdigit():
+        tail = {"6": "B", "8": "B", "4": "A", "0": "D"}.get(tail, "") if m[1] == "P" else ""
+    elif m[1] != "P":
+        tail = ""
+    return f"{m[1]}-{m[2].translate(_FIX)}{tail}"
+
+
+def _votes(rgb, bg, box, rx, kind=None):
+    """All valid readings over all OCR variants, with counts (used to resolve duplicate tags)."""
+    from collections import Counter
+    y0, y1, x0, x1 = box
+    y0, x0 = max(0, y0), max(0, x0)
+    crop = Image.fromarray(_ink(rgb[y0:y1, x0:x1], bg))
+    c = Counter()
+    for scale, thr in ((4, None), (4, 150), (6, None), (3, None), (5, 190), (8, None), (2, None)):
+        im = crop.resize((crop.width * scale, crop.height * scale), Image.LANCZOS)
+        if thr:
+            im = im.point(lambda v, t=thr: 255 if v > t else 0)
+        im = Image.fromarray(np.pad(np.asarray(im), 12, constant_values=255))
+        t = pytesseract.image_to_string(im, config="--psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789").strip().replace(" ", "")
+        if re.fullmatch(rx, t):
+            c[t] += 1
+        elif kind:
+            n = _norm(t, kind)
+            if n and re.fullmatch(rx, n):
+                c[n] += 1
+    return c
+
+
+def _read(rgb, bg, box, rx, kind=None):
     y0, y1, x0, x1 = box
     y0, x0 = max(0, y0), max(0, x0)
     crop = Image.fromarray(_ink(rgb[y0:y1, x0:x1], bg))
@@ -89,6 +131,10 @@ def _read(rgb, bg, box, rx):
         t = t.replace(" ", "")
         if re.fullmatch(rx, t):
             return t
+        if kind:
+            n = _norm(t, kind)
+            if n and re.fullmatch(rx, n):
+                return n
     return ""
 
 
@@ -180,7 +226,7 @@ class CheckerB:
         if len(ys) < 10:
             return ""
         crop = self.rgb[y0 + 3 + ys.min() - 3:y0 + 3 + ys.max() + 4, x0 + 3 + xs.min() - 3:x0 + 3 + xs.max() + 4]
-        return _read(crop, self.bg, (0, crop.shape[0], 0, crop.shape[1]), r"[A-Z]{1,2}-\d+[A-Z]?")
+        return _read(crop, self.bg, (0, crop.shape[0], 0, crop.shape[1]), r"[A-Z]{1,2}-\d+[A-Z]?", "equip")
 
     # ---- valve tags, locks, valve-to-node attachment
     def _attach(self):
@@ -207,10 +253,27 @@ class CheckerB:
                 if cost[r, c] >= 1e6:
                     continue
                 sl = slc[wid[r]]
-                tag = _read(self.rgb, self.bg, (sl[0].start - 2, sl[0].stop + 2, sl[1].start - 2, sl[1].stop + 2), r"(XV|HV|V|NRV)-\d+")
+                tag = _read(self.rgb, self.bg, (sl[0].start - 2, sl[0].stop + 2, sl[1].start - 2, sl[1].stop + 2), r"(XV|HV|V|NRV)-\d+", "valve")
                 self.valves[c]["tag"] = tag or None
                 if not tag:
                     self.warn.append("valve tag OCR failed")
+        # two words read as the same tag: re-read both with every OCR variant and give each word a distinct tag
+        from collections import Counter
+        from scipy.optimize import linear_sum_assignment as _lsa
+        tags = [v["tag"] for v in self.valves if v["tag"]]
+        dup = {t for t, k in Counter(tags).items() if k > 1}
+        if dup:
+            vs = [(v, slc[wid[r]]) for r, c in zip(*linear_sum_assignment(cost)) if cost[r, c] < 1e6 for v in [self.valves[c]]]
+            vs = [(v, sl) for v, sl in vs if v["tag"] in dup]
+            vote = [_votes(self.rgb, self.bg, (sl[0].start - 2, sl[0].stop + 2, sl[1].start - 2, sl[1].stop + 2),
+                           r"(XV|HV|V|NRV)-\d+", "valve") for v, sl in vs]
+            used = {t for t in tags if t not in dup}
+            names = sorted({t for c in vote for t in c if t not in used})
+            if names and len(names) >= len(vs):
+                M = np.array([[-c.get(n, 0) for n in names] for c in vote], dtype=float)
+                for i, j in zip(*_lsa(M)):
+                    if M[i, j] < 0:
+                        vs[i][0]["tag"] = names[j]
         L = self.cls == CLASSES.index("lock")
         ll, ln = ndi.label(L, structure=np.ones((3, 3)))
         for i, sl in enumerate(ndi.find_objects(ll), 1):

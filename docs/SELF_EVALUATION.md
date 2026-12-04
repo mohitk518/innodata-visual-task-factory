@@ -1,4 +1,4 @@
-# Self-evaluation: current scorecard (2026-12-04, late night)
+# Self-evaluation: current scorecard (2026-12-04, 23:50 IST)
 
 Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & Validation 25, Meaningful Variation 20, Originality & Engineering 15, Practical Impact & Clarity 15. Older scorecards are kept unchanged under **History** at the bottom.
 
@@ -8,16 +8,16 @@ Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & V
 | Working Implementation | 25 | 23.0 | 24.4 | demo video; nothing else runs-wise (CI green: Docker build, fresh clone, 54 tests) |
 | Accuracy & Validation | 25 | 22.5 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1122/1131, not 100 %; both checkers share an author and the public legend |
 | Meaningful Variation | 20 | 19.3 | 19.5 | a third domain (not built); parallel trains and nested isolation topologies |
-| Originality & Engineering | 15 | 13.6 | 15 | prior work read only in part; no real scans |
-| Practical Impact & Clarity | 15 | 12.1 | 15 | video; no real user; no human-check result on the slides |
-| **Total** | 100 | **90.5** | | |
+| Originality & Engineering | 15 | 13.8 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
+| Practical Impact & Clarity | 15 | 12.2 | 15 | video; no real user; no human-check result on the slides |
+| **Total** | 100 | **90.8** | | |
 
 ## Own scores per artifact (out of 10)
 | Artifact | Score | Why not 9+ / what holds it |
 |---|---|---|
 | Code | 9.0 | at 9; 10 would need the third domain, a 100 % second checker, and a model run on the single-line domain |
-| Docs | 9.1 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
-| Deck | 8.9 | numbers current and slides 3 and 10 fixed; held back by no video, no human-check or user evidence slide, a sparse wireframe slide (6) and small pictures on a few slides |
+| Docs | 9.2 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
+| Deck | 9.0 | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
 
 ## What only Mohit can do
 Demo video, the 28-task human check (`human_check_v2.html`), the Gemini key decision (no key in any file), making the repository public if wanted, final submission on the Participant Dashboard.

@@ -1,0 +1,36 @@
+{
+ "plants": 10,
+ "mutated_images": 120,
+ "checks": 1260,
+ "repaint": {
+  "checks": 315,
+  "agree": 315,
+  "changed_answer": 82,
+  "changed_and_agree": 82
+ },
+ "slash": {
+  "checks": 315,
+  "agree": 315,
+  "changed_answer": 40,
+  "changed_and_agree": 40
+ },
+ "short": {
+  "checks": 315,
+  "agree": 315,
+  "changed_answer": 24,
+  "changed_and_agree": 24
+ },
+ "cut": {
+  "checks": 315,
+  "agree": 315,
+  "changed_answer": 46,
+  "changed_and_agree": 46
+ },
+ "all": {
+  "checks": 1260,
+  "agree": 1260,
+  "changed_answer": 192,
+  "changed_and_agree": 192
+ },
+ "failures": []
+}

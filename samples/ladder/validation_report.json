@@ -1,0 +1,27 @@
+{
+ "n": 90,
+ "agree": 90,
+ "by_family": {
+  "energized": [
+   20,
+   20
+  ],
+  "whatif": [
+   20,
+   20
+  ],
+  "flipset": [
+   10,
+   10
+  ],
+  "pair_state": [
+   20,
+   20
+  ],
+  "pair_legend": [
+   20,
+   20
+  ]
+ },
+ "disagreements": []
+}

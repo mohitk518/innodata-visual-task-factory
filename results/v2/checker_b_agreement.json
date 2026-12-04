@@ -1,13 +1,5 @@
 [
 {
-"id": "02000-08-pair_state",
-"family": "pair_state",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02000-00-flow",
 "family": "flow",
 "b": "no",
@@ -96,6 +88,22 @@
 "warn": []
 },
 {
+"id": "02000-08-pair_state",
+"family": "pair_state",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02000-10-pair_check",
+"family": "pair_check",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
 "id": "02001-00-flow",
 "family": "flow",
 "b": "yes",
@@ -158,14 +166,6 @@
 {
 "id": "02001-06-pair_state",
 "family": "pair_state",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
-"warn": []
-},
-{
-"id": "02000-10-pair_check",
-"family": "pair_check",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
@@ -1675,6 +1675,14 @@
 "warn": []
 },
 {
+"id": "02014-11-pair_dbb",
+"family": "pair_dbb",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
 "id": "02015-00-flow",
 "family": "flow",
 "b": "yes",
@@ -1779,14 +1787,6 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": []
-},
-{
-"id": "02014-11-pair_dbb",
-"family": "pair_dbb",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
 "warn": []
 },
 {
@@ -1995,14 +1995,6 @@
 "warn": []
 },
 {
-"id": "02018-06-pair_state",
-"family": "pair_state",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02018-00-flow",
 "family": "flow",
 "b": "yes",
@@ -2079,6 +2071,14 @@
 {
 "id": "02018-08-pair_legend",
 "family": "pair_legend",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02018-06-pair_state",
+"family": "pair_state",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -3117,6 +3117,14 @@
 "warn": []
 },
 {
+"id": "02028-08-pair_dbb",
+"family": "pair_dbb",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
 "id": "02029-00-flow",
 "family": "flow",
 "b": "yes",
@@ -3204,14 +3212,6 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": []
-},
-{
-"id": "02028-08-pair_dbb",
-"family": "pair_dbb",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
 "warn": []
 },
 {
@@ -3681,6 +3681,14 @@
 "warn": []
 },
 {
+"id": "02033-09-pair_dbb",
+"family": "pair_dbb",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
 "id": "02034-00-flow",
 "family": "flow",
 "b": "no",
@@ -3773,14 +3781,6 @@
 {
 "id": "02034-11-pair_legend",
 "family": "pair_legend",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
-"id": "02033-09-pair_dbb",
-"family": "pair_dbb",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -4000,14 +4000,6 @@
 "warn": []
 },
 {
-"id": "02036-08-pair_check",
-"family": "pair_check",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
-"warn": []
-},
-{
 "id": "02037-00-flow",
 "family": "flow",
 "b": "yes",
@@ -4098,6 +4090,14 @@
 "warn": []
 },
 {
+"id": "02036-08-pair_check",
+"family": "pair_check",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
 "id": "02037-06-pair_state",
 "family": "pair_state",
 "b": "no",
@@ -4119,15 +4119,13 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-01-reach_set",
 "family": "reach_set",
 "b": [
-"",
+"P-129B",
 "P-167",
 "TK-154"
 ],
@@ -4141,29 +4139,23 @@
 "P-167",
 "TK-154"
 ],
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-02-whatif",
 "family": "whatif",
-"b": null,
+"b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-03-isolated",
 "family": "isolated",
-"b": null,
+"b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-04-isolate_set",
@@ -4180,9 +4172,7 @@
 "V-1",
 "V-2"
 ],
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-05-pair_state",
@@ -4190,9 +4180,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-07-pair_check",
@@ -4200,9 +4188,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-09-pair_dbb",
@@ -4210,9 +4196,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-06-pair_state",
@@ -4220,9 +4204,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-08-pair_check",
@@ -4230,9 +4212,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02038-10-pair_dbb",
@@ -4240,9 +4220,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (116, 548)"
-]
+"warn": []
 },
 {
 "id": "02039-00-flow",
@@ -4339,14 +4317,6 @@
 "warn": []
 },
 {
-"id": "02040-06-pair_state",
-"family": "pair_state",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
-"warn": []
-},
-{
 "id": "02040-00-flow",
 "family": "flow",
 "b": "no",
@@ -4419,8 +4389,8 @@
 "warn": []
 },
 {
-"id": "02040-08-pair_check",
-"family": "pair_check",
+"id": "02040-06-pair_state",
+"family": "pair_state",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
@@ -4519,6 +4489,14 @@
 "warn": []
 },
 {
+"id": "02040-08-pair_check",
+"family": "pair_check",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
 "id": "02041-07-pair_state",
 "family": "pair_state",
 "b": "yes",
@@ -4529,14 +4507,6 @@
 {
 "id": "02041-09-pair_dbb",
 "family": "pair_dbb",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
-"id": "02042-07-pair_state",
-"family": "pair_state",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -4632,6 +4602,14 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
+"warn": []
+},
+{
+"id": "02042-07-pair_state",
+"family": "pair_state",
+"b": "no",
+"a": "no",
+"gold": "no",
 "warn": []
 },
 {
@@ -4968,14 +4946,6 @@
 "warn": []
 },
 {
-"id": "02046-07-pair_state",
-"family": "pair_state",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02046-00-flow",
 "family": "flow",
 "b": "no",
@@ -5068,6 +5038,14 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
+"warn": []
+},
+{
+"id": "02046-07-pair_state",
+"family": "pair_state",
+"b": "no",
+"a": "no",
+"gold": "no",
 "warn": []
 },
 {
@@ -5288,16 +5266,16 @@
 "warn": []
 },
 {
-"id": "02048-09-pair_check",
-"family": "pair_check",
+"id": "02048-11-pair_dbb",
+"family": "pair_dbb",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
 "warn": []
 },
 {
-"id": "02048-11-pair_dbb",
-"family": "pair_dbb",
+"id": "02048-09-pair_check",
+"family": "pair_check",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
@@ -5402,9 +5380,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02050-01-reach_set",
@@ -5433,9 +5409,7 @@
 "TK-218",
 "TK-223"
 ],
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02050-02-whatif",
@@ -5443,9 +5417,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02050-03-isolate_set",
@@ -5459,9 +5431,7 @@
 "gold": [
 "V-5"
 ],
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02050-04-pair_state",
@@ -5469,9 +5439,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02050-06-pair_legend",
@@ -5479,9 +5447,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02050-07-pair_legend",
@@ -5489,9 +5455,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02050-05-pair_state",
@@ -5499,9 +5463,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02051-00-flow",
@@ -5614,16 +5576,16 @@
 "warn": []
 },
 {
-"id": "02051-12-pair_dbb",
-"family": "pair_dbb",
+"id": "02051-10-pair_check",
+"family": "pair_check",
 "b": "no",
 "a": "no",
 "gold": "no",
 "warn": []
 },
 {
-"id": "02051-10-pair_check",
-"family": "pair_check",
+"id": "02051-12-pair_dbb",
+"family": "pair_dbb",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -5895,14 +5857,6 @@
 "warn": []
 },
 {
-"id": "02054-07-pair_state",
-"family": "pair_state",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02054-00-flow",
 "family": "flow",
 "b": "no",
@@ -6001,6 +5955,14 @@
 {
 "id": "02054-11-pair_legend",
 "family": "pair_legend",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02054-07-pair_state",
+"family": "pair_state",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -6138,14 +6100,6 @@
 "warn": []
 },
 {
-"id": "02055-10-pair_dbb",
-"family": "pair_dbb",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02056-00-flow",
 "family": "flow",
 "b": "yes",
@@ -6238,6 +6192,14 @@
 {
 "id": "02056-10-pair_legend",
 "family": "pair_legend",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02055-10-pair_dbb",
+"family": "pair_dbb",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -6450,6 +6412,14 @@
 "warn": []
 },
 {
+"id": "02059-05-pair_state",
+"family": "pair_state",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
 "id": "02059-00-flow",
 "family": "flow",
 "b": "yes",
@@ -6536,14 +6506,6 @@
 {
 "id": "02059-07-pair_legend",
 "family": "pair_legend",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
-"id": "02059-05-pair_state",
-"family": "pair_state",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -6719,6 +6681,14 @@
 "warn": []
 },
 {
+"id": "02061-07-pair_check",
+"family": "pair_check",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
 "id": "02062-00-flow",
 "family": "flow",
 "b": "no",
@@ -6781,14 +6751,6 @@
 {
 "id": "02062-08-pair_legend",
 "family": "pair_legend",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
-"id": "02061-07-pair_check",
-"family": "pair_check",
 "b": "no",
 "a": "no",
 "gold": "no",
@@ -7138,8 +7100,7 @@
 "id": "02066-05-isolate_ops",
 "family": "isolate_ops",
 "b": [
-"XV-3",
-"XV-4"
+"XV-3"
 ],
 "a": [
 "XV-3"
@@ -7219,9 +7180,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-01-reach_set",
@@ -7235,9 +7194,7 @@
 "gold": [
 "F-108"
 ],
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-02-whatif",
@@ -7245,9 +7202,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-03-isolated",
@@ -7255,9 +7210,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-04-isolate_set",
@@ -7265,19 +7218,15 @@
 "b": [],
 "a": [],
 "gold": [],
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-05-double_block",
 "family": "double_block",
-"b": null,
+"b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-06-pair_state",
@@ -7285,9 +7234,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-08-pair_check",
@@ -7295,19 +7242,15 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-10-pair_dbb",
 "family": "pair_dbb",
-"b": null,
+"b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-12-pair_legend",
@@ -7315,9 +7258,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-13-pair_legend",
@@ -7325,9 +7266,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-07-pair_state",
@@ -7335,9 +7274,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-09-pair_check",
@@ -7345,19 +7282,15 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02067-11-pair_dbb",
 "family": "pair_dbb",
-"b": null,
+"b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"equipment OCR failed at (548, 296)"
-]
+"warn": []
 },
 {
 "id": "02068-00-flow",
@@ -7884,14 +7817,6 @@
 "warn": []
 },
 {
-"id": "02072-07-pair_state",
-"family": "pair_state",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
-"warn": []
-},
-{
 "id": "02072-00-flow",
 "family": "flow",
 "b": "no",
@@ -7978,6 +7903,14 @@
 {
 "id": "02072-11-pair_legend",
 "family": "pair_legend",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
+"id": "02072-07-pair_state",
+"family": "pair_state",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
@@ -8701,14 +8634,6 @@
 "warn": []
 },
 {
-"id": "02078-10-pair_dbb",
-"family": "pair_dbb",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
-"warn": []
-},
-{
 "id": "02078-08-pair_check",
 "family": "pair_check",
 "b": "no",
@@ -8717,8 +8642,8 @@
 "warn": []
 },
 {
-"id": "02079-05-pair_state",
-"family": "pair_state",
+"id": "02078-10-pair_dbb",
+"family": "pair_dbb",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
@@ -8796,6 +8721,14 @@
 {
 "id": "02079-07-pair_legend",
 "family": "pair_legend",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
+"id": "02079-05-pair_state",
+"family": "pair_state",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
@@ -8918,14 +8851,6 @@
 "warn": []
 },
 {
-"id": "02080-12-pair_dbb",
-"family": "pair_dbb",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02080-10-pair_check",
 "family": "pair_check",
 "b": "yes",
@@ -8934,79 +8859,11 @@
 "warn": []
 },
 {
-"id": "02082-00-flow",
-"family": "flow",
+"id": "02080-12-pair_dbb",
+"family": "pair_dbb",
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": []
-},
-{
-"id": "02082-01-reach_set",
-"family": "reach_set",
-"b": [
-"P-362"
-],
-"a": [
-"P-362"
-],
-"gold": [
-"P-362"
-],
-"warn": []
-},
-{
-"id": "02082-02-isolate_set",
-"family": "isolate_set",
-"b": [
-"V-13"
-],
-"a": [
-"V-13"
-],
-"gold": [
-"V-13"
-],
-"warn": []
-},
-{
-"id": "02082-03-isolate_ops",
-"family": "isolate_ops",
-"b": [],
-"a": [],
-"gold": [],
-"warn": []
-},
-{
-"id": "02082-04-pair_state",
-"family": "pair_state",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
-"id": "02082-06-pair_check",
-"family": "pair_check",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
-"id": "02082-08-pair_legend",
-"family": "pair_legend",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
-"id": "02082-09-pair_legend",
-"family": "pair_legend",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
 "warn": []
 },
 {
@@ -9086,6 +8943,82 @@
 "valve tag OCR failed",
 "valve tag OCR failed"
 ]
+},
+{
+"id": "02082-00-flow",
+"family": "flow",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02082-01-reach_set",
+"family": "reach_set",
+"b": [
+"P-362"
+],
+"a": [
+"P-362"
+],
+"gold": [
+"P-362"
+],
+"warn": []
+},
+{
+"id": "02082-02-isolate_set",
+"family": "isolate_set",
+"b": [
+"V-13"
+],
+"a": [
+"V-13"
+],
+"gold": [
+"V-13"
+],
+"warn": []
+},
+{
+"id": "02082-03-isolate_ops",
+"family": "isolate_ops",
+"b": [],
+"a": [],
+"gold": [],
+"warn": []
+},
+{
+"id": "02082-04-pair_state",
+"family": "pair_state",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02082-06-pair_check",
+"family": "pair_check",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02082-08-pair_legend",
+"family": "pair_legend",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
+"id": "02082-09-pair_legend",
+"family": "pair_legend",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
 },
 {
 "id": "02082-05-pair_state",
@@ -9384,14 +9317,6 @@
 "warn": []
 },
 {
-"id": "02086-06-pair_state",
-"family": "pair_state",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02086-00-flow",
 "family": "flow",
 "b": "no",
@@ -9459,6 +9384,14 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
+"warn": []
+},
+{
+"id": "02086-06-pair_state",
+"family": "pair_state",
+"b": "no",
+"a": "no",
+"gold": "no",
 "warn": []
 },
 {
@@ -9768,6 +9701,14 @@
 "warn": []
 },
 {
+"id": "02090-06-pair_state",
+"family": "pair_state",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
+},
+{
 "id": "02090-00-flow",
 "family": "flow",
 "b": "yes",
@@ -9862,14 +9803,6 @@
 "warn": []
 },
 {
-"id": "02090-06-pair_state",
-"family": "pair_state",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02091-00-flow",
 "family": "flow",
 "b": "no",
@@ -9941,14 +9874,6 @@
 },
 {
 "id": "02091-06-pair_state",
-"family": "pair_state",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
-"warn": []
-},
-{
-"id": "02092-08-pair_state",
 "family": "pair_state",
 "b": "yes",
 "a": "yes",
@@ -10052,6 +9977,14 @@
 {
 "id": "02092-14-pair_legend",
 "family": "pair_legend",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
+"id": "02092-08-pair_state",
+"family": "pair_state",
 "b": "yes",
 "a": "yes",
 "gold": "yes",
@@ -10162,22 +10095,12 @@
 "warn": []
 },
 {
-"id": "02093-09-pair_dbb",
-"family": "pair_dbb",
-"b": "no",
-"a": "no",
-"gold": "no",
-"warn": []
-},
-{
 "id": "02094-00-flow",
 "family": "flow",
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-01-reach_set",
@@ -10206,9 +10129,7 @@
 "P-118",
 "TK-157"
 ],
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-02-whatif",
@@ -10216,9 +10137,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-03-isolated",
@@ -10226,9 +10145,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-04-isolate_set",
@@ -10236,9 +10153,7 @@
 "b": [],
 "a": [],
 "gold": [],
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-05-double_block",
@@ -10246,9 +10161,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-06-pair_state",
@@ -10256,9 +10169,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-08-pair_dbb",
@@ -10266,9 +10177,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-10-pair_legend",
@@ -10276,9 +10185,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-11-pair_legend",
@@ -10286,9 +10193,15 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
+},
+{
+"id": "02093-09-pair_dbb",
+"family": "pair_dbb",
+"b": "no",
+"a": "no",
+"gold": "no",
+"warn": []
 },
 {
 "id": "02094-07-pair_state",
@@ -10296,9 +10209,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02094-09-pair_dbb",
@@ -10306,9 +10217,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02095-00-flow",
@@ -10431,6 +10340,14 @@
 "warn": []
 },
 {
+"id": "02095-10-pair_dbb",
+"family": "pair_dbb",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
 "id": "02096-00-flow",
 "family": "flow",
 "b": "no",
@@ -10506,22 +10423,6 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": []
-},
-{
-"id": "02095-10-pair_dbb",
-"family": "pair_dbb",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
-"warn": []
-},
-{
-"id": "02096-07-pair_state",
-"family": "pair_state",
-"b": "yes",
-"a": "yes",
-"gold": "yes",
 "warn": []
 },
 {
@@ -10601,6 +10502,14 @@
 "warn": []
 },
 {
+"id": "02096-07-pair_state",
+"family": "pair_state",
+"b": "yes",
+"a": "yes",
+"gold": "yes",
+"warn": []
+},
+{
 "id": "02097-06-pair_state",
 "family": "pair_state",
 "b": "no",
@@ -10614,9 +10523,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-01-reach_set",
@@ -10639,9 +10546,7 @@
 "P-148",
 "TK-137"
 ],
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-02-whatif",
@@ -10649,9 +10554,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-03-isolated",
@@ -10659,9 +10562,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-04-isolate_set",
@@ -10675,9 +10576,7 @@
 "gold": [
 "V-7"
 ],
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-05-pair_state",
@@ -10685,9 +10584,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-07-pair_check",
@@ -10695,9 +10592,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-09-pair_legend",
@@ -10705,9 +10600,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-10-pair_legend",
@@ -10715,9 +10608,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-06-pair_state",
@@ -10725,9 +10616,7 @@
 "b": "yes",
 "a": "yes",
 "gold": "yes",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02098-08-pair_check",
@@ -10735,9 +10624,7 @@
 "b": "no",
 "a": "no",
 "gold": "no",
-"warn": [
-"valve tag OCR failed"
-]
+"warn": []
 },
 {
 "id": "02099-00-flow",

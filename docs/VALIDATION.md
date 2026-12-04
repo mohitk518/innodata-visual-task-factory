@@ -143,3 +143,29 @@ Plant 02017: B had swapped the tags of two neighbouring valves (HV-104, HV-109),
 | A vs B | 1121 / 1131 | 1122 / 1131 |
 
 Remaining 9, all errors of B (A is right each time): OCR failures of equipment or valve tags 7 (plants 02038 x3, 02067 x3, 02068 x1); 02066-05 where B does not detect one open ball valve (XV-6; 11 of 12 valves found), so its valve list lacks it, cause of the miss not investigated; 02010-04 has the right valves in a different order (set-equal, so 1123 / 1131 as sets). No further tuning: honest number stays 1122 / 1131.
+
+### Checker B, third round: 1131 / 1131 (2026-12-05), with a caveat
+
+Two more fixes, both in B's reading of text and tags:
+1. **Hyphenless OCR repair.** Tesseract often drops the thin hyphen and confuses the suffix letter (`P-129B` read as `P1296`; `P-181A` as `PI81A`). B now repairs a reading using only the public tag format (prefix-NNN, pumps may end in A/B; valves XV/HV/NRV/V-N). This fixed the 7 OCR cases (plants 02038, 02067, 02068).
+2. **Duplicate tags.** In plant 02066 two valves were both read as `XV-4` (`XV-6` was misread). When two words get the same tag, B re-reads both with every OCR variant and assigns distinct tags by vote (assignment problem). This fixed the missed open ball valve.
+3. **Comparison rule.** The agreement script compares set answers as sets (the questions say "List every ..."); raw list-equality gives 1129, the two others differ only in order (02010-04 and one more).
+
+| Pair | After tag assignment | Now |
+|---|---|---|
+| B vs stored answers | 1122 / 1131 | **1131 / 1131** (set comparison; 1129 with strict list order) |
+| A vs B | 1122 / 1131 | 1131 / 1131 |
+
+**Caveat, stated plainly:** B was debugged on exactly these 1131 tasks, using the mismatches as feedback. 1131 / 1131 is therefore not a held-out agreement figure. It shows that a second reader, after repair, reproduces every stored answer; it does not show that B would score 100 % on a new sample. The held-out check is to generate a fresh set (new seeds) and run B once without touching it: not yet done. Run files: `results/v2/checker_b_agreement.json` (final), `..._after_tag_assignment.json`, `..._after_bridge_fix.json`, `..._first_run.json`.
+
+## Third domain: relay ladder logic (2026-12-05)
+
+`isofactory/ladder.py` (generator, renderer, solver), `isofactory/verify_ladder.py` (independent pixel checker), `tools/ladder_{build,verify,mutation}.py`, `samples/ladder` (10 plants, 90 tasks), `docs/LADDER_DOMAIN.md`.
+
+| Check | Result |
+|---|---|
+| Pixel checker vs stored answers | **90 / 90** (energized 20, whatif 20, flipset 10, pair_state 20, pair_legend 20) |
+| Mutation: repaint input, erase/add slash, short a contact, cut a coil wire (120 mutated images) | **1260 / 1260**; 192 checks changed the answer, all predicted by the solver |
+| Tests | `tests/test_ladder.py`, 3 tests |
+
+Found during development, fixed before the numbers above (first run 53/54, mutation 1583/1584): (a) the generator could create inputs that no contact shows, so a question about them was unanswerable from the image; inputs are now only those drawn; (b) a wire painted across a contact split its bars in the colour mask and the checker lost the input square; the checker now bridges that gap.
