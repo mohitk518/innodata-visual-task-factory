@@ -12,4 +12,6 @@ Screen-record a terminal and a browser. Commands are real; the output shown is w
 | 3:00-3:20 | docs/img/example_degraded.png and robustness table in docs/VALIDATION.md | "Scan-like damage hurts; the optional robust mode helps on blur and noise, slightly worse on small rotation." | Variation, honesty |
 | 3:20-3:50 | README Pending line, docs/USE_CASES.md | "Use: screening models and practice on isolation reading. Not a safety tool. Pending: human check, more models." | Impact, Clarity |
 
+Video is already recorded: results/demo_video.mp4 (silent; Mohit adds the voice from docs/VOICEOVER.md).
+
 Checklist before recording: run the demo once beforehand; close other windows; no API key on screen; do not open the Participant Dashboard form.

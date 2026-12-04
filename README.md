@@ -22,6 +22,8 @@ pip install -r requirements.txt           # plus the tesseract binary (apt insta
 sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report
 ```
 
+**Demo video (4 min, silent, real commands and files):** [results/demo_video.mp4](results/demo_video.mp4); voice-over text in [docs/VOICEOVER.md](docs/VOICEOVER.md).
+
 **60-second quickstart** (real output of `sh scripts/demo.sh`, 2026-12-05; about 1 min 45 s on a 2-core cloud machine, no key):
 ```
 $ sh scripts/demo.sh
