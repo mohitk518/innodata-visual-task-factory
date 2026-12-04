@@ -70,6 +70,43 @@ def _skew_angle(rgb, span=3.0, step=0.25):
     return ang
 
 
+def _despeckle(arr):
+    """Remove isolated dark specks (pepper) and isolated light holes (salt) without eroding thin strokes."""
+    a = arr.astype(np.uint8)
+    flat = a.reshape(-1, 3)
+    bg = np.array(collections.Counter(map(tuple, flat[::7])).most_common(1)[0][0])   # page colour (white, blueprint blue, warm paper)
+    dark = np.abs(a.astype(int) - bg).sum(-1) > 90      # "ink": clearly different from the page colour
+    k = np.ones((3, 3)); k[1, 1] = 0
+    cnt = ndi.convolve(dark.astype(int), k, mode="nearest")
+    med = np.stack([ndi.median_filter(a[..., c], size=3) for c in range(3)], -1)
+    bad = (dark & (cnt <= 1)) | (~dark & (cnt >= 6))
+    out = a.copy()
+    out[bad] = med[bad]
+    return out
+
+
+def _unsharp(arr, radius=1.5, amount=2.0):
+    a = arr.astype(float)
+    blur = np.stack([ndi.gaussian_filter(a[..., c], radius) for c in range(3)], -1)
+    return np.clip(a + amount * (a - blur), 0, 255).astype(np.uint8)
+
+
+def _quality(arr):
+    """(sharpness, page_noise): share of strong edges that are near full contrast (blur -> ~0; clean renders >= 0.3),
+    and the std of pixels that sit near the page colour (0 on clean renders)."""
+    a = arr.astype(int)
+    bg = np.array(collections.Counter(map(tuple, a.reshape(-1, 3)[::7])).most_common(1)[0][0])
+    d = np.abs(a - bg).sum(-1)
+    ink = d[d > 90]
+    if ink.size < 50:
+        return 1.0, 0.0
+    mc = np.percentile(ink, 90)
+    g = np.concatenate([np.abs(np.diff(d, axis=1)).ravel(), np.abs(np.diff(d, axis=0)).ravel()])
+    e = g > 30
+    sharp = float((g[e] > 0.7 * mc).mean()) if e.any() else 1.0
+    return sharp, float(d[d <= 90].std())
+
+
 def _robust_prepare(img, palette):
     """Opt-in pre-processing for scanned / noisy / slightly rotated inputs: deskew, median denoise, then the usual palette snapping.
     Never used on the clean PNG path, so clean results are unchanged."""
@@ -78,7 +115,14 @@ def _robust_prepare(img, palette):
     ang = _skew_angle(arr.astype(int))
     if abs(ang) >= 0.25:
         img = img.convert("RGB").rotate(ang, resample=Image.BICUBIC, fillcolor=bgc)
-    return img.convert("RGB")
+    arr = _despeckle(np.asarray(img.convert("RGB")))
+    sharp, noise = _quality(arr)
+    if noise > 3:                   # grainy scan: median-denoise first, then judge sharpness again
+        arr = np.stack([ndi.median_filter(arr[..., c], size=3) for c in range(3)], -1)
+        sharp, noise = _quality(arr)
+    if sharp < 0.05 and noise <= 3:  # blurred: sharpen. Clean renders (sharp >= 0.3) are never touched.
+        arr = _unsharp(arr)
+    return Image.fromarray(arr)
 
 
 class RasterPlant:
@@ -384,7 +428,7 @@ def _ocr_tag(rgb_crop, kind, alt=None):
         if rx.fullmatch(t):
             votes[t] += 1
         if sum(votes.values()) >= 3 and votes.most_common(1)[0][1] >= 3:
-            break          # three agreeing well-formed readings: stop early
+            if alt is None: break          # three agreeing well-formed readings: stop early (robust mode keeps voting)
     if alt is not None:     # robust mode: denoised readings vote too (original first on ties)
         for kw in (dict(), dict(thresh=None), dict(thresh=None, scale=6), dict(thresh=170)):
             t = _ocr(alt, wl, **kw)

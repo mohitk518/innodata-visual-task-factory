@@ -58,3 +58,18 @@ Sample: first 2 plants of samples/v2 = 21 tasks (tools/verifier_robustness2.py; 
 | combined scan (rot+noise+blur+JPEG75) | 10/21 | 9/21 |
 
 Reading: the verifier is exact on clean renders, tolerates mild noise, and the robust mode helps on JPEG and strong noise. It is NOT a scan-grade reader: blur, salt-and-pepper and the combined scan fail about half the tasks, and robust mode is worse on rot1 (16 vs 21) and slightly worse on blur and scan. Small n (21 tasks, 2 plants), one noise seed, no CIs; rotation only small angles, no rescaling. Dataset answer keys come from the solver, which does not depend on this; the verifier is for clean task images. Robust mode is off by default.
+
+## Robustness, larger sample (67 tasks, 6 plants, 3 palettes) — PARTIAL, run still going
+Tool: tools/verifier_robustness2.py (raw: results/v2/verifier_robustness3.json). Robust mode now = deskew + conservative despeckle + (noise-gated) median + unsharp only if the image is detected as blurred; text is read from the prepared pixels plus a denoised copy as extra OCR votes. Changes since the 21-task table above: the first version of the new preprocessing broke clean images (37/67) and was fixed (page-colour-relative ink detection; sharpening only when blur is detected).
+
+| degradation | plain | robust | note |
+|---|---|---|---|
+| none (clean) | 67/67 | 67/67 | no harm on clean images |
+| blur 1.0 px | 34/67 | 30/67 | robust is WORSE overall here; on classic-palette images alone it fixed blur (12/12 on 2 images), so the sharpening/detector does not carry over to the blueprint and warm palettes |
+| JPEG q40 | 30/67 | 30/67 | no change |
+| rotation 1 deg | 65/67 | 41/67 | robust is clearly WORSE: the deskew step hurts for small angles that plain mode already tolerates; to fix: skip deskew below ~1.5 deg |
+| gaussian noise 25 (3 seeds) | pending | pending | |
+| salt-and-pepper 1% (3 seeds) | pending | pending | |
+| combined scan (3 seeds) | pending | pending | |
+
+Reading: the optional robust mode currently helps only in narrow cases and hurts on small rotations and non-classic blur; it stays OFF by default and is not a claim of scan-grade reading. Pending rows will be added when the run finishes; no number here is estimated.
