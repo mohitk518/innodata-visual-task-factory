@@ -26,3 +26,8 @@
 {"key": "b042b4adbacb55efb8b37d6e91b296e8d38e1be803298bd46452c1f84073be66", "reply": "```json\n{\"answer\": [\"HV-17\"]}\n```", "error": null, "latency_s": 52.131}
 {"key": "f3ee018beb74012d1c3950f7af036df28206c312e1bb1361d8cc43abf0b17290", "reply": "```json\n{\"answer\": []}\n```", "error": null, "latency_s": 66.457}
 {"key": "7cdfa701b04bb2a1dd746540f0070a01678b9d9bd9ce15d32a93f176acbd3a93", "reply": "```json\n{\"answer\": \"yes\"}\n```", "error": null, "latency_s": 73.005}
+{"key": "25208e95e91c65a1d8c7a2c6e383fdf55e12ebfcb26f00fe339de6afd98225f7", "reply": "```json\n{\"answer\": \"yes\"}\n```", "error": null, "latency_s": 21.179}
+{"key": "627d48109f99aeaf81ddd2203636af6f1095e02384e4444ccb38f5b1a7b4383b", "reply": "```json\n{\"answer\": []}\n```", "error": null, "latency_s": 21.353}
+{"key": "08ef2ae1ceb18ac0862ad19fbdd14296200b5d53f2a9a66cd0725145b4f65050", "reply": "```json\n{\"answer\": \"no\"}\n```", "error": null, "latency_s": 30.104}
+{"key": "4982ca778ed63664cdb91fbd35b7e313b1cc0df97de64a46753e24baf1f8933b", "reply": "```json\n{\"answer\": \"yes\"}\n```", "error": null, "latency_s": 43.987}
+{"key": "a735001dc3fe3e5cb35313ea58defdcb0d9ae893c579202c4e6b1a9cab96c1a6", "reply": "```json\n{\"answer\": \"no\"}\n```", "error": null, "latency_s": 10.565}

@@ -1,4 +1,4 @@
-# Self-evaluation: current scorecard (2026-12-05 evening IST, after checker A tag fix, seed 101000 test, video v4)
+# Self-evaluation: current scorecard (2026-12-05 evening IST, after checker A tag fix, seed 101000 test, video v5)
 
 Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & Validation 25, Meaningful Variation 20, Originality & Engineering 15, Practical Impact & Clarity 15. Older scorecards are kept unchanged under **History** at the bottom.
 
@@ -18,36 +18,41 @@ Evidence for each change since 93.0 (nothing else moved; Variation 19.6 and Orig
 - Impact +0.2: measured throughput and cost statement (docs/THROUGHPUT.md: 202 tasks in 1.4 s generation, about 70 tasks per minute with independent verification, no API cost; model-run cost not recorded). Not more: still no real user, no human-check result, video still has no voice.
 
 ## Own scores per artifact (out of 10)
-| Artifact | Score | Why not 9+ / what holds it |
+| Artifact | Score | Evidence and what holds it back |
 |---|---|---|
-| Code | 9.2 | three domains, 57 tests, CI green; 10 would need model runs on the new domains and a larger held-out check of checker B |
-| Docs | 9.4 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
-| Deck | 9.2 (appendix G scan table added; appendix E added for ladder logic) | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
+| Code | 9.2 | three domains, 57 tests pass, CI green (Docker build, key-free run, fresh clone); checker A tag fix tested on a new seed; 10 would need model runs on the new domains and a larger check of both checkers |
+| Docs | 9.4 | README first screen, traceability with the official text, consistency script (check_numbers), VALIDATION and THROUGHPUT with commands and files; held back by the human check not done and long history files |
+| Deck | 9.2 | 21 pages, 1.39 MB PDF, a demo-video slide and a summary slide, numbers checked by script; held back by no human-check result or user-evidence slide, dense appendix slides (A, C, D, E, G, H), small twin images |
+| Video | 9.4 | v5, 3:43, real recording, details below; held back by no voice-over yet (Mohit), Docker shown as a CI log not run live, no real user |
 
-Changes since the last scorecard: Gemini results are now inspectable in one HTML report (all 238 replies tied to prompt and image by cache key; call time, API model version and run commit were never recorded); robustness table is complete (combined scan is mixed: 24-33 plain vs 29-30 robust of 67); counted submission text and a video script exist; fresh-clone pytest passes and CI Docker is green. Nothing here adds model evidence beyond the one small run, so Accuracy and Impact move only a little.
-
-Since 03:00: checker B on 150 more fresh plants 1604 / 1621 (not 100 %, reported as is); flash-lite on ladder (0.444) and single-line subset (0.511), both near chance; flash hit its free quota, so there is still no second model size; README quickstart with real output. Deck stays at 9.1, not 9.5: it has no video, no user evidence and several slides still carry more text than a pure visual slide.
-
-Demo video v4 (results/demo_video.mp4, 3:45, silent, recorded 2026-12-05, terminal font 34 px at 1080p, README and validation pages zoomed 1.8x, real commands and files, three long waits sped up 6x and labelled, no key or machine name on screen): my score 9.3 / 10 (v3 9.2, v2 9.0). It adds the weak spots I named: the CI log of the Docker build and run (a GitHub Actions log read with `gh run view`, not a local Docker run), a separate Originality section (about 30 s: checker B source docstring, prior-work slide) and a separate Impact section (about 40 s: measured throughput commands, THROUGHPUT.md). I aimed for 15-20 s per section and did not get there. I did not reach 9.5 and do not claim it. Still held back by: no voice-over yet (Mohit records it, docs/VOICEOVER.md), Docker not run live in the video, variation shown for only about 6 s, no real user.
-
-Video per jury criterion (my own /10, evidence on screen):
+## Video v5 (results/demo_video.mp4, 3:43, silent)
+Recorded 2026-12-05: terminal font 34 px at 1080p, README and validation pages zoomed 1.8x, real commands and files, three long waits sped up 6x and labelled, no key or machine name on screen. Score 9.4 / 10 (v4 9.3, v3 9.2, v2 9.0). What changed in v5: the Variation section now shows all three domains side by side with one real sample task and its checked answer each (P&ID flow: no; single-line energized: yes; ladder energized: yes), then the twin pair; about 20 s of content, about 26 s with its title card. The Originality section is about 30 s and the Impact section about 35 s (I aimed for 15-20 s each and did not get there). I did not reach 9.5 and do not claim it.
 
 | Criterion | Video evidence | /10 |
 |---|---|---|
 | Working | repo, git log, live generate with verification, CI log lines for Docker build, key-free run and 57 passed | 9.5 |
-| Accuracy and validation | mutation sweep live, validation page zoomed on the checker A fix, unseen seeds 99000 and 101000 on the card | 9.5 |
-| Meaningful variation | twins page, legend-flip card, three palettes and 11 families on the card (short) | 9.0 |
+| Accuracy and validation | mutation sweep live, validation page zoomed on the checker A fix, unseen seeds on the card | 9.5 |
+| Meaningful variation | three domains side by side with a real task and answer each, twin pair, legend-flip card | 9.4 |
 | Originality and engineering | two-checker card, verify_b.py source on screen, prior-work slide | 9.0 |
-| Practical impact and clarity | throughput commands run live (202 tasks in about 1.5 s), THROUGHPUT.md, cost statement, pending list | 9.0 |
-
-2026-12-05 morning: stale 'video pending' wording fixed; video re-recorded (9.0); deck now 21 pages with a lighter summary slide and a demo-video slide (9.2, not 9.5: some appendix slides are still dense, and there is no voice-over or user evidence); checker B misses diagnosed on a separate set (99.0 %, all tag-reading errors, nothing tuned); flash still over quota. Artifact scores out of 10: Code 9.2, Docs 9.4, Deck 9.2, Video 9.0.
+| Practical impact and clarity | throughput commands run live (1.4 to 2.2 s for 202 tasks, several runs), THROUGHPUT.md, cost statement, pending list | 9.0 |
 
 ## What only Mohit can do
-Demo video, the 28-task human check (`human_check_v2.html`), the Gemini key decision (no key in any file), making the repository public if wanted, final submission on the Participant Dashboard.
+Voice-over for the video (text and timings in docs/VOICEOVER.md), the 28-task human check (`human_check_v2.html`), rotating the Gemini key (it was pasted in chat), making the repository public if wanted, final submission on the Participant Dashboard before 6 Dec 11:55 PM IST.
 
 ---
 
 # History
+
+### History: earlier notes of 2026-12-05 (kept as written)
+Changes since the last scorecard: Gemini results are now inspectable in one HTML report (all 238 replies tied to prompt and image by cache key; call time, API model version and run commit were never recorded); robustness table is complete (combined scan is mixed: 24-33 plain vs 29-30 robust of 67); counted submission text and a video script exist; fresh-clone pytest passes and CI Docker is green. Nothing here adds model evidence beyond the one small run, so Accuracy and Impact move only a little.
+
+Since 03:00: checker B on 150 more fresh plants 1604 / 1621 (not 100 %, reported as is); flash-lite on ladder (0.444) and single-line subset (0.511), both near chance; flash hit its free quota, so there is still no second model size; README quickstart with real output. Deck stays at 9.1, not 9.5: it has no video, no user evidence and several slides still carry more text than a pure visual slide.
+
+2026-12-05 morning: stale 'video pending' wording fixed; video re-recorded (9.0); deck now 21 pages with a lighter summary slide and a demo-video slide (9.2, not 9.5: some appendix slides are still dense, and there is no voice-over or user evidence); checker B misses diagnosed on a separate set (99.0 %, all tag-reading errors, nothing tuned); flash still over quota. Artifact scores out of 10: Code 9.2, Docs 9.4, Deck 9.2, Video 9.0.
+
+### History: video v4 scorecard (3:45, 9.3 / 10)
+CI log clip, zoomed pages, separate Originality (about 30 s) and Impact (about 40 s) sections; per criterion: Working 9.5, Accuracy 9.5, Variation 9.0, Originality 9.0, Impact 9.0.
+
 
 ## Honest self-evaluation — 2026-12-03 (before real-model results)
 Rule: nothing is submitted while any criterion is < 9/10. Scores below are the author's own estimate, not a prediction of jury scores.
