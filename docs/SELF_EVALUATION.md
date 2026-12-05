@@ -23,7 +23,7 @@ Changes since the last scorecard: Gemini results are now inspectable in one HTML
 
 Since 03:00: checker B on 150 more fresh plants 1604 / 1621 (not 100 %, reported as is); flash-lite on ladder (0.444) and single-line subset (0.511), both near chance; flash hit its free quota, so there is still no second model size; README quickstart with real output. Deck stays at 9.1, not 9.5: it has no video, no user evidence and several slides still carry more text than a pure visual slide.
 
-Demo video (results/demo_video.mp4, 4:06, silent): my score 8.5 / 10. Real commands, real output, no edits, no key on screen. Held back by: no voice yet (Mohit adds it), dead air while two commands run (about 25 s each), dense README and validation pages on screen, and the video cannot show the Docker run (daemon not available here). Not re-made because the fixes are cosmetic; Mohit can ask for a re-record.
+Demo video (results/demo_video.mp4, 4:22, silent, re-recorded 2026-12-05 with a title card per jury criterion, zoomed pages, two long waits sped up 6x and labelled): my score 9.0 / 10. Real commands and files, no key on screen. Held back by: still no voice (Mohit), length slightly over 4 minutes, and Docker not shown (CI only).
 
 ## What only Mohit can do
 Demo video, the 28-task human check (`human_check_v2.html`), the Gemini key decision (no key in any file), making the repository public if wanted, final submission on the Participant Dashboard.
