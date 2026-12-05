@@ -80,7 +80,7 @@ tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GR
 
 # ---- slide 2 Brief
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
-bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1270/1270 and 1604/1621 on fresh plants (same author, public legend)","One command, no API key, no manual fixes"]
+bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1053/1054 on an unseen seed (same author, public legend)","One command, no API key, no manual fixes"]
 tb(s,0.31,1.35,4.9,3.4,[("• "+b,13,{'before':7}) for b in bul])
 for i,(n,l) in enumerate([("1131 + 1346 + 90","tasks, pixel verifier = key (3 domains)"),("176 + 2792 + 1260","pixel-edit mutation checks (3 domains)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
     y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
@@ -183,7 +183,7 @@ j_=new_slide(); heading(j_,"60-second summary for judges")
 rows=[("What","draws diagrams, asks isolation questions, checks every answer from the pixels"),
 ("Domains","P&ID, electrical single-line, relay ladder"),
 ("Working","one command, no key; CI green; 57 tests"),
-("Accuracy","key = pixel verifier on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; 2nd checker 1604/1621 on 150 fresh plants"),
+("Accuracy","key = pixel verifier on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; unseen seed: 2nd checker 1053/1054, main 1051/1054"),
 ("Variation","3 palettes, seeded, twins"),
 ("New","legend-flip twins, mutation-tested, two checkers"),
 ("Impact","model evaluation, drawing-reading practice; not a safety tool"),
@@ -200,7 +200,7 @@ for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
 tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
 b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
-rows=[("1131/1131","P&ID tasks: pixel verifier = answer key"),("740/740","classic profile (samples/v1)"),("176","pixel-edit mutations tracked (P&ID)"),("fresh plants","second checker: 1270/1270 (120 plants), 1604/1621 (150)"),("0 of 11","families above null from question text alone")]
+rows=[("1131/1131","P&ID tasks: pixel verifier = answer key"),("740/740","classic profile (samples/v1)"),("176","pixel-edit mutations tracked (P&ID)"),("unseen seed","second checker 1053/1054; main checker 1051/1054; earlier held-out 1604/1621"),("0 of 11","families above null from question text alone")]
 for i,(n,l) in enumerate(rows):
     y=1.25+i*0.66; box(b,0.31,y,2.5,0.58,fill=CARD,line=None); tb(b,0.31,y,2.5,0.58,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.58,[(l,12,{})],anchor=MSO_ANCHOR.MIDDLE)
