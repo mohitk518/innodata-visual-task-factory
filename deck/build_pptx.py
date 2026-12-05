@@ -200,7 +200,7 @@ for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
 tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
 b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
-rows=[("1131/1131","P&ID tasks: pixel verifier = answer key"),("740/740","classic profile (samples/v1)"),("176","pixel-edit mutations tracked (P&ID)"),("unseen seed","second checker 1053/1054; main checker 1051/1054; earlier held-out 1604/1621"),("0 of 11","families above null from question text alone")]
+rows=[("1131/1131","P&ID tasks: pixel verifier = answer key"),("740/740","classic profile (samples/v1)"),("176","pixel-edit mutations tracked (P&ID)"),("unseen seeds","99000: 2nd checker 1053/1054, main 1051/1054; 101000 after tag fix: main 1076/1076; earlier held-out 1604/1621"),("0 of 11","families above null from question text alone")]
 for i,(n,l) in enumerate(rows):
     y=1.25+i*0.66; box(b,0.31,y,2.5,0.58,fill=CARD,line=None); tb(b,0.31,y,2.5,0.58,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.58,[(l,12,{})],anchor=MSO_ANCHOR.MIDDLE)

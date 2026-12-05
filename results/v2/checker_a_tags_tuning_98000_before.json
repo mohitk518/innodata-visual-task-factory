@@ -1,0 +1,2660 @@
+[
+{
+"image": "images/plant_98000.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98000_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98000_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98001.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98001_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98001_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98002.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98002_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98002_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98003.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98003_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98003_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98004.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98004_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98004_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98004_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98005.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98005_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98005_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98006.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98006_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98006_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98007.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98007_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98007_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98008.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98008_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98008_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98008_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98009.png",
+"palette": "blueprint",
+"valve_ok": false,
+"equip_ok": true,
+"valve_extra": [
+"V-131"
+],
+"valve_missing": [
+"V-13"
+],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98009_pair_state.png",
+"palette": "blueprint",
+"valve_ok": false,
+"equip_ok": true,
+"valve_extra": [
+"V-131"
+],
+"valve_missing": [
+"V-13"
+],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98009_pair_check.png",
+"palette": "blueprint",
+"valve_ok": false,
+"equip_ok": true,
+"valve_extra": [
+"V-131"
+],
+"valve_missing": [
+"V-13"
+],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98009_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": false,
+"equip_ok": true,
+"valve_extra": [
+"V-131"
+],
+"valve_missing": [
+"V-13"
+],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98010.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98010_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98010_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98011.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98011_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98012.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98012_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98012_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98013.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98013_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98013_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98014.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98014_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98014_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98015.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98015_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98016.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98016_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98016_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98017.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98018.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98018_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98018_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98019.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98019_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98019_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98019_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98020.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98020_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98021.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98022.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98022_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98023.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98023_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98023_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98023_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98024.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98024_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98024_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98025.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98025_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98025_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98025_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98026.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98026_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98027.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98027_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98027_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98027_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98028.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98028_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98029.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98029_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98029_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98030.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98030_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98030_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98031.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98031_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98031_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98032.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98032_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98032_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98032_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98033.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98033_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98033_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98034.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98034_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98034_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98035.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98036.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98036_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98036_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98037.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98037_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98038.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98038_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98039.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98039_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98040.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98041.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98041_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98041_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98042.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98042_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98043.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98043_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98044.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98044_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98045.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98045_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98046.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98046_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98047.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98047_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98047_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98048.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98049.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98049_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98049_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98049_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98050.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98050_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98050_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98051.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98051_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98051_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98052.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98052_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98052_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98053.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98053_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98053_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98054.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98054_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98055.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98055_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98055_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98056.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98056_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98056_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98057.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98057_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98057_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98058.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98058_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98058_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98059.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98059_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98060.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98060_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98061.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98061_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98061_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98062.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98062_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98062_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98063.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98063_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98063_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98063_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98064.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98064_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98064_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98065.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98065_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98066.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98066_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98066_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98067.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98067_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98067_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98067_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98068.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98069.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98069_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98069_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98070.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98070_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98070_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98071.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98071_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98072.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98072_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98072_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98073.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98073_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98073_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98073_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98074.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98074_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98074_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98075.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98075_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98076.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98076_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98076_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98077.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98077_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98078.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98079.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98079_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98080.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98080_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98080_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98081.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98081_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98081_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98081_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98082.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98082_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98083.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98083_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98084.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98084_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98084_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98085.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98085_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98085_pair_check.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98086.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98086_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98086_pair_check.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98086_pair_dbb.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98087.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98088.png",
+"palette": "warm",
+"valve_ok": false,
+"equip_ok": true,
+"valve_extra": [
+"W-13"
+],
+"valve_missing": [
+"V-13"
+],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98088_pair_state.png",
+"palette": "warm",
+"valve_ok": false,
+"equip_ok": true,
+"valve_extra": [
+"W-13"
+],
+"valve_missing": [
+"V-13"
+],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98088_pair_dbb.png",
+"palette": "warm",
+"valve_ok": false,
+"equip_ok": true,
+"valve_extra": [
+"W-13"
+],
+"valve_missing": [
+"V-13"
+],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98089.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98089_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98090.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98091.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98091_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98091_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98092.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98092_pair_state.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98092_pair_dbb.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98093.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98094.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98094_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98094_pair_check.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98094_pair_dbb.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98095.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98095_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98096.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98096_pair_state.png",
+"palette": "warm",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98097.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98098.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98098_pair_state.png",
+"palette": "blueprint",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+},
+{
+"image": "images/plant_98099.png",
+"palette": "classic",
+"valve_ok": true,
+"equip_ok": true,
+"valve_extra": [],
+"valve_missing": [],
+"equip_extra": [],
+"equip_missing": []
+}
+]

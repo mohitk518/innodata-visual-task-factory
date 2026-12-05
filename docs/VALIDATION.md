@@ -190,6 +190,18 @@ Cause, from comparing B's detected valves with the plant files: **all 10 are tag
 So the remaining B errors are text-reading (small-digit OCR on 6, 8, 9, 5, 3 at this tag size), which is a weakness of reading text from pixels, not of the graph logic. A fix (for example reading digit templates for these glyphs) has not been made. If one is made, it must be tested on a new unseen set, and the 1604 / 1621 figure stays as the record of the version that produced it.
 
 
+
+## Checker A: tag-reading fix and a second unseen test (seed 101000), 2026-12-05
+
+Why: on the unseen seed 99000 checker A had 3 misses, all tag-reading errors (V-104 read as W-104, XV-12 as XV-120, one what-if flipped). On the tuning seed 98000 the new tool `tools/checker_a_tags.py` (parsed valve and equipment tags against the plant file, one row per image) found 7 of 263 images with a wrong tag set, from two plants: V-13 read as V-131 (a pipe fragment inside the tag box) and as W-13 (a speck and a cut glyph).
+
+Fix (made on seed 98000 only): `_strip_strays` in isofactory/verify_raster.py keeps only pixels within 2 px of the tag's ink mask and drops thin slivers on the box edge, before the existing OCR voting. A first version that also dropped small components removed the hyphen and broke two other plants (98032, 98067); that was caught on the same tuning set and replaced by the version above. Nothing else in A changed.
+
+- **Tuning set (seed 98000, 100 plants, 263 images):** tag sets exactly right 256 / 263 before (results/v2/checker_a_tags_tuning_98000_before.json), **263 / 263** after (..._after.json). This is a tuning result, not a test.
+- **New unseen set (seed 101000, 100 plants, 272 images, 1076 tasks), run once after the code was committed, no change afterwards:** tag sets exactly right **272 / 272** (results/v2/checker_a_tags_unseen_101000.json); checker A vs stored answers **1076 / 1076** (results/v2/checker_a_unseen_101000.json). Seed 101000 had not been used anywhere before (earlier seeds: 91000, 95000, 97000, 98000, 99000).
+- **Kept as they were:** A 1051 / 1054 on seed 99000 (before the fix), B 1053 / 1054 on seed 99000, B 1604 / 1621 and 1010 / 1020 and 1018 / 1020 (see above). Checker B was not run on seed 101000.
+- **Reading this honestly:** one clean run of 1076 tasks does not prove A is always right on new seeds; with a 95 % Wilson interval the true agreement is at least about 99.6 %. The pytest suite (57 passed, 2 skipped) passed after the change.
+
 ## Checker B fix, tuning set vs unseen test set, 2026-12-05
 **Fix (made on the tuning set only):** `_read` in isofactory/verify_b.py now collects readings from 10 OCR variants (5 with the character whitelist, 5 without) and takes the most frequent valid reading. Cause found on seed 98000: Tesseract with the whitelist returned nothing for some 6 and 8 glyphs, and the old first-match rule could pick a wrong digit.
 - **Tuning set (seed 98000, 100 plants, 1020 tasks):** B vs stored answers 1010 -> **1018 / 1020** after the fix (results/v2/checker_b_tuning_98000_after_fix.json). The 2 left are one equipment tag misread (P-354A as P-334A). I stopped there. This number is not a test result because the set was used to find the bug.
