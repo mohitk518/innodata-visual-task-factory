@@ -23,7 +23,17 @@ Changes since the last scorecard: Gemini results are now inspectable in one HTML
 
 Since 03:00: checker B on 150 more fresh plants 1604 / 1621 (not 100 %, reported as is); flash-lite on ladder (0.444) and single-line subset (0.511), both near chance; flash hit its free quota, so there is still no second model size; README quickstart with real output. Deck stays at 9.1, not 9.5: it has no video, no user evidence and several slides still carry more text than a pure visual slide.
 
-Demo video (results/demo_video.mp4, 4:22, silent, re-recorded 2026-12-05 with a title card per jury criterion, zoomed pages, two long waits sped up 6x and labelled): my score 9.0 / 10. Real commands and files, no key on screen. Held back by: still no voice (Mohit), length slightly over 4 minutes, and Docker not shown (CI only).
+Demo video v3 (results/demo_video.mp4, 3:27, silent, recorded 2026-12-05, terminal font 34 px at 1080p, real commands and files, two long waits sped up 6x and labelled, no key or machine name on screen): my score 9.2 / 10 (v2 was 9.0; the 4:22 length and the unreadable small command are fixed). Held back from 9.5 by: no voice-over yet (Mohit records it, text and timings in docs/VOICEOVER.md), Docker is not shown (CI only), the README and validation pages are still small text when scrolled. I did not reach 9.5 and do not claim it.
+
+How much the video shows for each jury criterion (my own /10, evidence on screen):
+
+| Criterion | Video evidence | /10 |
+|---|---|---|
+| Working | repo, git log, a real generate run in the terminal, README quickstart, one-command card | 9.5 |
+| Accuracy and validation | mutation sweep run live, checker B on the unseen seed (1053 / 1054) from VALIDATION.md, main checker 1051 / 1054 on the card | 9.5 |
+| Meaningful variation | twin images page, legend-flip card, three palettes and 11 families on the card | 9.0 |
+| Originality and engineering | deck slide 2 and appendix F (read prior work, not seen is not proven absent), two checkers | 8.5 |
+| Practical impact and clarity | use and limit card, pending list stated, saved Gemini report with not recorded fields | 8.5 |
 
 2026-12-05 morning: stale 'video pending' wording fixed; video re-recorded (9.0); deck now 21 pages with a lighter summary slide and a demo-video slide (9.2, not 9.5: some appendix slides are still dense, and there is no voice-over or user evidence); checker B misses diagnosed on a separate set (99.0 %, all tag-reading errors, nothing tuned); flash still over quota. Artifact scores out of 10: Code 9.2, Docs 9.4, Deck 9.2, Video 9.0.
 
