@@ -40,7 +40,7 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 **Model runs (gemini-3.5-flash-lite only; the larger flash model hit its free quota):** P&ID macro 0.407 (blind 0.472), ladder 0.444 (blind 0.500, random 0.444), single-line subset 0.511 (blind 0.553, random 0.596): all near chance ([details](docs/MODEL_EXPERIMENTS.md)).
 
 **Fresh seed (99000, 1054 tasks, run once):** second checker B 1053 correct, main checker A 1051 (3 tag-reading misses), see docs/VALIDATION.md.
-**Second fresh seed (101000, 1076 tasks, run once, after the tag-reading fix of checker A):** main checker A 1076 correct, tag sets 272 / 272 images; the fix was made on seed 98000 only, see docs/VALIDATION.md. Checker B was not run on this seed.
+**Second fresh seed (101000, 1076 tasks, run once, after the tag-reading fix of checker A):** main checker A 1076 correct, tag sets 272 / 272 images; the fix was made on seed 98000 only, see docs/VALIDATION.md. Checker B on the same seed: 1074 of 1076 (two tag-reading misses in B).
 
 **Pending:** human check of 28 tasks, multi-model evaluation (one small model only; the larger flash model hit its free quota), voice-over for the demo video (video itself is recorded). Details in the table below.
 

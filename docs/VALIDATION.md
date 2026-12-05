@@ -199,7 +199,8 @@ Fix (made on seed 98000 only): `_strip_strays` in isofactory/verify_raster.py ke
 
 - **Tuning set (seed 98000, 100 plants, 263 images):** tag sets exactly right 256 / 263 before (results/v2/checker_a_tags_tuning_98000_before.json), **263 / 263** after (..._after.json). This is a tuning result, not a test.
 - **New unseen set (seed 101000, 100 plants, 272 images, 1076 tasks), run once after the code was committed, no change afterwards:** tag sets exactly right **272 / 272** (results/v2/checker_a_tags_unseen_101000.json); checker A vs stored answers **1076 / 1076** (results/v2/checker_a_unseen_101000.json). Seed 101000 had not been used anywhere before (earlier seeds: 91000, 95000, 97000, 98000, 99000).
-- **Kept as they were:** A 1051 / 1054 on seed 99000 (before the fix), B 1053 / 1054 on seed 99000, B 1604 / 1621 and 1010 / 1020 and 1018 / 1020 (see above). Checker B was not run on seed 101000.
+- **Kept as they were:** A 1051 / 1054 on seed 99000 (before the fix), B 1053 / 1054 on seed 99000, B 1604 / 1621 and 1010 / 1020 and 1018 / 1020 (see above). Checker B on seed 101000 is in the next bullet.
+- **Checker B on the same unseen seed 101000 (1076 tasks), run once, B's code not changed since seed 99000:** B vs stored answers **1074 / 1076 (99.8 %)** (results/v2/checker_b_unseen_101000.json). Both misses are tag-reading errors in B, in isolate_set: 101061-04 (a valve tag was not read, so V-4 was missing from the answer) and 101089-04 (V-14 read as V-4). Checker A agrees with the stored answers on all 1076 here. B's OCR was not touched in this round; this is its second unseen-seed run (99000: 1053 / 1054).
 - **Reading this honestly:** one clean run of 1076 tasks does not prove A is always right on new seeds; with a 95 % Wilson interval the true agreement is at least about 99.6 %. The pytest suite (57 passed, 2 skipped) passed after the change.
 
 ## Checker B fix, tuning set vs unseen test set, 2026-12-05

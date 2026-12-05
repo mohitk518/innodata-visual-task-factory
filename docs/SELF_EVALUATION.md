@@ -14,7 +14,7 @@ Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & V
 
 Evidence for each change since 93.0 (nothing else moved; Variation 19.6 and Originality 14.1 unchanged because no new evidence for them):
 - Working +0.1: CI green on the new commits (Docker build, key-free run, 57 passed 2 skipped, fresh clone); pytest passes after the checker A change.
-- Accuracy +0.2: checker A tag-reading fix made on seed 98000 only (tag sets 256 / 263 -> 263 / 263), then one run on a never-used seed 101000: A 1076 / 1076 tasks, 272 / 272 tag sets (docs/VALIDATION.md). Not more, because it is one run of one generator by the same author; A's earlier 1051 / 1054 on seed 99000 stays as reported; checker B was not run on 101000; no human check yet.
+- Accuracy +0.2: checker A tag-reading fix made on seed 98000 only (tag sets 256 / 263 -> 263 / 263), then one run on a never-used seed 101000: A 1076 / 1076 tasks, 272 / 272 tag sets (docs/VALIDATION.md). Not more, because it is one run of one generator by the same author; A's earlier 1051 / 1054 on seed 99000 stays as reported; checker B on 101000 got 1074 / 1076 (two tag-reading misses in B, its OCR untouched), so B did not improve; no human check yet.
 - Impact +0.2: measured throughput and cost statement (docs/THROUGHPUT.md: 202 tasks in 1.4 s generation, about 70 tasks per minute with independent verification, no API cost; model-run cost not recorded). Not more: still no real user, no human-check result, video still has no voice.
 
 ## Own scores per artifact (out of 10)
