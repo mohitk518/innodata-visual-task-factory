@@ -99,3 +99,6 @@ Evidence limit: fetched through a summarising tool; only the first ~100,000 of 3
 - Different goal: TopoPID-VQA improves a model's reasoning with a recovered graph; IsoFactory is a task factory plus a validated answer key and an evaluation harness — it does not propose a model-side method.
 - Different construction: oracle graph answers on a fixed dataset of 500 sheets (theirs) vs a seeded generator that can produce unlimited diagrams with an independent pixel verifier (ours).
 - Overlap we should respect: both are synthetic, both ask isolation/reachability-style questions, both report intervals and chance baselines. Our results with real models are small and from a different model family, so no head-to-head comparison is made.
+
+## Update 2026-12-05: TopoPID-VQA and PIDQA read in more depth
+The evidence limit in the notes above (poster page and abstract only) is superseded for these two: I read the TopoPID-VQA arXiv HTML text (about 300,000 of 330,826 characters, so two appendices are unseen) and the PIDQA main text. Findings and the corrected comparison are in docs/PRIOR_WORK.md. One correction: PIDQA's sheets are Dataset-P&ID, a synthetic set of 500 sheets, not real plant drawings.

@@ -119,23 +119,27 @@ def _votes(rgb, bg, box, rx, kind=None):
 
 
 def _read(rgb, bg, box, rx, kind=None):
+    """Most frequent valid reading over OCR variants (ties: first seen). Variants with the character whitelist come first;
+    variants without it are added because the whitelist makes Tesseract return nothing for some 6/8 glyphs (diagnosed on seed 98000)."""
+    from collections import Counter
     y0, y1, x0, x1 = box
     y0, x0 = max(0, y0), max(0, x0)
     crop = Image.fromarray(_ink(rgb[y0:y1, x0:x1], bg))
-    for scale, thr in ((4, None), (4, 150), (6, None), (3, None), (5, 190)):
-        im = crop.resize((crop.width * scale, crop.height * scale), Image.LANCZOS)
-        if thr:
-            im = im.point(lambda v, t=thr: 255 if v > t else 0)
-        im = Image.fromarray(np.pad(np.asarray(im), 12, constant_values=255))
-        t = pytesseract.image_to_string(im, config="--psm 7 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789").strip()
-        t = t.replace(" ", "")
-        if re.fullmatch(rx, t):
-            return t
-        if kind:
-            n = _norm(t, kind)
-            if n and re.fullmatch(rx, n):
-                return n
-    return ""
+    wl = "-c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789"
+    votes, order = Counter(), []
+    for cfg in (wl, ""):
+        for scale, thr in ((4, None), (4, 150), (6, None), (3, None), (5, 190)):
+            im = crop.resize((crop.width * scale, crop.height * scale), Image.LANCZOS)
+            if thr:
+                im = im.point(lambda v, t=thr: 255 if v > t else 0)
+            im = Image.fromarray(np.pad(np.asarray(im), 12, constant_values=255))
+            t = pytesseract.image_to_string(im, config=("--psm 7 " + cfg).strip()).strip().replace(" ", "")
+            r = t if re.fullmatch(rx, t) else (_norm(t, kind) if kind else "")
+            if r and re.fullmatch(rx, r):
+                if r not in votes:
+                    order.append(r)
+                votes[r] += 1
+    return max(order, key=lambda r: (votes[r], -order.index(r))) if order else ""
 
 
 class CheckerB:

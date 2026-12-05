@@ -93,7 +93,7 @@ bul=[("Unlimited seeded diagrams","P&ID and single-line, 3 palettes"),("Checked 
 for i,(h,t) in enumerate(bul):
     y=2.6+i*0.72; box(s,0.31,y,8.5,0.62,fill=CARD,line=None)
     tb(s,0.31,y,8.5,0.62,[(h,13,{'head':True,'color':ORG}),(t,12,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.15)
-tb(s,0.31,4.72,8.5,0.25,[("Prior work read via poster and abstract only (docs/ORIGINALITY_RESEARCH.md). No “first benchmark” claim.",9.5,{'color':GREY})],margin=0.02)
+tb(s,0.31,4.72,8.5,0.25,[("Prior work read in full text (TopoPID-VQA except two appendices, PIDQA main text) (docs/ORIGINALITY_RESEARCH.md). No “first benchmark” claim.",9.5,{'color':GREY})],margin=0.02)
 
 # ---- slide 4 Features
 s=S[3]; drop(s,{80}); heading(s,"List of features offered by the solution")
@@ -222,13 +222,13 @@ for i,(n,l) in enumerate([("90 / 90","pixel checker = answer key (energized, wha
 tb(l_,5.1,3.45,3.7,1.3,[("Boolean reasoning, not path tracing: a slash means normally closed or normally open depending on the legend. Legend-flip twin: same pixels, opposite legend.",11,{})])
 tb(l_,0.31,4.1,4.6,0.8,[("Small: 10 plants, 90 tasks, no model run yet, no feedback loops. docs/LADDER_DOMAIN.md",10,{'color':GREY})],margin=0.02)
 e_=new_slide(); heading(e_,"Appendix F. Why it is new (what we could read of prior work)")
-rows=[("","TopoPID-VQA / PIDQA (as read)","IsoFactory"),
-("Valve open/closed state decides the answer","not described","yes: hollow vs solid"),
-("Answer key re-derived from pixels, independently","graph-derived answers","solver + pixel verifier: 1131/1131, SLD 1346/1346, ladder 90/90; 2nd checker 1131/1131"),
-("Tests of the benchmark itself (pixel mutations)","not described","classic 176/176, SLD 2792/2792, ladder 1260/1260"),
-("Minimal-pair and legend-flip twins","not described","one-symbol twins; byte-identical legend twins"),
-("Seeded generator, unlimited diagrams","fixed set of 500 sheets","yes, 3 palettes"),
-("Domains","P&ID","P&ID, electrical single-line, relay ladder logic")]
+rows=[("","TopoPID-VQA / PIDQA","IsoFactory"),
+("Valve state, check valves, locks, double block","not among their families","11 P&ID families"),
+("Answer key","one oracle graph","solver + independent pixel checkers"),
+("Checker tested by mutations","not seen","176 + 2792 + 1260"),
+("Twins, legend flip","not seen","yes, identical-image twins"),
+("Drawings","synthetic, 500 sheets","synthetic, seeded, unlimited"),
+("They are ahead on","3,000 / 64,000 questions, a method","(we are a benchmark only)")]
 tbl=e_.shapes.add_table(len(rows),3,Emu(int(0.31*914400)),Emu(int(1.25*914400)),Emu(int(8.5*914400)),Emu(int(3.0*914400))).table
 for r,row in enumerate(rows):
     for c_,txt in enumerate(row):
@@ -236,7 +236,7 @@ for r,row in enumerate(rows):
         for para in cell.text_frame.paragraphs:
             for run in para.runs: run.font.size=Pt(10.5); run.font.bold=(r==0 or c_==0)
 tbl.columns[0].width=Emu(int(3.1*914400)); tbl.columns[1].width=Emu(int(2.4*914400)); tbl.columns[2].width=Emu(int(3.0*914400))
-tb(e_,0.31,4.4,8.5,0.6,[("Read only the TopoPID-VQA poster page and the first part of its arXiv text: 'not described' means not seen there, not proven absent. Not claimed: first P&ID benchmark, real scans. docs/ORIGINALITY_RESEARCH.md",9.5,{'color':GREY})],margin=0.02)
+tb(e_,0.31,4.4,8.5,0.6,[("Read in full text (TopoPID-VQA except two appendices; PIDQA main text). Not seen is not proven absent. No first claim. docs/PRIOR_WORK.md",9.5,{'color':GREY})],margin=0.02)
 g_=new_slide(); heading(g_,"Appendix G. Scan-like damage: what the checker does")
 pic(g_,'example_degraded.png',0.31,1.25,w=4.6)
 rows=[("degradation (67 tasks)","plain","robust"),("clean","67","67"),("blur 1 px","34","56"),("JPEG q40","30","30"),("rotation 1 deg","65","62"),("Gaussian noise, 1 seed","20","31"),("salt-and-pepper, 3 seeds","32 / 30 / 36","57 / 56 / 61"),("combined scan, 3 seeds","33 / 24 / 25","30 / 30 / 29")]

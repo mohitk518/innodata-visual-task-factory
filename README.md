@@ -52,16 +52,17 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 
 ## What IsoFactory does differently
 
-| | Earlier work we could read (TopoPID-VQA / PIDQA, poster and abstract only) | IsoFactory |
+| | TopoPID-VQA and PIDQA (read in full text: TopoPID-VQA except two appendices; PIDQA main text) | IsoFactory |
 |---|---|---|
-| Valve open/closed state decides the answer | not described | yes |
-| Answer key re-derived from pixels | graph-derived answers | solver + independent pixel checkers |
-| Tests of the benchmark itself | not described | mutation tests: 176 + 2792 + 1260 |
-| Twins | not described | one-symbol twins and legend-flip twins |
-| Unlimited seeded diagrams | fixed set of 500 sheets | yes, 3 palettes |
+| Questions on valve open/closed state, check valves, locks, double block | none among TopoPID-VQA's 28 families; none in PIDQA | yes (11 P&ID families) |
+| Where the answer key comes from | one oracle / annotation graph | solver, plus independent pixel checkers that re-derive it |
+| Tests of the checker itself | not seen | mutation tests: 176 + 2792 + 1260 |
+| Controls inside the data | chance floors, leakage checklist (TopoPID-VQA) | twins, legend-flip twins, blind run, leakage test |
+| Drawings | synthetic (Digitize-PID, 500 sheets) | synthetic, seeded, unlimited, 3 palettes |
 | Domains | P&ID | P&ID, single-line, relay ladder |
+| Where they are ahead | 3,000 / 64,000 questions, denser sheets, a trained method with results, graph recovery scores | none: IsoFactory is a benchmark, not a method |
 
-"Not described" means not seen in what we read, not proven absent. Details: [docs/PRIOR_WORK.md](docs/PRIOR_WORK.md). **Who uses it:** model-evaluation teams, safety/engineering teams checking an AI assistant, dataset builders ([docs/USE_CASES.md](docs/USE_CASES.md); no adopters yet).
+"Not seen" means not found in what I read, not proven absent. No "first" claim. Details: [docs/PRIOR_WORK.md](docs/PRIOR_WORK.md). **Who uses it:** model-evaluation teams, safety/engineering teams checking an AI assistant, dataset builders ([docs/USE_CASES.md](docs/USE_CASES.md); no adopters yet).
 
 ## Validation at a glance
 
