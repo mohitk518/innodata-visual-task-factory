@@ -44,6 +44,25 @@ def _img_bytes(path, perturb):
     return buf.getvalue(), "image/png"
 
 
+_LOCAL = {}
+
+
+def _local_vlm(name, prompt, image_path, perturb, max_tokens):
+    """Open model run on CPU through transformers (no key). `local:<huggingface id>`; greedy decoding."""
+    import io
+    from PIL import Image
+    if name not in _LOCAL:
+        from transformers import AutoProcessor, AutoModelForImageTextToText
+        _LOCAL[name] = (AutoProcessor.from_pretrained(name), AutoModelForImageTextToText.from_pretrained(name))
+    proc, model = _LOCAL[name]
+    content = ([{"type": "image"}] if image_path else []) + [{"type": "text", "text": prompt}]
+    text = proc.apply_chat_template([{"role": "user", "content": content}], add_generation_prompt=True)
+    img = Image.open(io.BytesIO(_img_bytes(image_path, perturb)[0])).convert("RGB") if image_path else None
+    inputs = proc(text=text, images=[img] if img else None, return_tensors="pt")
+    out = model.generate(**inputs, do_sample=False, max_new_tokens=min(max_tokens, 64))
+    return proc.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
+
+
 def _redact(text):
     for var in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
         v = os.environ.get(var)
@@ -82,7 +101,7 @@ class Model:
             raise ModelUnavailable("OPENAI_API_KEY not set")
         if self.provider == "gemini" and not os.environ.get("GEMINI_API_KEY"):
             raise ModelUnavailable("GEMINI_API_KEY not set")
-        if self.provider not in ("anthropic", "openai", "gemini", "baseline"):
+        if self.provider not in ("anthropic", "openai", "gemini", "baseline", "local"):
             raise ModelUnavailable(f"unknown provider {self.provider}")
 
     def ask(self, prompt, image_path, perturb="none", blind=False, task=None):
@@ -112,6 +131,8 @@ class Model:
                       {"model": self.name, "temperature": self.temperature,
                        "messages": [{"role": "user", "content": content}]})
             return r["choices"][0]["message"]["content"]
+        if self.provider == "local":
+            return _local_vlm(self.name, prompt, None if blind else image_path, perturb, self.max_tokens)
         if self.provider == "gemini":
             parts = [{"text": prompt}]
             if img:

@@ -1,0 +1,9 @@
+{"key": "f27148a64af63333d72d580b819aa31b5b4e6b0222be034b0842543ebd0cff2f", "reply": "```json\n{\"answer\": \"no\"}\n```", "error": null, "latency_s": 57.09}
+{"key": "0a874f3b70769db4e832da9e6792b4e87d29853d911b49879adac490b74db608", "reply": "```json\n{\"answer\": \"yes\"}\n```", "error": null, "latency_s": 12.298}
+{"key": "ab74f1ad750dbf352925864b1cb9002d76106eddfa07acdabc46b07af9da4b76", "reply": "```json\n{\"answer\": \"no\"}\n```", "error": null, "latency_s": 24.251}
+{"key": "69f1617f024201047e5fff180ed9304319fc6522826cd55fec4eedb02f18bbd0", "reply": "{\"answer\": \"yes\"}", "error": null, "latency_s": 32.277}
+{"key": "7e344191189ad1182b6c94d709830c792e4f5fd91686cf558a8b4cf99fb06aff", "reply": "```json\n{\"answer\": [\"X2\"]}\n```", "error": null, "latency_s": 36.399}
+{"key": "7b8d3af655e251f359e6935b1c28df61ca54adb96424ad8c29520c1351256d28", "reply": "```json\n{\"answer\": \"yes\"}\n```", "error": null, "latency_s": 79.095}
+{"key": "d6d57c6c54b9298b14f0498813c23e9fc36ce9e09e00e03d15e41588b03ba56e", "reply": "```json\n{\"answer\": \"no\"}\n```", "error": null, "latency_s": 66.334}
+{"key": "6c1f818cd33bc8c62f9c5ebde99646e155928cfacdad7b5f912d616e13839db8", "reply": "```json\n{\"answer\": \"yes\"}\n```", "error": null, "latency_s": 16.496}
+{"key": "c704bdb2f34eecf2cef3cbd9d83b1cf12835acaefb04823b18b898b00cd1bb68", "reply": "```json\n{\"answer\": \"yes\"}\n```", "error": null, "latency_s": 48.791}
