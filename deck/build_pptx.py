@@ -191,7 +191,7 @@ rows=[("What","draws diagrams, asks isolation questions, checks every answer fro
 tb(j_,0.31,1.2,5.2,3.8,[(("%s: "%a)+b,12,{'before':6}) for a,b in rows])
 pic(j_,'vf90.png',5.6,1.3,w=3.3)
 tb(j_,5.6,3.0,3.3,0.8,[("Frame from results/demo_video.mp4 (real recording)",9.5,{'color':GREY})],margin=0.02)
-v_=new_slide(); heading(v_,"Demo video: real commands, real files (4 min 22 s)")
+v_=new_slide(); heading(v_,"Demo video: real commands, real files (3 min 27 s)")
 for k,(im,lab) in enumerate([('vf90.png','twin images'),('vf118.png','mutation test'),('vf165.png','saved model results')]):
     pic(v_,im,0.31+k*2.95,1.4,w=2.75); tb(v_,0.31+k*2.95,2.9,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)
 tb(v_,0.31,3.5,8.5,1.2,[("results/demo_video.mp4: one title card per jury criterion, then the real terminal, report and deck. Two long waits are sped up 6x and labelled. No sound yet; voice-over text: docs/VOICEOVER.md.",13,{})])
