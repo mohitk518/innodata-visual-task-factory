@@ -39,7 +39,7 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 
 **Model runs (gemini-3.5-flash-lite only; the larger flash model hit its free quota):** P&ID macro 0.407 (blind 0.472), ladder 0.444 (blind 0.500, random 0.444), single-line subset 0.511 (blind 0.553, random 0.596): all near chance ([details](docs/MODEL_EXPERIMENTS.md)).
 
-**Pending:** human check of 28 tasks, multi-model evaluation (one small-model run only), demo video. Details in the table below.
+**Pending:** human check of 28 tasks, multi-model evaluation (one small model only; the larger flash model hit its free quota), voice-over for the demo video (video itself is recorded). Details in the table below.
 
 | Diagram | Same diagram, one valve changed |
 |---|---|
@@ -74,7 +74,7 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 | Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792; ladder 1260 / 1260 | docs/MUTATION_EVIDENCE.md, results/v2/ |
 | Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper (3 seeds) 30-36 -> 56-61 of 67; combined scan (3 seeds) 24-33 -> 29-30 of 67, mixed | docs/VALIDATION.md |
 
-**Pending, not done:** human check of 28 tasks (by a person, not by us); multi-model evaluation (one small model run only, 238 tasks); demo video. Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.
+**Pending, not done:** human check of 28 tasks (by a person, not by us); multi-model evaluation (flash-lite only; 238 P&ID, 90 ladder, 47 single-line tasks); the voice on the demo video (the silent video is made). Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.
 
 ## Question families
 | Family | Reasoning | Answer |

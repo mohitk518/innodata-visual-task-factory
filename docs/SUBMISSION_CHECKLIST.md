@@ -5,7 +5,7 @@
 - [ ] Prototype brief (≤1024 chars) — draft ready
 - [ ] Technology stack (≤1024 chars) — draft ready
 - [ ] GitHub repo made **public** (needs owner's approval) and link added; clean-clone run verified
-- [ ] Demo video recorded and link added (generate → model answer → scoring separates right/wrong → misreading)
+- [x] Demo video recorded (silent): results/demo_video.mp4; [ ] voice-over added by Mohit and file or link attached on the form
 - [ ] Solution deck PDF ≤ 5 MB
 - [ ] README: setup/run, sample outputs, validation evidence, reused components, manual steps (none), limitations
 - [ ] Model evaluation results + findings (blocked on API access)

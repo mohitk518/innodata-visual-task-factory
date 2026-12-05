@@ -167,7 +167,7 @@ for i,(a,b) in enumerate(rows):
 pic(s,'report_crop.png',4.55,1.3,w=2.95)
 tb(s,7.6,1.3,1.3,2.9,[("Twins, same report: both correct 0.0 on all four twin types; image-insensitive 0.90 to 1.00.",10.5,{'bold':True,'color':ORG})],margin=0.02)
 tb(s,4.55,4.45,4.3,0.5,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, parse rate 1.0. demo.sh, no key: verifier 25/25",9.5,{'color':GREY})],margin=0.02)
-tb(s,0.31,4.45,4.0,0.5,[("Pending: walkthrough video, human check, multi-model runs",10.5,{'bold':True,'color':ORG})],margin=0.02)
+tb(s,0.31,4.45,4.0,0.5,[("Pending: voice on the video, human check, second model size",10.5,{'bold':True,'color':ORG})],margin=0.02)
 
 # ---- appendix slides (after closing)
 bg=S[1].shapes[0]  # picture shape on slide 2 (white page with header band)

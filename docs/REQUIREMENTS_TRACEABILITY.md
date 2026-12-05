@@ -65,7 +65,7 @@
 | Sample outputs | samples/v1, v2, sld, sld2, sld3; results/ | done |
 | Validation evidence | docs/VALIDATION.md, MUTATION_EVIDENCE.md, tests, CI | done |
 | Brief technical explanation | docs/TECHNICAL_EXPLANATION.md | done |
-| Participant Dashboard submission, deck, video | deck PDF done; video and final submit pending (Mohit) | open |
+| Participant Dashboard submission, deck, video | deck PDF done; silent video made (results/demo_video.mp4); voice-over and final submit pending (Mohit) | open |
 
 **Outside the problem statement?** Nothing we built contradicts it. Additions beyond what it asks: a second image family (single-line diagrams), the optional robust reader, mutation tests, Docker/CI. They do not replace any requirement; the main story is P&ID, with single-line diagrams as evidence of reuse.
 

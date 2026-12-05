@@ -5,11 +5,11 @@ Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & V
 ## Jury criteria (my estimate; the jury decides)
 | Criterion | Max | Now | Target | Missing |
 |---|---|---|---|---|
-| Working Implementation | 25 | 23.2 | 24.4 | demo video; nothing else runs-wise (CI green: Docker build, fresh clone, 57 tests) |
+| Working Implementation | 25 | 23.2 | 24.4 | nothing else runs-wise (CI green: Docker build, fresh clone, 57 tests) |
 | Accuracy & Validation | 25 | 23.4 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
 | Meaningful Variation | 20 | 19.6 | 19.5 | third domain (ladder logic) is small: 10 plants, 90 tasks, no model run; parallel trains and nested isolation not built |
 | Originality & Engineering | 15 | 14.1 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
-| Practical Impact & Clarity | 15 | 12.5 | 15 | video; no real user; no human-check result on the slides |
+| Practical Impact & Clarity | 15 | 12.5 | 15 | voice-over on the video (Mohit); no real user; no human-check result on the slides |
 | **Total** | 100 | **92.8** | | |
 
 ## Own scores per artifact (out of 10)
