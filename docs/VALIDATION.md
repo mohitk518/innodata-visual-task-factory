@@ -179,3 +179,12 @@ Generated with `python -m isofactory generate --out DIR --n 120 --seed 95000 --p
 
 ## Checker B on 150 more fresh plants (seed 97000), 2026-12-05
 Generated with `python -m isofactory generate --out DIR --n 150 --seed 97000 --profile v2 --no-verify`; B run once, no change after seeing the result (results/v2/checker_b_heldout_150.json). **B vs stored answers: 1604 / 1621 (98.9 %)**; main checker A vs stored answers: 1621 / 1621; A vs B: 1604 / 1621. All 17 disagreements are errors of B (A equals the stored answer), spread over 5 plants and 9 families (reach_set 3, isolate_set 2, whatif 2, pair_dbb 2, double_block 2, pair_state 2, pair_legend 2, isolated 1, flow 1). I have not diagnosed them; B was not changed, so this stays a held-out figure. The earlier 120-plant run (1270 / 1270, seed 95000) and 25-plant run (270 / 270) used different seeds; each figure stands on its own, and the honest summary is that B is very close to A but not perfect on fresh plants (17 misses in 1621 here).
+
+
+## Checker B: diagnosis of its misses on a separate new set (seed 98000, 100 plants), 2026-12-05
+This set was generated only to diagnose; the held-out figures above (1604 / 1621 and the older ones) were **not** re-run and **not** tuned. B changed nothing here. Result: B vs stored answers **1010 / 1020 (99.0 %)**, main checker A 1020 / 1020, A vs B 1010 / 1020 (results/v2/checker_b_diagnosis_100.json). The 10 misses fall on 7 plants and are by family: isolate_set 4, reach_set 2, whatif 2, isolate_ops 2.
+
+Cause, from comparing B's detected valves with the plant files: **all 10 are tag-reading errors, none is a topology or valve-state error.**
+- Tag not read (3 plants: 98004, 98069, 98072): B finds the valve symbol but returns no tag for XV-6 and XV-8 (XV-6 in two plants, XV-8 in two; all other valves of those plants were read). The valve then cannot be named, so isolate_set / isolate_ops answers lose it (answers become shorter, empty, or whatif flips to "none").
+- Digit confusion or extra character (3 plants: 98034, 98061, 98095): D-394 read as D-334, P-354A as P-334A, HV-15 as HV-115.
+So the remaining B errors are text-reading (small-digit OCR on 6, 8, 9, 5, 3 at this tag size), which is a weakness of reading text from pixels, not of the graph logic. A fix (for example reading digit templates for these glyphs) has not been made. If one is made, it must be tested on a new unseen set, and the 1604 / 1621 figure stays as the record of the version that produced it.
