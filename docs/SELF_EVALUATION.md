@@ -1,16 +1,21 @@
-# Self-evaluation: current scorecard (2026-12-05 ~03:30 IST, CODE FINAL: ladder/single-line model runs, held-out 150 plants, quickstart, deck appendix H)
+# Self-evaluation: current scorecard (2026-12-05 evening IST, after checker A tag fix, seed 101000 test, video v4)
 
 Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & Validation 25, Meaningful Variation 20, Originality & Engineering 15, Practical Impact & Clarity 15. Older scorecards are kept unchanged under **History** at the bottom.
 
 ## Jury criteria (my estimate; the jury decides)
 | Criterion | Max | Now | Target | Missing |
 |---|---|---|---|---|
-| Working Implementation | 25 | 23.2 | 24.4 | nothing else runs-wise (CI green: Docker build, fresh clone, 57 tests) |
-| Accuracy & Validation | 25 | 23.5 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
+| Working Implementation | 25 | 23.3 | 24.4 | nothing else runs-wise (CI green: Docker build, fresh clone, 57 tests) |
+| Accuracy & Validation | 25 | 23.7 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
 | Meaningful Variation | 20 | 19.6 | 19.5 | third domain (ladder logic) is small: 10 plants, 90 tasks, no model run; parallel trains and nested isolation not built |
 | Originality & Engineering | 15 | 14.1 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
-| Practical Impact & Clarity | 15 | 12.6 | 15 | voice-over on the video (Mohit); no real user; no human-check result on the slides |
-| **Total** | 100 | **93.0** | | |
+| Practical Impact & Clarity | 15 | 12.8 | 15 | voice-over on the video (Mohit); no real user; no human-check result on the slides |
+| **Total** | 100 | **93.5** | | |
+
+Evidence for each change since 93.0 (nothing else moved; Variation 19.6 and Originality 14.1 unchanged because no new evidence for them):
+- Working +0.1: CI green on the new commits (Docker build, key-free run, 57 passed 2 skipped, fresh clone); pytest passes after the checker A change.
+- Accuracy +0.2: checker A tag-reading fix made on seed 98000 only (tag sets 256 / 263 -> 263 / 263), then one run on a never-used seed 101000: A 1076 / 1076 tasks, 272 / 272 tag sets (docs/VALIDATION.md). Not more, because it is one run of one generator by the same author; A's earlier 1051 / 1054 on seed 99000 stays as reported; checker B was not run on 101000; no human check yet.
+- Impact +0.2: measured throughput and cost statement (docs/THROUGHPUT.md: 202 tasks in 1.4 s generation, about 70 tasks per minute with independent verification, no API cost; model-run cost not recorded). Not more: still no real user, no human-check result, video still has no voice.
 
 ## Own scores per artifact (out of 10)
 | Artifact | Score | Why not 9+ / what holds it |
@@ -23,17 +28,17 @@ Changes since the last scorecard: Gemini results are now inspectable in one HTML
 
 Since 03:00: checker B on 150 more fresh plants 1604 / 1621 (not 100 %, reported as is); flash-lite on ladder (0.444) and single-line subset (0.511), both near chance; flash hit its free quota, so there is still no second model size; README quickstart with real output. Deck stays at 9.1, not 9.5: it has no video, no user evidence and several slides still carry more text than a pure visual slide.
 
-Demo video v3 (results/demo_video.mp4, 3:27, silent, recorded 2026-12-05, terminal font 34 px at 1080p, real commands and files, two long waits sped up 6x and labelled, no key or machine name on screen): my score 9.2 / 10 (v2 was 9.0; the 4:22 length and the unreadable small command are fixed). Held back from 9.5 by: no voice-over yet (Mohit records it, text and timings in docs/VOICEOVER.md), Docker is not shown (CI only), the README and validation pages are still small text when scrolled. I did not reach 9.5 and do not claim it.
+Demo video v4 (results/demo_video.mp4, 3:45, silent, recorded 2026-12-05, terminal font 34 px at 1080p, README and validation pages zoomed 1.8x, real commands and files, three long waits sped up 6x and labelled, no key or machine name on screen): my score 9.3 / 10 (v3 9.2, v2 9.0). It adds the weak spots I named: the CI log of the Docker build and run (a GitHub Actions log read with `gh run view`, not a local Docker run), a separate Originality section (about 30 s: checker B source docstring, prior-work slide) and a separate Impact section (about 40 s: measured throughput commands, THROUGHPUT.md). I aimed for 15-20 s per section and did not get there. I did not reach 9.5 and do not claim it. Still held back by: no voice-over yet (Mohit records it, docs/VOICEOVER.md), Docker not run live in the video, variation shown for only about 6 s, no real user.
 
-How much the video shows for each jury criterion (my own /10, evidence on screen):
+Video per jury criterion (my own /10, evidence on screen):
 
 | Criterion | Video evidence | /10 |
 |---|---|---|
-| Working | repo, git log, a real generate run in the terminal, README quickstart, one-command card | 9.5 |
-| Accuracy and validation | mutation sweep run live, checker B on the unseen seed (1053 / 1054) from VALIDATION.md, main checker 1051 / 1054 on the card | 9.5 |
-| Meaningful variation | twin images page, legend-flip card, three palettes and 11 families on the card | 9.0 |
-| Originality and engineering | deck slide 2 and appendix F (read prior work, not seen is not proven absent), two checkers | 8.5 |
-| Practical impact and clarity | use and limit card, pending list stated, saved Gemini report with not recorded fields | 8.5 |
+| Working | repo, git log, live generate with verification, CI log lines for Docker build, key-free run and 57 passed | 9.5 |
+| Accuracy and validation | mutation sweep live, validation page zoomed on the checker A fix, unseen seeds 99000 and 101000 on the card | 9.5 |
+| Meaningful variation | twins page, legend-flip card, three palettes and 11 families on the card (short) | 9.0 |
+| Originality and engineering | two-checker card, verify_b.py source on screen, prior-work slide | 9.0 |
+| Practical impact and clarity | throughput commands run live (202 tasks in about 1.5 s), THROUGHPUT.md, cost statement, pending list | 9.0 |
 
 2026-12-05 morning: stale 'video pending' wording fixed; video re-recorded (9.0); deck now 21 pages with a lighter summary slide and a demo-video slide (9.2, not 9.5: some appendix slides are still dense, and there is no voice-over or user evidence); checker B misses diagnosed on a separate set (99.0 %, all tag-reading errors, nothing tuned); flash still over quota. Artifact scores out of 10: Code 9.2, Docs 9.4, Deck 9.2, Video 9.0.
 
@@ -257,3 +262,16 @@ What is left in the sandbox for 9+ (all my estimates):
 4. A second, differently-built checker for one domain (template matching vs the current colour/net method) to cut the single-author risk (+0.5 Accuracy).
 5. Refresh MODEL_EXPERIMENTS/README numbers once any model run exists (needs a key, so not from me).
 Not reachable here: human check, video, key, user evidence, public release.
+
+### History: video v3 scorecard (3:27, 9.2 / 10)
+Demo video v3 (results/demo_video.mp4, 3:27, silent, recorded 2026-12-05, terminal font 34 px at 1080p, real commands and files, two long waits sped up 6x and labelled, no key or machine name on screen): my score 9.2 / 10 (v2 was 9.0; the 4:22 length and the unreadable small command are fixed). Held back from 9.5 by: no voice-over yet (Mohit records it, text and timings in docs/VOICEOVER.md), Docker is not shown (CI only), the README and validation pages are still small text when scrolled. I did not reach 9.5 and do not claim it.
+
+How much the video shows for each jury criterion (my own /10, evidence on screen):
+
+| Criterion | Video evidence | /10 |
+|---|---|---|
+| Working | repo, git log, a real generate run in the terminal, README quickstart, one-command card | 9.5 |
+| Accuracy and validation | mutation sweep run live, checker B on the unseen seed (1053 / 1054) from VALIDATION.md, main checker 1051 / 1054 on the card | 9.5 |
+| Meaningful variation | twin images page, legend-flip card, three palettes and 11 families on the card | 9.0 |
+| Originality and engineering | deck slide 2 and appendix F (read prior work, not seen is not proven absent), two checkers | 8.5 |
+| Practical impact and clarity | use and limit card, pending list stated, saved Gemini report with not recorded fields | 8.5 |
