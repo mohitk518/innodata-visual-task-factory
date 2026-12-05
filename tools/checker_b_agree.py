@@ -10,13 +10,13 @@ def _img(args):
     base, image, palette, ts = args
     out = []
     try:
-        b = CheckerB(os.path.join(base, image), palette)
+        b = None if os.environ.get("ONLY_A") else CheckerB(os.path.join(base, image), palette)
         a = RasterPlant(os.path.join(base, image), palette)
-        warn = b.warn[:3]
+        warn = [] if b is None else b.warn[:3]
     except Exception as e:
         return [{"id": t["id"], "family": t["family"], "b": f"ERR {e}", "a": None, "gold": t["answer"], "warn": []} for t in ts]
     for t in ts:
-        try: gb = b.answer_question(t["question"], t["legend"])
+        try: gb = None if b is None else b.answer_question(t["question"], t["legend"])
         except Exception as e: gb = f"ERR {e}"
         try: ga = a.answer_question(t["question"], t["legend"])
         except Exception as e: ga = f"ERR {e}"

@@ -262,7 +262,8 @@ class RasterPlant:
             y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
             if (x1 - x0) < 15:
                 continue
-            txt = _ocr_tag(self.ocr_rgb[y0:y1, x0:x1], "valve", None if self.ocr_alt is None else self.ocr_alt[y0:y1, x0:x1])
+            crop = _strip_strays(self.ocr_rgb[y0:y1, x0:x1], gray[y0:y1, x0:x1])
+            txt = _ocr_tag(crop, "valve", None if self.ocr_alt is None else self.ocr_alt[y0:y1, x0:x1])
             if re.fullmatch(r"[A-Z]{1,3}-\d+", txt):
                 words.append({"tag": txt, "c": ((x0 + x1) / 2, (y0 + y1) / 2)})
             else:
@@ -400,6 +401,26 @@ class RasterPlant:
                        if s["kind"] == "isolation" and not self._closed(s) and self.isolated(a, b, {t: True})]
                 return sorted(out, key=lambda t: (t.rsplit("-", 1)[0], int(t.rsplit("-", 1)[1])))
         raise ValueError(f"unrecognised question: {text}")
+
+
+def _strip_strays(rgb_crop, ink):
+    """Keep only the glyph ink of a tag box. The box is cut from the page, so it can contain pixels of a neighbouring
+    pipe or symbol that are not part of the tag text; those are not in the tag's ink mask, so everything farther than
+    2 px from the mask is set to the background colour. Mask components that are a thin (<= 2 px) sliver touching the left
+    or right edge are dropped first (a hyphen never touches the edge)."""
+    ink = np.asarray(ink, bool).copy()
+    lab, n = ndi.label(ink, EIGHT)
+    W = ink.shape[1]
+    for k, sl in enumerate(ndi.find_objects(lab), start=1):
+        if (sl[1].start == 0 or sl[1].stop == W) and (sl[1].stop - sl[1].start) <= 2:
+            ink[lab == k] = False
+    if not ink.any():
+        return rgb_crop
+    keep = ndi.binary_dilation(ink, iterations=2)
+    out = np.array(rgb_crop, copy=True)
+    bgc = np.median(out.reshape(-1, out.shape[-1]), axis=0).astype(out.dtype)
+    out[~keep] = bgc
+    return out
 
 
 def _ocr(rgb_crop, whitelist, thresh=200, psm=7, scale=4):
