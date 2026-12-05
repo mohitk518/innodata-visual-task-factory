@@ -6,24 +6,26 @@ Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & V
 | Criterion | Max | Now | Target | Missing |
 |---|---|---|---|---|
 | Working Implementation | 25 | 23.2 | 24.4 | nothing else runs-wise (CI green: Docker build, fresh clone, 57 tests) |
-| Accuracy & Validation | 25 | 23.4 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
+| Accuracy & Validation | 25 | 23.5 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
 | Meaningful Variation | 20 | 19.6 | 19.5 | third domain (ladder logic) is small: 10 plants, 90 tasks, no model run; parallel trains and nested isolation not built |
 | Originality & Engineering | 15 | 14.1 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
-| Practical Impact & Clarity | 15 | 12.5 | 15 | voice-over on the video (Mohit); no real user; no human-check result on the slides |
-| **Total** | 100 | **92.8** | | |
+| Practical Impact & Clarity | 15 | 12.6 | 15 | voice-over on the video (Mohit); no real user; no human-check result on the slides |
+| **Total** | 100 | **93.0** | | |
 
 ## Own scores per artifact (out of 10)
 | Artifact | Score | Why not 9+ / what holds it |
 |---|---|---|
 | Code | 9.2 | three domains, 57 tests, CI green; 10 would need model runs on the new domains and a larger held-out check of checker B |
 | Docs | 9.4 | README first screen, traceability with the official text, consistency script; held back by the human check not done and long history files |
-| Deck | 9.1 (appendix G scan table added; appendix E added for ladder logic) | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
+| Deck | 9.2 (appendix G scan table added; appendix E added for ladder logic) | numbers current; slides 3, 4, 6 and 10 fixed (real sample on slide 6); held back by no video, no human-check or user-evidence slide, small twin images |
 
 Changes since the last scorecard: Gemini results are now inspectable in one HTML report (all 238 replies tied to prompt and image by cache key; call time, API model version and run commit were never recorded); robustness table is complete (combined scan is mixed: 24-33 plain vs 29-30 robust of 67); counted submission text and a video script exist; fresh-clone pytest passes and CI Docker is green. Nothing here adds model evidence beyond the one small run, so Accuracy and Impact move only a little.
 
 Since 03:00: checker B on 150 more fresh plants 1604 / 1621 (not 100 %, reported as is); flash-lite on ladder (0.444) and single-line subset (0.511), both near chance; flash hit its free quota, so there is still no second model size; README quickstart with real output. Deck stays at 9.1, not 9.5: it has no video, no user evidence and several slides still carry more text than a pure visual slide.
 
 Demo video (results/demo_video.mp4, 4:22, silent, re-recorded 2026-12-05 with a title card per jury criterion, zoomed pages, two long waits sped up 6x and labelled): my score 9.0 / 10. Real commands and files, no key on screen. Held back by: still no voice (Mohit), length slightly over 4 minutes, and Docker not shown (CI only).
+
+2026-12-05 morning: stale 'video pending' wording fixed; video re-recorded (9.0); deck now 21 pages with a lighter summary slide and a demo-video slide (9.2, not 9.5: some appendix slides are still dense, and there is no voice-over or user evidence); checker B misses diagnosed on a separate set (99.0 %, all tag-reading errors, nothing tuned); flash still over quota. Artifact scores out of 10: Code 9.2, Docs 9.4, Deck 9.2, Video 9.0.
 
 ## What only Mohit can do
 Demo video, the 28-task human check (`human_check_v2.html`), the Gemini key decision (no key in any file), making the repository public if wanted, final submission on the Participant Dashboard.

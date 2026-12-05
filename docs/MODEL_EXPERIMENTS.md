@@ -43,3 +43,5 @@ Run with `scripts/run_eval_ladder.sh` and `scripts/run_eval_sld.sh`; reports in 
 Reading: on both domains this small model is indistinguishable from chance and from its own blind answers. That says the tasks are not solved by guessing from the text, and that a small model does not read these drawings; it does not rank models (one model, one run, small n).
 
 **Second model size not completed.** gemini-3.5-flash returned HTTP 429 (free-tier quota exceeded) after 31 of 90 ladder calls and 1 single-line call. I stopped it, as agreed (no billing). The partial caches are kept under results/ladder/gemini_gemini-3.5-flash and results/sld/gemini_gemini-3.5-flash* for the record; they are incomplete and not reported as results.
+
+**Re-check 2026-12-05 08:40 IST:** gemini-3.5-flash still returns HTTP 429 (free-tier quota exceeded), so the ladder and single-line flash runs (image and blind) remain unfinished. Nothing was billed and nothing was reported from the partial caches.
