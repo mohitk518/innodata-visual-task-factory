@@ -180,23 +180,27 @@ def new_slide():
     ns.shapes.add_picture(io.BytesIO(blob),Emu(-6150),Emu(0),Emu(9144003),Emu(5143493))
     return ns
 j_=new_slide(); heading(j_,"60-second summary for judges")
-rows=[("What","A factory that draws diagrams, asks isolation (LOTO-type) questions, and checks every answer from the pixels"),
-("Domains","P&ID (11 question families, 3 styles), electrical single-line (5) and relay ladder logic (5)"),
-("Working","one command, no key: sh scripts/demo.sh; CI green: Docker build, fresh clone, tests"),
-("Accuracy","pixel verifier = key on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; second independent checker 1131/1131 (fresh plants: 1270/1270 and 1604/1621); leakage test 0 of 11 families above null"),
-("Variation","3 palettes, seeded generator, twins; robust mode for scans is experimental and mixed"),
-("Original","legend-flip twins (identical image), checked key, mutation-tested benchmark"),
-("Impact","screening set for model evaluation and drawing-reading practice; not a certified safety tool"),
-("Honest limits","synthetic drawings; one real model run (flash-lite 0.407); human check pending")]
-tb(j_,0.31,1.2,5.0,3.8,[(("%s: "%a)+b,10.5,{'before':5}) for a,b in rows])
-pic(j_,'pipeline_still.png',5.45,1.3,w=3.4)
-tb(j_,5.45,3.3,3.4,0.9,[("Demo material: docs/img/pipeline_demo.gif (5 frames from real files)",9.5,{'color':GREY})],margin=0.02)
+rows=[("What","draws diagrams, asks isolation questions, checks every answer from the pixels"),
+("Domains","P&ID, electrical single-line, relay ladder"),
+("Working","one command, no key; CI green; 57 tests"),
+("Accuracy","key = pixel verifier on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; 2nd checker 1604/1621 on 150 fresh plants"),
+("Variation","3 palettes, seeded, twins"),
+("New","legend-flip twins, mutation-tested, two checkers"),
+("Impact","model evaluation, drawing-reading practice; not a safety tool"),
+("Limits","synthetic; flash-lite only (0.407); human check pending")]
+tb(j_,0.31,1.2,5.2,3.8,[(("%s: "%a)+b,12,{'before':6}) for a,b in rows])
+pic(j_,'vf90.png',5.6,1.3,w=3.3)
+tb(j_,5.6,3.0,3.3,0.8,[("Frame from results/demo_video.mp4 (real recording)",9.5,{'color':GREY})],margin=0.02)
+v_=new_slide(); heading(v_,"Demo video: real commands, real files (4 min 22 s)")
+for k,(im,lab) in enumerate([('vf90.png','twin images'),('vf118.png','mutation test'),('vf165.png','saved model results')]):
+    pic(v_,im,0.31+k*2.95,1.4,w=2.75); tb(v_,0.31+k*2.95,2.9,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)
+tb(v_,0.31,3.5,8.5,1.2,[("results/demo_video.mp4: one title card per jury criterion, then the real terminal, report and deck. Two long waits are sped up 6x and labelled. No sound yet; voice-over text: docs/VOICEOVER.md.",13,{})])
 a=new_slide(); heading(a,"Appendix A. Finding: the factory caught a real weakness")
 for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-by-step, same 21 tasks"),("9/9","stronger model, step-by-step (CI 0.70–1.00)")]):
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
 tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
 b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
-rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("1131/1131","second, independent P&ID checker (own code), tuned on its own misses; 1270/1270 on 120 fresh plants"),("0 of 11","families above null with question text only; whatif 0.634 vs 0.624 only when plant-size counts are added")]
+rows=[("1131/1131","samples/v2: pixel verifier = answer key (11 families)"),("740/740","samples/v1 (classic profile)"),("176 / 85 / 85","mutations tracked: classic / warm / blueprint"),("1131/1131","second, independent P&ID checker (own code), tuned on its own misses; fresh plants: 1270/1270 on 120, 1604/1621 on 150"),("0 of 11","families above null with question text only; whatif 0.634 vs 0.624 only when plant-size counts are added")]
 for i,(n,l) in enumerate(rows):
     y=1.25+i*0.66; box(b,0.31,y,2.5,0.58,fill=CARD,line=None); tb(b,0.31,y,2.5,0.58,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.58,[(l,12,{})],anchor=MSO_ANCHOR.MIDDLE)
