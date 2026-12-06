@@ -18,9 +18,11 @@ Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · solo team IsoFact
 **Run it** (no API key, about 2 minutes):
 ```bash
 git clone https://github.com/mohitk518/innodata-visual-task-factory && cd innodata-visual-task-factory
+python3 -m venv .venv && . .venv/bin/activate     # Python 3.10 or newer
 pip install -r requirements.txt           # plus the tesseract binary (apt install tesseract-ocr)
 sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report
 ```
+These exact steps were run on a fresh clone on 2026-12-06 (Python 3.13, new venv): `pytest` 57 passed, 2 skipped; `demo.sh` 25 of 25 agree; `verify_all.sh` 67 of 67 agree. The scripts are `sh` scripts: on Windows use WSL or Git Bash. The Docker route is below (CI builds it on every push).
 
 **Demo video (1 min 20 s, recorded by Mohit with his own voice and face):** [https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view](https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view)
 
