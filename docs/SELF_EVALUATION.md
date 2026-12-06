@@ -9,7 +9,7 @@ Honest, not inflated. Jury weights from the event page: Working 25, Accuracy & V
 | Accuracy & Validation | 25 | 23.7 | 24.8 | human check of 28 tasks (Mohit); multi-model evaluation (one small model only); checker B 1131/1131 was tuned on its own misses, but 1270/1270 on 120 fresh plants (same generator, same style); both checkers share an author and the public legend |
 | Meaningful Variation | 20 | 19.6 | 19.5 | third domain (ladder logic) is small: 10 plants, 90 tasks, no model run; parallel trains and nested isolation not built |
 | Originality & Engineering | 15 | 14.1 | 15 | prior work read from abstracts and snippets only (docs/PRIOR_WORK.md); no real scans |
-| Practical Impact & Clarity | 15 | 12.8 | 15 | voice-over on the video (Mohit); no real user; no human-check result on the slides |
+| Practical Impact & Clarity | 15 | 12.8 | 15 | no real user; the one-person human check scored 10/28 and is not a validation |
 | **Total** | 100 | **93.5** | | |
 
 Evidence for each change since 93.0 (nothing else moved; Variation 19.6 and Originality 14.1 unchanged because no new evidence for them):
@@ -23,21 +23,13 @@ Evidence for each change since 93.0 (nothing else moved; Variation 19.6 and Orig
 | Code | 9.2 | three domains, 57 tests pass, CI green (Docker build, key-free run, fresh clone); checker A tag fix tested on a new seed; 10 would need model runs on the new domains and a larger check of both checkers |
 | Docs | 9.4 | README first screen, traceability with the official text, consistency script (check_numbers), VALIDATION and THROUGHPUT with commands and files; held back by the human check not done and long history files |
 | Deck | 9.2 | 21 pages, 1.39 MB PDF, a demo-video slide and a summary slide, numbers checked by script; held back by no human-check result or user-evidence slide, dense appendix slides (A, C, D, E, G, H), small twin images |
-| Video | 9.4 | v5, 3:43, real recording, details below; held back by no voice-over yet (Mohit), Docker shown as a CI log not run live, no real user |
+| Video | not scored by me | Mohit's own 1 min 20 s video (voice and face); I have not watched it |
 
-## Video v5 (results/demo_video.mp4, 3:43, silent)
-Recorded 2026-12-05: terminal font 34 px at 1080p, README and validation pages zoomed 1.8x, real commands and files, three long waits sped up 6x and labelled, no key or machine name on screen. Score 9.4 / 10 (v4 9.3, v3 9.2, v2 9.0). What changed in v5: the Variation section now shows all three domains side by side with one real sample task and its checked answer each (P&ID flow: no; single-line energized: yes; ladder energized: yes), then the twin pair; about 20 s of content, about 26 s with its title card. The Originality section is about 30 s and the Impact section about 35 s (I aimed for 15-20 s each and did not get there). I did not reach 9.5 and do not claim it.
-
-| Criterion | Video evidence | /10 |
-|---|---|---|
-| Working | repo, git log, live generate with verification, CI log lines for Docker build, key-free run and 57 passed | 9.5 |
-| Accuracy and validation | mutation sweep live, validation page zoomed on the checker A fix, unseen seeds on the card | 9.5 |
-| Meaningful variation | three domains side by side with a real task and answer each, twin pair, legend-flip card | 9.4 |
-| Originality and engineering | two-checker card, verify_b.py source on screen, prior-work slide | 9.0 |
-| Practical impact and clarity | throughput commands run live (1.4 to 2.2 s for 202 tasks, several runs), THROUGHPUT.md, cost statement, pending list | 9.0 |
+## Video
+The final demo video is Mohit's own recording: 1 min 20 s, his own voice and face, linked in the README (https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view). I have not watched it and do not score it. The earlier 3:43 silent screen recording I made (scored 9.4 by me) was removed from the repository; its stills still appear in the deck as pictures of the real terminal, report and deck.
 
 ## What only Mohit can do
-Voice-over for the video (text and timings in docs/VOICEOVER.md), the 28-task human check (`human_check_v2.html`), rotating the Gemini key (it was pasted in chat), making the repository public if wanted, final submission on the Participant Dashboard before 6 Dec 11:55 PM IST.
+Rotating the Gemini key (it was pasted in chat), making the repository public if wanted, final submission on the Participant Dashboard before 6 Dec 11:55 PM IST.
 
 ---
 
@@ -192,7 +184,7 @@ What is left to the target, per artefact (points are my estimates):
 - **Code** (own 8.3 → 9): Docker build + run proven (+1.2 Working, Mohit); classic mutation sweep after the OCR change (running, +0.3 Accuracy); noise-robust verifier and a second domain (+2.0 Variation); a full-subset strong-model run (+0.3 Working).
 - **Docs** (8.2 → 9): human-check table filled (+2.0 Accuracy, Mohit); a second annotator (+1.0); MODEL_EXPERIMENTS rows with ≥ 2 models and repeats (+1.0 Accuracy, +1.0 Impact; needs quota or a paid key); read TopoPID-VQA appendices A.10/A.11 to firm up the difference table (+0.3 Originality); public repo release tag (+0.5, Mohit's approval).
 - **Template deck** (7.8 → 9): export from PowerPoint with the template fonts and check by eye (+0.5 Impact, Mohit); replace the demo slide's captured terminal text with a real screen recording still (+0.3); add model-profile numbers once more runs exist (+1.0).
-- **Video**: record the walkthrough from `docs/DEMO_VIDEO_SCRIPT.md` (+2.0 Impact, Mohit; no Docker/video asked for now).
+- **Video**: record the walkthrough from the demo video script (file removed) (+2.0 Impact, Mohit; no Docker/video asked for now).
 Unreachable from the sandbox alone: Docker build, human check, video, strong-model quota. Reaching every target is not possible without those.
 
 ### SCORECARD 2026-12-04 (evening): after Docker CI, second domain (SLD), robustness work, deck appendices D/E
@@ -269,7 +261,7 @@ What is left in the sandbox for 9+ (all my estimates):
 Not reachable here: human check, video, key, user evidence, public release.
 
 ### History: video v3 scorecard (3:27, 9.2 / 10)
-Demo video v3 (results/demo_video.mp4, 3:27, silent, recorded 2026-12-05, terminal font 34 px at 1080p, real commands and files, two long waits sped up 6x and labelled, no key or machine name on screen): my score 9.2 / 10 (v2 was 9.0; the 4:22 length and the unreadable small command are fixed). Held back from 9.5 by: no voice-over yet (Mohit records it, text and timings in docs/VOICEOVER.md), Docker is not shown (CI only), the README and validation pages are still small text when scrolled. I did not reach 9.5 and do not claim it.
+Demo video v3 (old screen recording, removed from the repository, 3:27, silent, recorded 2026-12-05, terminal font 34 px at 1080p, real commands and files, two long waits sped up 6x and labelled, no key or machine name on screen): my score 9.2 / 10 (v2 was 9.0; the 4:22 length and the unreadable small command are fixed). Held back from 9.5 by: no voice-over yet (Mohit records it, text and timings in docs/VOICEOVER.md), Docker is not shown (CI only), the README and validation pages are still small text when scrolled. I did not reach 9.5 and do not claim it.
 
 How much the video shows for each jury criterion (my own /10, evidence on screen):
 

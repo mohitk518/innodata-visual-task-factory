@@ -1,8 +1,8 @@
 # Verified requirements — Innodata AI Hackathon 2026, Track 2 (Visual Task Factory)
 
 Source: https://hack2skill.com/event/innodata — verified 2026-11-13 23:40 IST (public page, all tabs and FAQs expanded).
-Machine-readable snapshot: `monitoring/snapshots/2026-11-13_event.json`.
-Participant dashboard: **not yet verified** (see DASHBOARD_CHANGELOG.md).
+Event page read on 2026-11-13 (snapshot files removed from the repository, they held a personal email address).
+Participant dashboard: **not yet verified** (dashboard facts are in REQUIREMENTS_TRACEABILITY.md).
 
 ## Event
 | Item | Requirement | Status |
@@ -42,8 +42,8 @@ Participant dashboard: **not yet verified** (see DASHBOARD_CHANGELOG.md).
 | Field | Constraint | Status |
 |---|---|---|
 | Challenge | select Visual Task Factory | — |
-| Prototype brief | ≤ 1024 chars | draft in docs/SUBMISSION_DRAFT.md |
-| Technology stack | ≤ 1024 chars | draft in docs/SUBMISSION_DRAFT.md |
+| Prototype brief | ≤ 1024 chars | see docs/SUBMISSION_TEXT.md |
+| Technology stack | ≤ 1024 chars | see docs/SUBMISSION_TEXT.md |
 | GitHub **public** repository link | must be public | repo currently private; push access not granted |
 | Demo video link | required | not started |
 | Solution deck | PDF ≤ 5 MB | not started |

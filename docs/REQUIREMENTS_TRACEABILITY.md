@@ -1,7 +1,7 @@
 # Track 2 (Visual Task Factory): requirement -> where it is in this project
 
 **Sources actually held (nothing below is from memory):**
-- S1 `docs/REQUIREMENTS.md`: Track 2 problem statement as PARAPHRASED R1-R6, from https://hack2skill.com/event/innodata, public page, verified 2026-11-13 23:40 IST. The verbatim wording is stored below ('Official Track 2 text', read by Mohit 2026-12-04); this paraphrase predates it; `monitoring/snapshots/2026-11-13_event.json` keeps structured summaries (track2_eval, track2_submit, rules). My own re-fetch on 2026-12-04 returned only an empty JavaScript shell; the verbatim text comes from Mohit's reading of the page.
+- S1 `docs/REQUIREMENTS.md`: Track 2 problem statement as PARAPHRASED R1-R6, from https://hack2skill.com/event/innodata, public page, verified 2026-11-13 23:40 IST. The verbatim wording is stored below ('Official Track 2 text', read by Mohit 2026-12-04); this paraphrase predates it; the early snapshot files were removed from the repository before submission. My own re-fetch on 2026-12-04 returned only an empty JavaScript shell; the verbatim text comes from Mohit's reading of the page.
 - S2 snapshots `2026-11-14_dashboard.json` (submission form fields) and `2026-12-03_event_dashboard.json`.
 - S3 organiser e-mail clarifications of 2026-11-14 (Hack2skill support), recorded in S1.
 - S5 **Official page read live by Mohit in Chrome, 2026-12-04 20:58 IST** (https://hack2skill.com/event/innodata), relayed to me in chat, not fetched by me (my own fetch returned an empty shell). It states: Team Size 1-4, "solo or teams of up to 4"; event-page deadline 6 December 2026 11:59 PM IST (the dashboard says 11:55 PM, which we use). Track 2 text as relayed: pipeline for synthetic images and visual questions with verified answers, plus a testing framework showing strengths and weaknesses of multimodal AI. Submit: working solution, source code, setup instructions, sample outputs, validation evidence, brief technical explanation. This confirms R1-R6 and C1-C4 in substance; verbatim wording is now stored in the section 'Official Track 2 text' below.
@@ -26,8 +26,8 @@
 | C4 | Technical explanation incl. reused components, manual steps, limitations (S1) | docs/TECHNICAL_EXPLANATION.md | done | refresh when checker B and SLD v3 are final |
 | C5 | Demo where scoring separates right from wrong (S1) | `sh scripts/demo.sh` (always-yes 0.38 vs pixel-verifier 1.0), pipeline_demo.gif | half | demo VIDEO not made (planned for tomorrow) |
 | C6 | No API keys or secrets in the submission (S1) | docs/SECURITY_AUDIT.md; key only via env var | done | the Gemini key was pasted in chat once; rotate it |
-| F1 | Form: prototype brief <= 1024 chars (S2) | docs/SUBMISSION_DRAFT.md | half | draft; re-count characters before submitting |
-| F2 | Form: technology stack <= 1024 chars (S2) | docs/SUBMISSION_DRAFT.md | half | draft |
+| F1 | Form: prototype brief <= 1024 chars (S2) | docs/SUBMISSION_TEXT.md | done | counted with len(): 1005 and 706 characters |
+| F2 | Form: technology stack <= 1024 chars (S2) | docs/SUBMISSION_TEXT.md | done | 706 characters |
 | F3 | Form: GitHub PUBLIC repository link (S2) | repo mohitk518/innodata-visual-task-factory | to confirm | an unauthenticated clone worked on 2026-12-04, so it is currently readable by anyone; Mohit decides if that is intended |
 | F4 | Form: demo video link (S2) | none | nahi | tomorrow, with Mohit |
 | F5 | Form: solution deck PDF <= 5 MB (S2) | deck/IsoFactory_Innodata_IDEA_SUBMISSION.pdf, ~1.07 MB, 17 pages | done | |
@@ -65,7 +65,7 @@
 | Sample outputs | samples/v1, v2, sld, sld2, sld3; results/ | done |
 | Validation evidence | docs/VALIDATION.md, MUTATION_EVIDENCE.md, tests, CI | done |
 | Brief technical explanation | docs/TECHNICAL_EXPLANATION.md | done |
-| Participant Dashboard submission, deck, video | deck PDF done; silent video made (results/demo_video.mp4); voice-over and final submit pending (Mohit) | open |
+| Participant Dashboard submission, deck, video | deck PDF done; final video (1 min 20 s, Mohit's voice and face) linked in README and docs/SUBMISSION_TEXT.md; final submit pending (Mohit) | open |
 
 **Outside the problem statement?** Nothing we built contradicts it. Additions beyond what it asks: a second image family (single-line diagrams), the optional robust reader, mutation tests, Docker/CI. They do not replace any requirement; the main story is P&ID, with single-line diagrams as evidence of reuse.
 

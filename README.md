@@ -22,7 +22,7 @@ pip install -r requirements.txt           # plus the tesseract binary (apt insta
 sh scripts/demo.sh                        # generate -> pixel-verify -> baselines -> report
 ```
 
-**Demo video (3 min 43 s, silent, real commands and files):** [results/demo_video.mp4](results/demo_video.mp4); voice-over text in [docs/VOICEOVER.md](docs/VOICEOVER.md).
+**Demo video (1 min 20 s, recorded by Mohit with his own voice and face):** [https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view](https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view)
 
 **60-second quickstart** (real output of `sh scripts/demo.sh`, 2026-12-05; about 1 min 45 s on a 2-core cloud machine, no key):
 ```
@@ -42,7 +42,7 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 **Fresh seed (99000, 1054 tasks, run once):** second checker B 1053 correct, main checker A 1051 (3 tag-reading misses), see docs/VALIDATION.md.
 **Second fresh seed (101000, 1076 tasks, run once, after the tag-reading fix of checker A):** main checker A 1076 correct, tag sets 272 / 272 images; the fix was made on seed 98000 only, see docs/VALIDATION.md. Checker B on the same seed: 1074 of 1076 (two tag-reading misses in B).
 
-**Pending:** human check of 28 tasks, multi-model evaluation (one small model only; the larger flash model hit its free quota), voice-over for the demo video (video itself is recorded). Details in the table below.
+**Not done:** multi-model evaluation (one small model only; the larger flash model hit its free quota). One person's human check of 28 tasks was done (10 matched the stored answer; small sample, not a validation claim, see docs/VALIDATION.md). Details in the table below.
 
 | Diagram | Same diagram, one valve changed |
 |---|---|
@@ -78,7 +78,13 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 | Mutation tests (edit one symbol, the answer must follow) | P&ID 176 / 176; SLD 1051 + 953 + 788 = 2792 / 2792; ladder 1260 / 1260 | docs/MUTATION_EVIDENCE.md, results/v2/ |
 | Robustness (optional robust mode, default off; 67 tasks) | clean 67/67 both; blur 34 -> 56, Gaussian noise (1 seed) 20 -> 31, JPEG q40 30 -> 30, rotation 1 deg 65 -> 62 (slightly worse); salt-and-pepper (3 seeds) 30-36 -> 56-61 of 67; combined scan (3 seeds) 24-33 -> 29-30 of 67, mixed | docs/VALIDATION.md |
 
-**Pending, not done:** human check of 28 tasks (by a person, not by us); multi-model evaluation (flash-lite only; 238 P&ID, 90 ladder, 47 single-line tasks); the voice on the demo video (the silent video is made). Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.
+**Not done:** multi-model evaluation (flash-lite only; 238 P&ID, 90 ladder, 47 single-line tasks). The human check of 28 tasks was one person only, 10 of 28 matched the stored answer; it is a small sample and not used as validation. Both checkers and the generator share one author and one public legend, so these numbers show consistency, not independence from our own drawing standard.
+
+## Models and tools used
+- **Claude (Anthropic)** was the coding assistant for this repository: it wrote and ran most of the code, tests, documents and the deck under Mohit Katara's direction.
+- **Gemini 3.5 flash-lite** (Google) is the evaluated model in the saved runs (P&ID, ladder, single-line subset). A larger Gemini flash model was tried but hit the free-tier quota and no result from it is reported.
+- Open tools: Python, Pillow, NumPy, SciPy, pytesseract/Tesseract OCR, pytest, Docker, GitHub Actions, python-pptx, LibreOffice (deck PDF).
+- **Demo video:** recorded by Mohit (screen, his own voice and face) and lightly edited. It is not AI-generated and has no cloned voice.
 
 ## Question families
 | Family | Reasoning | Answer |

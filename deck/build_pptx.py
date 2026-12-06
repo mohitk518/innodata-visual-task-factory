@@ -80,7 +80,7 @@ tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GR
 
 # ---- slide 2 Brief
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
-bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1053/1054 on an unseen seed (same author, public legend)","One command, no API key, no manual fixes"]
+bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1053/1054 and 1074/1076 on two unseen seeds (same author, public legend)","One command, no API key, no manual fixes"]
 tb(s,0.31,1.35,4.9,3.4,[("• "+b,13,{'before':7}) for b in bul])
 for i,(n,l) in enumerate([("1131 + 1346 + 90","tasks, pixel verifier = key (3 domains)"),("176 + 2792 + 1260","pixel-edit mutation checks (3 domains)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
     y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
@@ -166,8 +166,8 @@ for i,(a,b) in enumerate(rows):
     tb(s,0.31,y,3.95,0.56,[(a,11.5,{'head':True,'color':BLUE}),(b,10.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.1)
 pic(s,'report_crop.png',4.55,1.3,w=2.95)
 tb(s,7.6,1.3,1.3,2.9,[("Twins, same report: both correct 0.0 on all four twin types; image-insensitive 0.90 to 1.00.",10.5,{'bold':True,'color':ORG})],margin=0.02)
-tb(s,4.55,4.45,4.3,0.5,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, parse rate 1.0. demo.sh, no key: verifier 25/25",9.5,{'color':GREY})],margin=0.02)
-tb(s,0.31,4.45,4.0,0.5,[("Pending: voice on the video, human check, second model size",10.5,{'bold':True,'color':ORG})],margin=0.02)
+tb(s,4.55,4.45,4.3,0.5,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, parse rate 1.0. demo.sh, no key: verifier 25/25, always-yes 10/25, random 9/25",9.5,{'color':GREY})],margin=0.02)
+tb(s,0.31,4.45,4.0,0.5,[("Not done: a second model size. Human check: 1 person, 10 of 28, not a validation",10.5,{'bold':True,'color':ORG})],margin=0.02)
 
 # ---- appendix slides (after closing)
 bg=S[1].shapes[0]  # picture shape on slide 2 (white page with header band)
@@ -183,28 +183,28 @@ j_=new_slide(); heading(j_,"60-second summary for judges")
 rows=[("What","draws diagrams, asks isolation questions, checks every answer from the pixels"),
 ("Domains","P&ID, electrical single-line, relay ladder"),
 ("Working","one command, no key; CI green; 57 tests"),
-("Accuracy","key = pixel verifier on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; unseen seed: 2nd checker 1053/1054, main 1051/1054"),
+("Accuracy","key = pixel verifier on 1131 + 1346 + 90 tasks; mutation checks 176 + 2792 + 1260; unseen seeds: checker B 1053/1054 and 1074/1076, main A 1051/1054 and 1076/1076"),
 ("Variation","3 palettes, seeded, twins"),
 ("New","legend-flip twins, mutation-tested, two checkers"),
 ("Impact","model evaluation, drawing-reading practice; not a safety tool"),
-("Limits","synthetic; flash-lite only (0.407); human check pending")]
+("Limits","synthetic; flash-lite only (0.407); human check 10/28, one person")]
 tb(j_,0.31,1.2,5.2,3.8,[(("%s: "%a)+b,12,{'before':6}) for a,b in rows])
 pic(j_,'vf90.png',5.6,1.3,w=3.3)
-tb(j_,5.6,3.0,3.3,0.8,[("Frame from results/demo_video.mp4 (real recording)",9.5,{'color':GREY})],margin=0.02)
-v_=new_slide(); heading(v_,"Demo video: real commands, real files (3 min 43 s)")
+tb(j_,5.6,3.0,3.3,0.8,[("Frame from an earlier screen recording (final video: Mohit, 1 min 20 s, link in README)",9.5,{'color':GREY})],margin=0.02)
+v_=new_slide(); heading(v_,"Demo video: 1 min 20 s, Mohit's own voice and face")
 for k,(im,lab) in enumerate([('vf90.png','twin images'),('vf118.png','mutation test'),('vf165.png','saved model results')]):
     pic(v_,im,0.31+k*2.95,1.4,w=2.75); tb(v_,0.31+k*2.95,2.9,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)
-tb(v_,0.31,3.5,8.5,1.2,[("results/demo_video.mp4: one title card per jury criterion, then the real terminal, report and deck. Two long waits are sped up 6x and labelled. No sound yet; voice-over text: docs/VOICEOVER.md.",13,{})])
+tb(v_,0.31,3.5,8.5,1.2,[("Recorded by Mohit with his own voice and face, lightly edited. Link: drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view. The three pictures above are from an earlier silent screen recording of the real terminal, report and deck.",13,{})])
 a=new_slide(); heading(a,"Appendix A. Finding: the factory caught a real weakness")
 for i,(n,l) in enumerate([("9/21 → 14/21","small model, direct answer vs step-by-step, same 21 tasks"),("9/9","stronger model, step-by-step (CI 0.70–1.00)")]):
     x=0.31+i*4.3; box(a,x,1.4,4.1,1.5); tb(a,x,1.4,4.1,1.5,[(n,28,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'align':PP_ALIGN.CENTER,'before':4})],anchor=MSO_ANCHOR.MIDDLE)
 tb(a,0.31,3.15,8.5,1.6,[("Why the small model fails (93 wrong yes/no answers): reverses check valves 19, ignores the flipped legend 13, ignores valve state 9.",14,{}),("gemini-3.5-flash-lite and gemini-3.5-flash, free tier. Tiny n, one run: tasks are solvable from the image; this is not a model ranking. First run, all 238 tasks: image 0.407, blind 0.472, random 0.483. docs/MODEL_EXPERIMENTS.md",11,{'color':GREY,'before':8})])
 b=new_slide(); heading(b,"Appendix B. Validation and mutation evidence")
-rows=[("1131/1131","P&ID tasks: pixel verifier = answer key"),("740/740","classic profile (samples/v1)"),("176","pixel-edit mutations tracked (P&ID)"),("unseen seeds","99000: 2nd checker 1053/1054, main 1051/1054; 101000 after tag fix: main 1076/1076; earlier held-out 1604/1621"),("0 of 11","families above null from question text alone")]
+rows=[("1131/1131","P&ID tasks: pixel verifier = answer key"),("740/740","classic profile (samples/v1)"),("176","pixel-edit mutations tracked (P&ID)"),("unseen seeds","99000: 2nd checker 1053/1054, main 1051/1054; 101000 (A after tag fix 1076/1076, B 1074/1076); earlier held-out 1604/1621"),("0 of 11","families above null from question text alone")]
 for i,(n,l) in enumerate(rows):
     y=1.25+i*0.66; box(b,0.31,y,2.5,0.58,fill=CARD,line=None); tb(b,0.31,y,2.5,0.58,[(n,16,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
     tb(b,3.0,y,5.8,0.58,[(l,12,{})],anchor=MSO_ANCHOR.MIDDLE)
-tb(b,0.31,4.7,8.5,0.4,[("Robustness: Appendix G. Human check of 28 tasks not done yet. docs/VALIDATION.md",10,{'color':GREY})],margin=0.02)
+tb(b,0.31,4.7,8.5,0.4,[("Robustness: Appendix G. Human check: one person, 10 of 28 matched, small sample. docs/VALIDATION.md",10,{'color':GREY})],margin=0.02)
 c=new_slide(); heading(c,"Appendix C. Variation: three styles, same drawing standard")
 for k,(im,lab) in enumerate([('classic.png','classic'),('blueprint.png','blueprint'),('warm.png','warm')]):
     pic(c,im,0.31+k*2.95,1.4,w=2.75); tb(c,0.31+k*2.95,3.35,2.75,0.3,[(lab,12,{'bold':True})],margin=0.02)
