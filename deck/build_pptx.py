@@ -75,48 +75,53 @@ def settext(sh,label,val,size=16,vsize=None):
     from pptx.text.text import _Run
     rr=_Run(r,para); rr.text=val; rr.font.bold=True; rr.font.size=Pt(vsize or size)
 for sh in s.shapes:
-    if sh.shape_id==56: settext(sh,"Team Name :","IsoFactory (solo team)")
-    if sh.shape_id==59: settext(sh,"Team Leader Name :","Mohit Katara")
+    if sh.shape_id==56: sh.top=Emu(int(2.95*M)); settext(sh,"Team Name :","IsoFactory")
+    if sh.shape_id==59:
+        sh.top=Emu(int(3.4*M)); settext(sh,"Team Leader Name :","Mohit Katara")
+        _m=copy.deepcopy(sh._element); _m.nvSpPr.cNvPr.set('id','200'); _m.nvSpPr.cNvPr.set('name','Team Member')
+        s.shapes._spTree.append(_m)
     if sh.shape_id==57:
-        sh.top=Emu(int(4.12*M)); sh.height=Emu(int(0.85*M)); settext(sh,"Problem Statement :","Can a model read which valves isolate what? No trusted test checks this on diagrams.",12.5,12.5)
+        sh.top=Emu(int(4.3*M)); sh.height=Emu(int(0.62*M)); settext(sh,"Problem Statement :","Can a model read which valves isolate what? No trusted test checks this on diagrams.",12.5,12.5)
+for sh in s.shapes:
+    if sh.shape_id==200: sh.top=Emu(int(3.85*M)); settext(sh,"Team Member :","Naman Singh Kushwaha")
 pic(s,'classic.png',6.5,3.05,w=2.4)
 tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GREY})],margin=0.02)
 
 # ---- slide 2 Brief
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
-bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: main checker A 1076/1076 and second checker B 1074/1076 on unseen seed 101000; demo run 25/25 (same author, public legend)","One command, no API key. Coding assistant: Claude (Anthropic)"]
-tb(s,0.31,1.35,4.9,3.4,[("• "+b,13,{'before':7}) for b in bul])
+tb(s,0.31,1.2,8.5,0.7,[("We generate diagram questions whose answers are re-derived from the pixels, so a model's score can be trusted.",16,{'head':True,'color':BLUE})])
+bul=["What: three domains (P&ID, single-line, relay ladder); questions about what isolates what; 11 P&ID families","Twin = same picture, opposite legend, so the answer flips. Mutation test = we edit the picture and the checker must notice. Two independent P&ID checkers","How right: checker A 1076/1076, checker B 1074/1076 on unseen seed 101000; demo 25/25 (same author, public legend)","One command, no API key. Coding assistant: Claude (Anthropic)"]
+tb(s,0.31,2.0,4.9,2.9,[("• "+b,11.5,{'before':6}) for b in bul])
 for i,(n,l) in enumerate([("1131 + 1346 + 90","tasks, pixel verifier = key (3 domains)"),("176 + 2792 + 1260","pixel-edit mutation checks (3 domains)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
-    y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
-    tb(s,5.5,y,3.3,1.0,[(n,26,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,12,{'color':GREY,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
+    y=2.0+i*0.97; box(s,5.5,y,3.3,0.88)
+    tb(s,5.5,y,3.3,0.88,[(n,22,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(l,11,{'color':GREY,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
 
 # ---- slide 3 Opportunity
 s=S[2]; drop(s,{73}); heading(s,"Opportunity")
-tb(s,0.31,1.3,8.5,1.1,[("Valve state, check-valve direction and the legend change the answer, and every key is re-derived from the pixels. Earlier work we read asks topology questions on a stateless graph.",18,{'head':True,'color':BLUE})])
-bul=[("Unlimited seeded diagrams","P&ID and single-line, 3 palettes"),("Checked answer key","1131 + 1346 tasks, mutation-tested"),("Twins show who reads the picture","small model: same answer to both twins on 90-100% of pairs")]
-for i,(h,t) in enumerate(bul):
-    y=2.6+i*0.72; box(s,0.31,y,8.5,0.62,fill=CARD,line=None)
-    tb(s,0.31,y,8.5,0.62,[(h,13,{'head':True,'color':ORG}),(t,12,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.15)
+tb(s,0.31,1.2,8.5,0.85,[("Valve state, check-valve direction and the legend change the answer, and every key is re-derived from the pixels. Earlier work we read asks topology questions on a stateless graph.",15,{'head':True,'color':BLUE})])
+for x,ttl,items in [(0.31,"Who would use it",["Model teams: test whether a model really reads valve state and legend","Benchmark builders: reuse the generator and the independent checkers"]),(4.66,"Why they would",["Pixel-checked keys: every answer is re-derived from the picture","Twins show who reads the picture: small model gave the same answer to both twins on 90-100% of pairs"])]:
+    box(s,x,2.15,4.15,1.5)
+    tb(s,x,2.15,4.15,1.5,[(ttl,13,{'head':True,'color':BLUE})]+[("• "+i_,11.5,{'before':4}) for i_ in items],anchor=MSO_ANCHOR.MIDDLE,margin=0.12)
+for i,(h,t_) in enumerate([("Unlimited seeded diagrams","P&ID and single-line, 3 palettes"),("Checked answer key","1131 + 1346 tasks, mutation-tested"),("Twins","same picture, opposite legend; scored as a pair")]):
+    x=0.31+i*2.89; box(s,x,3.8,2.72,0.8,fill=CARD,line=None)
+    tb(s,x,3.8,2.72,0.8,[(h,12,{'head':True,'color':ORG}),(t_,10.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.12)
 tb(s,0.31,4.72,8.5,0.25,[("Prior work read in full text where available (docs/ORIGINALITY_RESEARCH.md). No \u201cfirst benchmark\u201d claim.",9.5,{'color':GREY})],margin=0.02)
 
 # ---- slide 4 Features
 s=S[3]; drop(s,{80}); heading(s,"List of features offered by the solution")
-cw,gap,x0=2.72,0.17,0.31
-TW=[2.5,3.9,2.0]; TX=[x0,x0+TW[0]+gap,x0+TW[0]+TW[1]+2*gap]
-y1,h1=1.25,2.45
-for k in range(3): box(s,TX[k],y1,TW[k],h1)
+TW=2.72; gap=0.17; x0=0.31; y1=1.15; h1=3.45
+TX=[x0+k*(TW+gap) for k in range(3)]
+for k in range(3): box(s,TX[k],y1,TW,h1)
 x=TX[0]
-pic(s,'classic.png',x+0.08,y1+0.1,w=1.4); pic(s,'blueprint.png',x+1.55,y1+0.1,w=0.9); pic(s,'warm.png',x+1.55,y1+0.75,w=0.9)
-tb(s,x,y1+1.55,TW[0],0.9,[("3 visual styles",13,{'head':True,'color':BLUE}),("classic, blueprint, warm; one drawing standard",11,{'before':2})])
+pic(s,'classic.png',x+0.1,y1+0.08,w=2.52); pic(s,'blueprint.png',x+0.1,y1+1.95,w=1.24); pic(s,'warm.png',x+1.38,y1+1.95,w=1.24)
+tb(s,x,y1+2.7,TW,0.75,[("3 visual styles",13,{'head':True,'color':BLUE}),("classic, blueprint, warm; one drawing standard",10.5,{'before':2})])
 x=TX[1]
-pic(s,'classic.png',x+0.1,y1+0.1,w=1.8); pic(s,'twin.png',x+2.0,y1+0.1,w=1.8)
-tb(s,x,y1+1.5,TW[1],0.9,[("One-symbol twins",13,{'head':True,'color':BLUE}),("one valve differs, the answer flips",11,{'before':2})])
+pic(s,'classic.png',x+0.41,y1+0.06,w=1.9); pic(s,'twin.png',x+0.41,y1+1.46,w=1.9)
+tb(s,x,y1+2.86,TW,0.55,[("One-symbol twins: one valve differs, the answer flips",11,{'head':True,'color':BLUE})])
 x=TX[2]
-pic(s,'classic.png',x+0.08,y1+0.1,w=1.84)
-tb(s,x,y1+1.5,TW[2],0.9,[("Legend-flip twins",13,{'head':True,'color':BLUE}),("same image, opposite legend (hollow = CLOSED)",11,{'before':2})])
-y2,h2=y1+h1+0.12,0.95
-for i,(big,lab) in enumerate([("11","question families"),("1131/1131","answers re-derived from pixels"),("3 modes","harness: image, blind, step-by-step")]):
-    xx=x0+i*(cw+gap); box(s,xx,y2,cw,h2); tb(s,xx,y2,cw,h2,[(big,24,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER}),(lab,12,{'color':INK,'align':PP_ALIGN.CENTER,'before':3})],anchor=MSO_ANCHOR.MIDDLE)
+pic(s,'classic.png',x+0.1,y1+0.08,w=2.52)
+tb(s,x,y1+1.95,TW,1.5,[("Legend-flip twins",13,{'head':True,'color':BLUE}),("same image, opposite legend (hollow = CLOSED)",10.5,{'before':2})])
+tb(s,0.31,4.7,8.5,0.3,[("11 question families  |  1131/1131 answers re-derived from pixels  |  3 modes: image, blind, step-by-step",11.5,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],margin=0.02)
 
 # ---- slide 5 Flow
 s=S[4]; drop(s,{87}); heading(s,"Process flow diagram or Use-case diagram")
@@ -142,11 +147,13 @@ tb(s,0.31,4.6,8.5,0.35,[("No web UI: the product is the generator, harness and r
 
 # ---- slide 7 Architecture
 s=S[6]; drop(s,{101}); heading(s,"Architecture diagram of the proposed solution")
-cols=[("Factory","spec.py (drawing standard), generator, render, questions, solver, pipeline"),("Independent check","verify_raster.py: SciPy pixel analysis + Tesseract OCR. Never reads the graph, metadata or gold answer"),("Evaluation","evaluate.py (Anthropic / OpenAI / Gemini adapters), scoring, analysis: CIs, twins, misreading attribution")]
-for i,(t,b) in enumerate(cols):
-    x=0.31+i*2.95; card(s,x,1.5,2.5,1.9,t,b,14,11.5)
-    if i<2: arrow(s,x+2.55,2.3,0.35,0.3)
-tb(s,0.31,3.7,8.5,1.0,[("Tools: mutation_sweep, leakage_baseline, revalidate, human_check, make_gallery.   Tests: 57 pass, 2 skipped.",12,{}),("Repo layout: docs/TECHNICAL_ARCHITECTURE.md",11,{'color':GREY,'before':4})])
+cols=[("Factory","spec.py (drawing standard), generator, render, questions, solver, pipeline","1131 + 1346 + 90 tasks"),("Independent check","verify_raster.py: SciPy pixel analysis + Tesseract OCR. Never reads the graph, metadata or gold answer","A 1076/1076 (seed 101000)"),("Evaluation","evaluate.py (Anthropic / OpenAI / Gemini adapters), scoring, analysis: CIs, twins, misreading attribution","238 tasks, macro 0.407")]
+for i,(t_,b_,n_) in enumerate(cols):
+    x=0.31+i*2.95; card(s,x,1.4,2.5,1.85,t_,b_,14,11)
+    box(s,x,3.3,2.5,0.5,fill=CARD,line=None)
+    tb(s,x,3.3,2.5,0.5,[(n_,13,{'head':True,'color':ORG,'align':PP_ALIGN.CENTER})],anchor=MSO_ANCHOR.MIDDLE)
+    if i<2: arrow(s,x+2.55,2.2,0.35,0.3)
+tb(s,0.31,4.05,8.5,0.9,[("Second checker: isofactory/verify_b.py (B 1074/1076). Tools: mutation_sweep, leakage_baseline, revalidate, human_check, make_gallery.   Tests: 57 pass, 2 skipped.",12,{}),("Repo layout: docs/TECHNICAL_ARCHITECTURE.md",11,{'color':GREY,'before':4})])
 
 # ---- slide 8 Technologies
 s=S[7]; drop(s,{108}); heading(s,"Technologies to be used in the solution")
@@ -175,9 +182,9 @@ for i,(a_,b_,c_) in enumerate(rows):
     sh_=tb(s,0.31,y,5.0,0.6,[(a_,11,{'head':True,'color':BLUE}),(b_,9.5,{'color':INK}),(c_,9.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.1)
     if i==0: link(sh_,REPO)
     if i==4: link(sh_,VID)
-pic(s,'report_crop.png',5.6,1.2,h=2.6)
-tb(s,5.5,3.9,3.4,1.05,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, blind 0.472. Twins: both correct 0.0 on all four twin types.",9.5,{'color':GREY}),("Demo (no key): verifier 25/25, always-yes 10/25, random 9/25.",9.5,{'color':GREY,'before':3})],margin=0.02)
-tb(s,0.31,4.55,5.0,0.4,[("Claude (Anthropic) was the coding assistant. Not done: a second model size.",10,{'bold':True,'color':ORG})],margin=0.02)
+pic(s,'report_crop.png',5.6,1.2,h=2.45)
+tb(s,5.5,3.72,3.4,0.9,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, blind 0.472. Twins: both correct 0.0 on all four twin types.",9.5,{'color':GREY}),("Demo (no key): verifier 25/25, always-yes 10/25, random 9/25.",9.5,{'color':GREY,'before':3})],margin=0.02)
+tb(s,0.31,4.66,8.5,0.3,[("Limits: one small model, one-person human check (10/28), synthetic only. Coding assistant: Claude (Anthropic).",10,{'bold':True,'color':ORG})],margin=0.02)
 
 # ---- slide 11 thank you
 s=S[10]

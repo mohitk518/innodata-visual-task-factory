@@ -25,7 +25,7 @@ Set families: reach_set 29 empty / 71 non-empty · isolate_set 34 empty / 66 non
 | 11-14 | v1, samples/v1 100 plants | 740/740 | — |
 | 11-14 | Determinism bug found by tests: edge order depended on PYTHONHASHSEED | fixed (sorted), regression test added | — |
 
-Unit + mutation tests: `pytest` — 26 passed (incl. pixel mutations: erase pipe, paint valve closed, join crossing).
+Unit + mutation tests: `pytest` — 57 passed, 2 skipped (incl. pixel mutations: erase pipe, paint valve closed, join crossing).
 
 ## Baselines on samples/v1 (deterministic, no model calls)
 See `results/v1/BASELINES.md` for full tables.

@@ -1,6 +1,6 @@
 # IsoFactory: a visual task factory for isolation reasoning on diagrams
 
-Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · solo team IsoFactory
+Innodata AI Hackathon 2026 · Track 2 (Visual Task Factory) · team IsoFactory (Mohit Katara, Naman Singh Kushwaha)
 
 **What it is.** A factory that draws piping diagrams (P&ID style), electrical single-line diagrams and relay ladder logic, asks the questions a lock-out / isolation check depends on, and checks every answer *from the pixels*, not only from the generator. Each diagram gets one-symbol twins (flip one valve, the answer flips) and legend-flip twins (identical image, inverted legend).
 
@@ -140,7 +140,7 @@ CI (`.github/workflows/docker.yml`) runs the build, the demo (network off, no ke
 ## Evidence for the v1 profile (samples/v1)
 - samples/v1: 100 diagrams, 232 images, 740 tasks — **740/740** agree with the independent pixel verifier.
 - yes/no families balanced (always-yes scores 0.50 on each); always-yes gets 0.0 minimal-pair accuracy.
-- 26 tests incl. pixel-mutation tests (erase a pipe / paint a valve closed / join a crossing → verifier follows).
+- 57 tests pass, 2 skipped, incl. pixel-mutation tests (erase a pipe / paint a valve closed / join a crossing → verifier follows).
 - Mutation sweep: 176/176 pixel mutations tracked exactly (it first found and fixed a real verifier bug, 9/60 erase failures) — `docs/MUTATION_EVIDENCE.md`.
 - **Frontier-model results: none yet** — blocked on API access. Nothing is estimated.
 
