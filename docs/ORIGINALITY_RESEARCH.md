@@ -62,7 +62,7 @@ in *how tasks are constructed and validated* (below).
 - Closest prior work: TopoPID-VQA (arXiv 2609.05880; synthetic sheets, stateless undirected graph, isolation/counterfactual routing; image-only 36.7–41.3%), PIDQA (MAKE 2025; image not given to the LLM), ChatP&ID, PID2Graph/SynthPID, TraversalBench, "VLMs Trace Without Tracking", NaturalBench/MMVP (paired-image group accuracy).
 - Not found in the sources reviewed (absence of evidence, not proof): valve open/closed state drawn in pixels changing the answer; check-valve direction; LOTO rule that check valves do not isolate; single-valve cut sets; single-symbol minimal-pair twins; pixel re-derivation of every answer.
 - Originality risk: medium. Claim only the combination above; never "first P&ID benchmark". Skip multi-sheet off-page connectors (plantgraph claims it).
-- Planned, not yet built: double block-and-bleed, locked-open/closed tags, legend-flip twins, scan-noise variant (needs a degradation-robust verifier — see docs/SELF_EVALUATION.md).
+- Planned, not yet built: double block-and-bleed, locked-open/closed tags, legend-flip twins, scan-noise variant (needs a degradation-robust verifier).
 
 ## Addendum 2026-12-03 (b): IsoFactory vs TopoPID-VQA and the other closest work — what is actually different
 Evidence limits: TopoPID-VQA was read through its NeurIPS 2026 workshop poster page and the arXiv abstract summary, not as a full paper.

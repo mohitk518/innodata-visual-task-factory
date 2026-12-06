@@ -1,6 +1,6 @@
 # Benchmark results
 
-All numbers below were produced by commands in this repo. **No frontier-model results exist yet** (see Blockers).
+All numbers below were produced by commands in this repo. The only model results are one small Gemini model (see the Real model run section below); no frontier-model results exist.
 
 ## Data validation — samples/v1 (executed 2026-11-14)
 Command: `python -m isofactory generate --out samples/v1 --n 100 --seed 1000` (314 s)
@@ -38,9 +38,7 @@ See `results/v1/BASELINES.md` for full tables.
 | pixel-verifier | 740/740 | ceiling / sanity check (pair accuracy 1.0) |
 
 ## Model evaluation
-**Blocked.** No `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY` in this workspace; organiser model access
-not yet received. `python -m isofactory evaluate --model anthropic:<model>` exits with
-`BLOCKED: ... No results were produced.` Nothing has been estimated or simulated.
+Provider access in the build environment was limited to a Gemini free-tier key; `python -m isofactory evaluate --model anthropic:<model>` exits with `BLOCKED: ... No results were produced.` when a key is missing. Nothing has been estimated or simulated.
 
 ## Real model run — gemini:gemini-3.5-flash-lite (executed 2026-12-04 IST, Gemini free tier)
 Command: `sh scripts/run_eval.sh gemini:gemini-3.5-flash-lite 20 10` on `results/v2/subset20` (first 20 diagrams of samples/v2 with all twins = **238 tasks**, 1 repeat).

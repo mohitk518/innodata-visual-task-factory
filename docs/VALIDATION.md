@@ -31,13 +31,8 @@ Two tests, both grouped cross-validation by diagram against a permutation null (
 ## 5. Perturbation robustness (stress test only)
 The verifier is valid on lossless PNG. On 134 tasks: clean 134/134, JPEG quality 40 or half-size 60/134 (`results/v1/verifier_robustness.json`). Perturbed model runs are stress tests, not accuracy.
 
-## 6. Human check — NOT DONE YET
-Kit: `human_check_v2.html` (28 tasks, at least 2 per family). Scoring: `python tools/human_check.py score samples/v2/tasks.jsonl human_answers.json`.
-| Annotator | Tasks answered | Agreement with reference | Disagreements and cause |
-|---|---|---|---|
-| Mohit | [to be filled — not yet answered] | [to be filled] | [to be filled] |
-| second person (optional) | [to be filled] | [to be filled] | [to be filled] |
-No agreement figure may be quoted anywhere until this table is filled from the scorer's output.
+## 6. Human check (one person, small sample)
+Kit: `human_check_v2.html` (28 tasks, at least 2 per family). Scoring: `python tools/human_check.py score samples/v2/tasks.jsonl human_answers.json`. Result and reading: see the section "Human check of 28 tasks" at the end of this file. In short: one person, 10 of 28 matched the stored answer, not a validation claim.
 
 ## 7. Known limits
 Renderer and verifier share one public drawing standard (`spec.py`); only a human check can test that standard itself. Synthetic diagrams, two domains (P&ID, single-line), three palettes. Verifier not robust to JPEG or scaling.

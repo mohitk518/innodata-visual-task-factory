@@ -49,7 +49,7 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 | ![example plant](docs/img/example_plant.png) | ![twin](docs/img/example_twin.png) |
 | Q: *With every valve in the position shown, can fluid flow from C-337 to D-380?* **Verified answer: yes** | Same question. **Verified answer: no** |
 
-"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Self-check (exits non-zero on failure, ~5 min): `sh scripts/verify_all.sh`. More: [validation](docs/VALIDATION.md) · [model runs](docs/MODEL_EXPERIMENTS.md) · [use cases](docs/USE_CASES.md) · [prior work](docs/PRIOR_WORK.md) · [requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) · [self-evaluation](docs/SELF_EVALUATION.md) · [real Gemini run, 12 examples + all 238 (open in browser)](results/gemini_report.html).
+"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Self-check (exits non-zero on failure, ~5 min): `sh scripts/verify_all.sh`. More: [validation](docs/VALIDATION.md) · [model runs](docs/MODEL_EXPERIMENTS.md) · [use cases](docs/USE_CASES.md) · [prior work](docs/PRIOR_WORK.md) · [throughput and cost](docs/THROUGHPUT.md) · [technical risks and limits](docs/TECHNICAL_RISKS.md) · [real Gemini run, 12 examples + all 238 (open in browser)](results/gemini_report.html).
 
 **Why it matters.** Before maintenance, someone must show that equipment is isolated. One symbol decides it: a hollow or solid valve, a one-way check valve, a line that crosses another without connecting. We test whether models, and people, read those symbols. Not a plant-safety tool: synthetic drawings only, no certified procedure.
 

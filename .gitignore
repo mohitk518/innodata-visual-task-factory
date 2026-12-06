@@ -6,3 +6,5 @@ results/cache/
 .venv/
 results_for_claude_*.zip
 *.env
+
+results/model_run_progress_*.json
