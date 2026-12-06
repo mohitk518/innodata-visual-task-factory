@@ -32,6 +32,10 @@ def tb(slide,x,y,w,h,paras,anchor=MSO_ANCHOR.TOP,fill=None,line=None,align=None,
         para.space_before=Pt(opt.get('before',0)); para.line_spacing=opt.get('ls',1.05)
     return shp
 
+def link(shape,url):
+    for para in shape.text_frame.paragraphs:
+        for r in para.runs: r.hyperlink.address=url
+
 def heading(slide,text,y=0.70):
     return tb(slide,0.31,y,8.5,0.5,[(text,18,{'head':True})])
 
@@ -80,7 +84,7 @@ tb(s,6.4,4.74,2.7,0.25,[("Q: flow C-337 to D-380? Verified: yes",9.5,{'color':GR
 
 # ---- slide 2 Brief
 s=S[1]; drop(s,{65,67}); heading(s,"Brief about the Idea")
-bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: checker matches every stored answer; second checker 1053/1054 and 1074/1076 on two unseen seeds (same author, public legend)","One command, no API key, no manual fixes"]
+bul=["What: three domains (P&ID, single-line, relay ladder); asks isolation questions, 11 P&ID families","New: legend-flip twins (identical image, inverted legend); mutation-tested checkers; two independent P&ID checkers","How right: main checker A 1076/1076 and second checker B 1074/1076 on unseen seed 101000; demo run 25/25 (same author, public legend)","One command, no API key. Coding assistant: Claude (Anthropic)"]
 tb(s,0.31,1.35,4.9,3.4,[("• "+b,13,{'before':7}) for b in bul])
 for i,(n,l) in enumerate([("1131 + 1346 + 90","tasks, pixel verifier = key (3 domains)"),("176 + 2792 + 1260","pixel-edit mutation checks (3 domains)"),("0.407","real Gemini run; blind 0.472, reported as is")]):
     y=1.35+i*1.15; box(s,5.5,y,3.3,1.0)
@@ -93,7 +97,7 @@ bul=[("Unlimited seeded diagrams","P&ID and single-line, 3 palettes"),("Checked 
 for i,(h,t) in enumerate(bul):
     y=2.6+i*0.72; box(s,0.31,y,8.5,0.62,fill=CARD,line=None)
     tb(s,0.31,y,8.5,0.62,[(h,13,{'head':True,'color':ORG}),(t,12,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.15)
-tb(s,0.31,4.72,8.5,0.25,[("Prior work read in full text (TopoPID-VQA except two appendices, PIDQA main text) (docs/ORIGINALITY_RESEARCH.md). No “first benchmark” claim.",9.5,{'color':GREY})],margin=0.02)
+tb(s,0.31,4.72,8.5,0.25,[("Prior work read in full text where available (docs/ORIGINALITY_RESEARCH.md). No \u201cfirst benchmark\u201d claim.",9.5,{'color':GREY})],margin=0.02)
 
 # ---- slide 4 Features
 s=S[3]; drop(s,{80}); heading(s,"List of features offered by the solution")
@@ -146,10 +150,10 @@ tb(s,0.31,3.7,8.5,1.0,[("Tools: mutation_sweep, leakage_baseline, revalidate, hu
 
 # ---- slide 8 Technologies
 s=S[7]; drop(s,{108}); heading(s,"Technologies to be used in the solution")
-rows=[("Language","Python 3"),("Rendering","Pillow"),("Verifier","NumPy, SciPy, Tesseract OCR"),("Model access","stdlib urllib; keys from environment only"),("Tests","pytest: 57 pass, 2 skipped (CI)"),("Packaging","Dockerfile; GitHub Actions: Docker build, fresh clone, tests")]
+rows=[("Language","Python 3"),("Rendering","Pillow"),("Verifier","NumPy, SciPy, Tesseract OCR"),("Model access","stdlib urllib; keys from environment only"),("Evaluated model","Gemini 3.5 flash-lite (free tier)"),("Coding assistant","Claude (Anthropic)"),("Tests","pytest: 57 pass, 2 skipped (CI)"),("Packaging","Dockerfile; GitHub Actions: Docker build, fresh clone, tests")]
 for i,(a,b) in enumerate(rows):
-    y=1.35+i*0.55; box(s,0.31,y,2.2,0.46,fill=CARD,line=None); tb(s,0.31,y,2.2,0.46,[(a,13,{'head':True,'color':BLUE})],anchor=MSO_ANCHOR.MIDDLE,margin=0.12)
-    tb(s,2.7,y,6.0,0.46,[(b,14,{})],anchor=MSO_ANCHOR.MIDDLE)
+    y=1.2+i*0.46; box(s,0.31,y,2.2,0.40,fill=CARD,line=None); tb(s,0.31,y,2.2,0.40,[(a,13,{'head':True,'color':BLUE})],anchor=MSO_ANCHOR.MIDDLE,margin=0.12)
+    tb(s,2.7,y,6.0,0.40,[(b,13.5,{})],anchor=MSO_ANCHOR.MIDDLE)
 
 # ---- slide 9 Cost
 s=S[8]; drop(s,{115}); heading(s,"Estimated implementation cost (optional)")
@@ -160,14 +164,26 @@ tb(s,0.31,3.55,8.5,1.2,[("Paid-API cost per run was not measured (free tier only
 
 # ---- slide 10 requirements + demo
 s=S[9]; drop(s,{122}); heading(s,"Add as per the requirements of the hackathon:")
-rows=[("Runnable source code","GitHub repo with setup instructions"),("Sample task packages","samples/v1 (740 tasks), samples/v2 (1131)"),("Validation test logs","docs/VALIDATION.md"),("Technical documentation","README, docs/TECHNICAL_EXPLANATION.md"),("Live working prototype demonstration","real runs: report at right, demo.sh")]
-for i,(a,b) in enumerate(rows):
-    y=1.3+i*0.62; box(s,0.31,y,3.95,0.56,fill=CARD,line=None)
-    tb(s,0.31,y,3.95,0.56,[(a,11.5,{'head':True,'color':BLUE}),(b,10.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.1)
-pic(s,'report_crop.png',4.55,1.3,w=2.95)
-tb(s,7.6,1.3,1.3,2.9,[("Twins, same report: both correct 0.0 on all four twin types; image-insensitive 0.90 to 1.00.",10.5,{'bold':True,'color':ORG})],margin=0.02)
-tb(s,4.55,4.45,4.3,0.5,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, parse rate 1.0. demo.sh, no key: verifier 25/25, always-yes 10/25, random 9/25",9.5,{'color':GREY})],margin=0.02)
-tb(s,0.31,4.45,4.0,0.5,[("Not done: a second model size. Human check: 1 person, 10 of 28, not a validation",10.5,{'bold':True,'color':ORG})],margin=0.02)
+REPO="https://github.com/mohitk518/innodata-visual-task-factory"; VID="https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view"
+rows=[("Runnable source code","github.com/mohitk518/innodata-visual-task-factory","public; sh scripts/demo.sh: 25/25 agree; CI builds Docker"),
+("Sample task packages","samples/v1 740 tasks; samples/v2 1131 P&ID;","1346 single-line; 90 ladder"),
+("Validation test logs","docs/VALIDATION.md: seed 101000, checker A 1076/1076, B 1074/1076;","mutation 176 / 2792 / 1260; human check 1 person, 10/28, not a validation"),
+("Technical documentation","README, docs/TECHNICAL_EXPLANATION.md;","more proof: deck/Appendix_evidence.pdf in the repo"),
+("Live working prototype demonstration","Video 1 min 20 s, Mohit's own voice and face:","drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view")]
+for i,(a_,b_,c_) in enumerate(rows):
+    y=1.2+i*0.66; box(s,0.31,y,5.0,0.6,fill=CARD,line=None)
+    sh_=tb(s,0.31,y,5.0,0.6,[(a_,11,{'head':True,'color':BLUE}),(b_,9.5,{'color':INK}),(c_,9.5,{'color':INK})],anchor=MSO_ANCHOR.MIDDLE,margin=0.1)
+    if i==0: link(sh_,REPO)
+    if i==4: link(sh_,VID)
+pic(s,'report_crop.png',5.6,1.2,h=2.6)
+tb(s,5.5,3.9,3.4,1.05,[("Real run, report as generated: Gemini flash-lite, 238 tasks, macro 0.407, blind 0.472. Twins: both correct 0.0 on all four twin types.",9.5,{'color':GREY}),("Demo (no key): verifier 25/25, always-yes 10/25, random 9/25.",9.5,{'color':GREY,'before':3})],margin=0.02)
+tb(s,0.31,4.55,5.0,0.4,[("Claude (Anthropic) was the coding assistant. Not done: a second model size.",10,{'bold':True,'color':ORG})],margin=0.02)
+
+# ---- slide 11 thank you
+s=S[10]
+sh_=tb(s,0.31,4.5,8.5,0.4,[("github.com/mohitk518/innodata-visual-task-factory",14,{'color':RGBColor(255,255,255)})],margin=0.02)
+link(sh_,REPO)
+for r_ in sh_.text_frame.paragraphs[0].runs: r_.font.color.rgb=RGBColor(255,255,255)
 
 # ---- appendix slides (after closing)
 bg=S[1].shapes[0]  # picture shape on slide 2 (white page with header band)
@@ -251,5 +267,9 @@ tb(g_,0.31,3.7,4.6,1.2,[("Crop of plant 02002: clean, blur, JPEG, scan-like. Rob
 h_=new_slide(); heading(h_,"Appendix H. Real model run, saved results (Gemini flash-lite)")
 pic(h_,'gem_sum.png',0.31,1.2,w=3.4); pic(h_,'gem_ex.png',4.3,1.2,w=3.9)
 tb(h_,0.31,4.6,8.5,0.5,[("results/gemini_report.html: 238 tasks, macro 0.407, blind 0.472; one small model, one run. Also flash-lite: ladder 0.444 (blind 0.500), single-line subset 0.511 (blind 0.553), near chance. Right: top of one wrong-answer card (excerpt). Call time, API model version, run commit: not recorded.",10,{'color':GREY})],margin=0.02)
+if os.environ.get('IDEA_SHORT')=='1':
+    lst=p.slides._sldIdLst
+    for sid in list(lst)[11:]:
+        p.part.drop_rel(sid.rId); lst.remove(sid)
 p.save(os.environ.get('IDEA_OUT','IsoFactory_Innodata_IDEA_SUBMISSION.pptx'))
 print('saved')

@@ -24,6 +24,8 @@ sh scripts/demo.sh                        # generate -> pixel-verify -> baseline
 ```
 These exact steps were run on a fresh clone on 2026-12-06 (Python 3.13, new venv): `pytest` 57 passed, 2 skipped; `demo.sh` 25 of 25 agree; `verify_all.sh` 67 of 67 agree. The scripts are `sh` scripts: on Windows use WSL or Git Bash. The Docker route is below (CI builds it on every push).
 
+**Submitted deck:** [deck/IsoFactory_Innodata_IDEA_SUBMISSION.pdf](deck/IsoFactory_Innodata_IDEA_SUBMISSION.pdf) (11 slides, the organiser's template order). Extra proof pages are kept apart in [deck/Appendix_evidence.pdf](deck/Appendix_evidence.pdf).
+
 **Demo video (1 min 20 s, recorded by Mohit with his own voice and face):** [https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view](https://drive.google.com/file/d/1qc4RbUmfogky_9n7n1O7WN8D3Fu6oO8n/view)
 
 **60-second quickstart** (real output of `sh scripts/demo.sh`, 2026-12-05; about 1 min 45 s on a 2-core cloud machine, no key):
@@ -51,7 +53,7 @@ Exact numbers of the random baseline can differ by run settings; the generator i
 | ![example plant](docs/img/example_plant.png) | ![twin](docs/img/example_twin.png) |
 | Q: *With every valve in the position shown, can fluid flow from C-337 to D-380?* **Verified answer: yes** | Same question. **Verified answer: no** |
 
-"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Self-check (exits non-zero on failure, ~5 min): `sh scripts/verify_all.sh`. More: [validation](docs/VALIDATION.md) · [model runs](docs/MODEL_EXPERIMENTS.md) · [use cases](docs/USE_CASES.md) · [prior work](docs/PRIOR_WORK.md) · [throughput and cost](docs/THROUGHPUT.md) · [technical risks and limits](docs/TECHNICAL_RISKS.md) · [real Gemini run, 12 examples + all 238 (open in browser)](results/gemini_report.html).
+"Verified" = the graph solver and an independent pixel verifier (sees only the PNG and the question text) give the same answer. Self-check (exits non-zero on failure, ~5 min): `sh scripts/verify_all.sh`. More: [validation](docs/VALIDATION.md) · [model runs](docs/MODEL_EXPERIMENTS.md) · [use cases](docs/USE_CASES.md) · [prior work](docs/PRIOR_WORK.md) · [throughput and cost](docs/THROUGHPUT.md) · [extra evidence pages (10 pages)](deck/Appendix_evidence.pdf) · [full 21-page deck](deck/IsoFactory_full_version_21_pages.pdf) · [technical risks and limits](docs/TECHNICAL_RISKS.md) · [real Gemini run, 12 examples + all 238 (open in browser)](results/gemini_report.html).
 
 **Why it matters.** Before maintenance, someone must show that equipment is isolated. One symbol decides it: a hollow or solid valve, a one-way check valve, a line that crosses another without connecting. We test whether models, and people, read those symbols. Not a plant-safety tool: synthetic drawings only, no certified procedure.
 
